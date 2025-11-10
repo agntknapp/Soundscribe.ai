@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "paddle": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@paddle/mcp-server"
+      ],
+      "env": {
+        "PADDLE_API_KEY": "${PADDLE_API_KEY}",
+        "PADDLE_ENVIRONMENT": "${PADDLE_ENVIRONMENT}"
+      }
+    },
+    "supabase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "${SUPABASE_DB_URL}"
+      ]
+    }
+  }
+}
