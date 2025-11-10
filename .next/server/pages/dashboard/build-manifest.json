@@ -6,13 +6,13 @@
   "rootMainFiles": [],
   "pages": {
     "/dashboard": [
-      "static/chunks/a470d5fc46b2875c.js",
-      "static/chunks/4c93b57022125fbd.js",
-      "static/chunks/32d57df5e5fc7655.js",
+      "static/chunks/37a3994fd2c00e87.js",
+      "static/chunks/6ff427b671d482ec.js",
+      "static/chunks/24ede8417b90aeae.js",
+      "static/chunks/0ee101c9424fa944.js",
       "static/chunks/76ea8453933dc027.js",
       "static/chunks/0a9e293b50ffb272.js",
-      "static/chunks/0ee101c9424fa944.js",
-      "static/chunks/turbopack-891405c45b6fd1c3.js"
+      "static/chunks/turbopack-6ab36f56bf2e3b5f.js"
     ]
   },
   "ampFirstPages": []

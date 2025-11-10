@@ -90,8 +90,12 @@
   ],
   "dataRoutes": [
     {
+      "page": "/",
+      "dataRouteRegex": "^/_next/data/32neHtP6aH93vOxAiqMOM/index\\.json$"
+    },
+    {
       "page": "/pricing",
-      "dataRouteRegex": "^/_next/data/okGMB489dAUvlsRObSRH2/pricing\\.json$"
+      "dataRouteRegex": "^/_next/data/32neHtP6aH93vOxAiqMOM/pricing\\.json$"
     }
   ],
   "rsc": {

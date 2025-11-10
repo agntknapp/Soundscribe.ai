@@ -126,3 +126,15 @@ export async function requireAuth(req: NextApiRequest, res: NextApiResponse) {
   }
   return session;
 }
+
+/**
+ * Get current user session from getServerSideProps
+ * Returns null if not authenticated
+ */
+export async function getSSRSession(context: GetServerSidePropsContext) {
+  const supabase = createSSRClient(context);
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  return session;
+}

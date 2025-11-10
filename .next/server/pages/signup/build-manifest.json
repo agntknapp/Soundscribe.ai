@@ -6,13 +6,13 @@
   "rootMainFiles": [],
   "pages": {
     "/signup": [
-      "static/chunks/667792990c036272.js",
-      "static/chunks/0ee101c9424fa944.js",
-      "static/chunks/32d57df5e5fc7655.js",
-      "static/chunks/0a9e293b50ffb272.js",
+      "static/chunks/030eee9fb886fdb5.js",
+      "static/chunks/6ff427b671d482ec.js",
+      "static/chunks/24ede8417b90aeae.js",
       "static/chunks/76ea8453933dc027.js",
-      "static/chunks/4c93b57022125fbd.js",
-      "static/chunks/turbopack-86830491e1a14c3e.js"
+      "static/chunks/0a9e293b50ffb272.js",
+      "static/chunks/0ee101c9424fa944.js",
+      "static/chunks/turbopack-d0f4491bba1f7398.js"
     ]
   },
   "ampFirstPages": []

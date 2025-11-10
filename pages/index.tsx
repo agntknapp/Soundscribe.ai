@@ -6,8 +6,7 @@ import { HeroSection } from '@/frontend/components/home/hero-section/hero-sectio
 import { Pricing } from '@/frontend/components/home/pricing/pricing';
 import { HomePageBackground } from '@/frontend/components/gradients/home-page-background';
 import { Footer } from '@/frontend/components/home/footer/footer';
-import '@/frontend/styles/home-page.css';
-import { getSession } from '@/auth/pages-router';
+import { getSSRSession } from '@/auth/pages-router';
 
 interface HomeProps {
   user: User | null;
@@ -28,7 +27,7 @@ export default function Home({ user, country }: HomeProps) {
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   // Get user session
-  const session = await getSession(context.req, context.res);
+  const session = await getSSRSession(context);
 
   // Get user's country from headers for localized pricing
   const country = context.req.headers['cf-ipcountry'] || 'US';
