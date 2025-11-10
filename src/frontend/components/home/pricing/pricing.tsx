@@ -2,7 +2,7 @@ import { Toggle } from '@/frontend/components/shared/toggle/toggle';
 import { PriceCards } from '@/frontend/components/home/pricing/price-cards';
 import { useEffect, useState } from 'react';
 import { BillingFrequency, IBillingFrequency } from '@/shared/constants/billing-frequency';
-import { initializePaddle, Paddle } from '@paddle/paddle-js';
+import type { Paddle } from '@paddle/paddle-js';
 import { usePaddlePrices } from '@/frontend/hooks/usePaddlePrices';
 
 interface Props {
@@ -17,13 +17,16 @@ export function Pricing({ country }: Props) {
 
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN && process.env.NEXT_PUBLIC_PADDLE_ENV) {
-      initializePaddle({
-        token: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
-        environment: process.env.NEXT_PUBLIC_PADDLE_ENV as 'sandbox' | 'production',
-      }).then((paddle) => {
-        if (paddle) {
-          setPaddle(paddle);
-        }
+      // Dynamic import to avoid TypeScript module resolution issues
+      import('@paddle/paddle-js').then(({ initializePaddle }) => {
+        initializePaddle({
+          token: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN!,
+          environment: process.env.NEXT_PUBLIC_PADDLE_ENV as 'sandbox' | 'production',
+        }).then((paddle) => {
+          if (paddle) {
+            setPaddle(paddle);
+          }
+        });
       });
     }
   }, []);

@@ -1,0 +1,3 @@
+{
+  "/api/checkout/create": "pages/api/checkout/create.js"
+}

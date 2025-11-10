@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { Status } from '@/frontend/components/shared/status/status';
 import { parseMoney } from '@/billing/utils/parse-money';
 import dayjs from 'dayjs';
-import { SubscriptionHeaderActionButton } from '@/frontend/components/dashboard/subscriptions/components/subscription-header-action-button';
 import { SubscriptionAlerts } from '@/frontend/components/dashboard/subscriptions/components/subscription-alerts';
 import { MobileSidebar } from '@/frontend/components/dashboard/layout/mobile-sidebar';
 
@@ -44,11 +43,6 @@ export function SubscriptionHeader({ subscription }: Props) {
           </div>
         </div>
         <div className={'text-secondary text-base leading-5 pb-8'}>Started on: {formattedStartedDate}</div>
-      </div>
-      <div>
-        {!(subscription.scheduledChange || subscription.status === 'canceled') && (
-          <SubscriptionHeaderActionButton subscriptionId={subscription.id} />
-        )}
       </div>
     </div>
   );

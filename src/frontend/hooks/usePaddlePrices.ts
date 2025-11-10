@@ -15,8 +15,11 @@ function getLineItems(): PricePreviewParams['items'] {
 }
 
 function getPriceAmounts(prices: PricePreviewResponse) {
-  return prices.data.details.lineItems.reduce((acc, item) => {
-    acc[item.price.id] = item.formattedTotals.total;
+  const lineItems = prices?.data?.details?.lineItems || [];
+  return lineItems.reduce((acc, item) => {
+    if (item?.price?.id && item?.formattedTotals?.total) {
+      acc[item.price.id] = item.formattedTotals.total;
+    }
     return acc;
   }, {} as PaddlePrices);
 }

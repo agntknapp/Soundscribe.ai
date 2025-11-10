@@ -1,0 +1,17 @@
+{
+  "/": "pages/index.html",
+  "/_app": "pages/_app.js",
+  "/_document": "pages/_document.js",
+  "/_error": "pages/_error.js",
+  "/api/auth/callback": "pages/api/auth/callback.js",
+  "/api/checkout/create": "pages/api/checkout/create.js",
+  "/api/customer-portal": "pages/api/customer-portal.js",
+  "/api/paddle-webhook": "pages/api/paddle-webhook.js",
+  "/api/subscriptions": "pages/api/subscriptions.js",
+  "/checkout/success": "pages/checkout/success.html",
+  "/dashboard": "pages/dashboard.html",
+  "/login": "pages/login.html",
+  "/pricing": "pages/pricing.js",
+  "/signup": "pages/signup.html",
+  "/404": "pages/404.html"
+}
