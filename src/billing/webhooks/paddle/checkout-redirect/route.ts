@@ -1,7 +1,7 @@
 "use server";
 
 import { NextResponse } from 'next/server';
-import { getPaddleInstance } from '@/utils/paddle/get-paddle-instance';
+import { getPaddleInstance } from '@/billing/utils/get-paddle-instance';
 
 export async function POST(request: Request) {
   try {

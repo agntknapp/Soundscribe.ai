@@ -6,9 +6,20 @@ import {
   SubscriptionCreatedEvent,
   SubscriptionUpdatedEvent,
 } from '@paddle/paddle-node-sdk';
-import { createClient } from '@/utils/supabase/server-internal';
+import { createClient } from '@supabase/supabase-js';
 
 export class ProcessWebhook {
+  private getSupabaseClient() {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+    if (!url || !key) {
+      throw new Error('Missing Supabase configuration');
+    }
+
+    return createClient(url, key);
+  }
+
   async processEvent(eventData: EventEntity) {
     switch (eventData.eventType) {
       case EventName.SubscriptionCreated:
@@ -23,7 +34,7 @@ export class ProcessWebhook {
   }
 
   private async updateSubscriptionData(eventData: SubscriptionCreatedEvent | SubscriptionUpdatedEvent) {
-    const supabase = await createClient();
+    const supabase = this.getSupabaseClient();
     const { error } = await supabase
       .from('subscriptions')
       .upsert({
@@ -40,7 +51,7 @@ export class ProcessWebhook {
   }
 
   private async updateCustomerData(eventData: CustomerCreatedEvent | CustomerUpdatedEvent) {
-    const supabase = await createClient();
+    const supabase = this.getSupabaseClient();
     const { error } = await supabase
       .from('customers')
       .upsert({

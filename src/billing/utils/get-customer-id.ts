@@ -1,17 +1,36 @@
-import { createClient } from '@/utils/supabase/server';
+import { createClient } from '@supabase/supabase-js';
 
-export async function getCustomerId() {
-  const supabase = await createClient();
-  const user = await supabase.auth.getUser();
-  if (user.data.user?.email) {
-    const customersData = await supabase
+/**
+ * Get Paddle customer ID from Supabase for a given email
+ * @param email - User's email address
+ * @returns Customer ID or empty string if not found
+ */
+export async function getCustomerId(email?: string): Promise<string> {
+  if (!email) {
+    return '';
+  }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!url || !key) {
+    console.error('Missing Supabase configuration');
+    return '';
+  }
+
+  // Use service role key for server-side queries
+  const supabase = createClient(url, key);
+
+  try {
+    const { data } = await supabase
       .from('customers')
       .select('customer_id,email')
-      .eq('email', user.data.user?.email)
+      .eq('email', email)
       .single();
-    if (customersData?.data?.customer_id) {
-      return customersData?.data?.customer_id as string;
-    }
+
+    return data?.customer_id || '';
+  } catch (error) {
+    console.error('Error fetching customer ID:', error);
+    return '';
   }
-  return '';
 }

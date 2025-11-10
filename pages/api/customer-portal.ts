@@ -14,10 +14,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   try {
     // Ensure user is authenticated
-    await requireAuth(req, res);
+    const session = await requireAuth(req, res);
 
     // Get customer ID
-    const customerId = await getCustomerId();
+    const customerId = await getCustomerId(session.user.email);
 
     if (!customerId) {
       return res.status(400).json({ error: 'No customer ID found' });
@@ -25,12 +25,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     // Create customer portal session
     const paddle = getPaddleInstance();
-    const portalSession = await paddle.customers.createAuthenticationToken(customerId);
+    const { subscriptionId } = req.body;
 
-    // Build portal URL
-    const portalUrl = `https://${process.env.NEXT_PUBLIC_PADDLE_ENV === 'sandbox' ? 'sandbox-' : ''}vendors.paddle.com/authentication/${portalSession.customerAuthenticationToken}`;
+    const portalSession = await paddle.customerPortalSessions.create(
+      customerId,
+      subscriptionId ? [subscriptionId] : []
+    );
 
-    return res.status(200).json({ url: portalUrl });
+    // Return portal URLs
+    return res.status(200).json({
+      url: portalSession.urls?.general?.overview || portalSession.urls?.subscriptions?.[0]?.updateSubscriptionPaymentMethod,
+      urls: portalSession.urls
+    });
   } catch (error) {
     console.error('Error creating customer portal session:', error);
     return res.status(500).json({ error: 'Failed to create portal session' });

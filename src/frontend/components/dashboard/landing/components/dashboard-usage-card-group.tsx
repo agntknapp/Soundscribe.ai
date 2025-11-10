@@ -1,5 +1,5 @@
 import { Bolt, Image, Shapes, Timer } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/frontend/components/ui/card';
 
 const cards = [
   {

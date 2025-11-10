@@ -1,8 +1,8 @@
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTrigger } from '@/frontend/components/ui/sheet';
+import { Button } from '@/frontend/components/ui/button';
 import { Menu } from 'lucide-react';
-import { Sidebar } from '@/components/dashboard/layout/sidebar';
-import { SidebarUserInfo } from '@/components/dashboard/layout/sidebar-user-info';
+import { Sidebar } from '@/frontend/components/dashboard/layout/sidebar';
+import { SidebarUserInfo } from '@/frontend/components/dashboard/layout/sidebar-user-info';
 
 export function MobileSidebar() {
   return (

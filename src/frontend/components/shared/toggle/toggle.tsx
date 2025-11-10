@@ -1,5 +1,5 @@
-import { BillingFrequency, IBillingFrequency } from '@/constants/billing-frequency';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { BillingFrequency, IBillingFrequency } from '@/shared/constants/billing-frequency';
+import { Tabs, TabsList, TabsTrigger } from '@/frontend/components/ui/tabs';
 
 interface Props {
   frequency: IBillingFrequency;

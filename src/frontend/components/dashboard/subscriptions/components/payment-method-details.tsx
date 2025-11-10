@@ -13,6 +13,10 @@ const PaymentMethodLabels: Record<PaddlePaymentMethodDetails['type'], string> = 
   korea_local: 'Korean Local Payment',
   offline: 'Offline',
   unknown: 'Unknown',
+  blik: 'BLIK',
+  mb_way: 'MB WAY',
+  pix: 'PIX',
+  upi: 'UPI',
 };
 
 interface Props {

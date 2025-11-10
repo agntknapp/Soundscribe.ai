@@ -1,6 +1,6 @@
-import { Button } from '@/components/ui/button';
+import { Button } from '@/frontend/components/ui/button';
 import Link from 'next/link';
-import { PaymentMethodDetails } from '@/components/dashboard/subscriptions/components/payment-method-details';
+import { PaymentMethodDetails } from '@/frontend/components/dashboard/subscriptions/components/payment-method-details';
 import { PaymentType, Transaction } from '@paddle/paddle-node-sdk';
 
 function findPaymentMethodDetails(transactions?: Transaction[]) {

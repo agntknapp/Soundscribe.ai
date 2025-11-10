@@ -1,5 +1,5 @@
-import { Separator } from '@/components/ui/separator';
-import { MobileSidebar } from '@/components/dashboard/layout/mobile-sidebar';
+import { Separator } from '@/frontend/components/ui/separator';
+import { MobileSidebar } from '@/frontend/components/dashboard/layout/mobile-sidebar';
 
 interface Props {
   pageTitle: string;

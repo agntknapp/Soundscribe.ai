@@ -1,6 +1,6 @@
-import { DashboardPageHeader } from '@/components/dashboard/layout/dashboard-page-header';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { DashboardPageHeader } from '@/frontend/components/dashboard/layout/dashboard-page-header';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/frontend/components/ui/card';
+import { Button } from '@/frontend/components/ui/button';
 import Link from 'next/link';
 
 export function NoSubscriptionView() {

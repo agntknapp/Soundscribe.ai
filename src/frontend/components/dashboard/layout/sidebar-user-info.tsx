@@ -1,10 +1,10 @@
 'use client';
 
-import { Separator } from '@/components/ui/separator';
+import { Separator } from '@/frontend/components/ui/separator';
 import { LogOut } from 'lucide-react';
-import { createClient } from '@/utils/supabase/client';
+import { createClient } from '@/auth/client';
 import { MouseEvent } from 'react';
-import { useUserInfo } from '@/hooks/useUserInfo';
+import { useUserInfo } from '@/frontend/hooks/useUserInfo';
 
 export function SidebarUserInfo() {
   const supabase = createClient();

@@ -1,6 +1,6 @@
 import { Paddle, PricePreviewParams, PricePreviewResponse } from '@paddle/paddle-js';
 import { useEffect, useState } from 'react';
-import { PricingTier } from '@/constants/pricing-tier';
+import { PricingTier } from '@/shared/constants/pricing-tier';
 
 export type PaddlePrices = Record<string, string>;
 

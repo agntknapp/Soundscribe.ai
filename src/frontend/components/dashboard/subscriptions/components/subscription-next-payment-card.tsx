@@ -1,8 +1,8 @@
-import { Card } from '@/components/ui/card';
+import { Card } from '@/frontend/components/ui/card';
 import { Subscription, Transaction } from '@paddle/paddle-node-sdk';
 import dayjs from 'dayjs';
-import { parseMoney } from '@/utils/paddle/parse-money';
-import { PaymentMethodSection } from '@/components/dashboard/subscriptions/components/payment-method-section';
+import { parseMoney } from '@/billing/utils/parse-money';
+import { PaymentMethodSection } from '@/frontend/components/dashboard/subscriptions/components/payment-method-section';
 
 interface Props {
   transactions?: Transaction[];

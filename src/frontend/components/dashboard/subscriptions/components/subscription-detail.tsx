@@ -1,16 +1,16 @@
 'use client';
 
-import { getSubscription } from '@/utils/paddle/get-subscription';
-import { getTransactions } from '@/utils/paddle/get-transactions';
-import { SubscriptionPastPaymentsCard } from '@/components/dashboard/subscriptions/components/subscription-past-payments-card';
-import { SubscriptionNextPaymentCard } from '@/components/dashboard/subscriptions/components/subscription-next-payment-card';
-import { SubscriptionLineItems } from '@/components/dashboard/subscriptions/components/subscription-line-items';
-import { SubscriptionHeader } from '@/components/dashboard/subscriptions/components/subscription-header';
-import { Separator } from '@/components/ui/separator';
-import { ErrorContent } from '@/components/dashboard/layout/error-content';
+import { getSubscription } from '@/billing/utils/get-subscription';
+import { getTransactions } from '@/billing/utils/get-transactions';
+import { SubscriptionPastPaymentsCard } from '@/frontend/components/dashboard/subscriptions/components/subscription-past-payments-card';
+import { SubscriptionNextPaymentCard } from '@/frontend/components/dashboard/subscriptions/components/subscription-next-payment-card';
+import { SubscriptionLineItems } from '@/frontend/components/dashboard/subscriptions/components/subscription-line-items';
+import { SubscriptionHeader } from '@/frontend/components/dashboard/subscriptions/components/subscription-header';
+import { Separator } from '@/frontend/components/ui/separator';
+import { ErrorContent } from '@/frontend/components/dashboard/layout/error-content';
 import { useEffect, useState } from 'react';
-import { LoadingScreen } from '@/components/dashboard/layout/loading-screen';
-import { SubscriptionDetailResponse, TransactionResponse } from '@/lib/api.types';
+import { LoadingScreen } from '@/frontend/components/dashboard/layout/loading-screen';
+import { SubscriptionDetailResponse, TransactionResponse } from '@/shared/types/api.types';
 
 interface Props {
   subscriptionId: string;

@@ -1,4 +1,8 @@
-import { CheckoutEventsTimePeriod } from '@paddle/paddle-js';
+// Type for billing cycle period
+type TimePeriod = {
+  frequency: number;
+  interval: 'day' | 'week' | 'month' | 'year';
+};
 
 export function parseSDKResponse<T>(response: T): T {
   return JSON.parse(JSON.stringify(response));
@@ -32,7 +36,7 @@ const CustomBillingCycleMap = {
   year: 'years',
 };
 
-export function formatBillingCycle({ frequency, interval }: CheckoutEventsTimePeriod) {
+export function formatBillingCycle({ frequency, interval }: TimePeriod) {
   if (frequency === 1) {
     return BillingCycleMap[interval];
   } else {

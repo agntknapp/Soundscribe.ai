@@ -17,7 +17,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const session = await requireAuth(req, res);
 
     // Get customer ID from Supabase or Paddle
-    const customerId = await getCustomerId();
+    const customerId = await getCustomerId(session.user.email);
 
     if (!customerId) {
       return res.status(200).json({

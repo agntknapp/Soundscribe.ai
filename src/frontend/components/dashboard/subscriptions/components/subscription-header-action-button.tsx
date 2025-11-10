@@ -1,12 +1,12 @@
 'use client';
 
 import { cancelSubscription } from '@/app/dashboard/subscriptions/actions';
-import { Button } from '@/components/ui/button';
-import { useToast } from '@/components/ui/use-toast';
+import { Button } from '@/frontend/components/ui/button';
+import { useToast } from '@/frontend/components/ui/use-toast';
 import { CircleAlert, CircleCheck, Settings } from 'lucide-react';
 import { useState } from 'react';
-import { Confirmation } from '@/components/shared/confirmation/confirmation';
-import { useCustomerPortal } from '@/hooks/useCustomerPortal';
+import { Confirmation } from '@/frontend/components/shared/confirmation/confirmation';
+import { useCustomerPortal } from '@/frontend/hooks/useCustomerPortal';
 
 interface Props {
   subscriptionId: string;

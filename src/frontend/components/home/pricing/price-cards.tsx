@@ -1,17 +1,17 @@
 'use client';
 
-import { PricingTier } from '@/constants/pricing-tier';
-import { IBillingFrequency } from '@/constants/billing-frequency';
-import { FeaturesList } from '@/components/home/pricing/features-list';
-import { PriceAmount } from '@/components/home/pricing/price-amount';
+import { PricingTier } from '@/shared/constants/pricing-tier';
+import { IBillingFrequency } from '@/shared/constants/billing-frequency';
+import { FeaturesList } from '@/frontend/components/home/pricing/features-list';
+import { PriceAmount } from '@/frontend/components/home/pricing/price-amount';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { PriceTitle } from '@/components/home/pricing/price-title';
-import { Separator } from '@/components/ui/separator';
-import { FeaturedCardGradient } from '@/components/gradients/featured-card-gradient';
-import { SavingsBadge } from '@/components/home/pricing/savings-badge';
+import { Button } from '@/frontend/components/ui/button';
+import { PriceTitle } from '@/frontend/components/home/pricing/price-title';
+import { Separator } from '@/frontend/components/ui/separator';
+import { FeaturedCardGradient } from '@/frontend/components/gradients/featured-card-gradient';
+import { SavingsBadge } from '@/frontend/components/home/pricing/savings-badge';
 import Link from 'next/link';
-import { useHostedCheckout } from '@/hooks/useHostedCheckout';
+import { useHostedCheckout } from '@/frontend/hooks/useHostedCheckout';
 
 interface Props {
   loading: boolean;

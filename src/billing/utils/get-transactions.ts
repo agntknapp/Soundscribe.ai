@@ -1,9 +1,9 @@
 'use server';
 
-import { getCustomerId } from '@/utils/paddle/get-customer-id';
-import { getErrorMessage, parseSDKResponse } from '@/utils/paddle/data-helpers';
-import { getPaddleInstance } from '@/utils/paddle/get-paddle-instance';
-import { TransactionResponse } from '@/lib/api.types';
+import { getCustomerId } from '@/billing/utils/get-customer-id';
+import { getErrorMessage, parseSDKResponse } from '@/billing/utils/data-helpers';
+import { getPaddleInstance } from '@/billing/utils/get-paddle-instance';
+import { TransactionResponse } from '@/shared/types/api.types';
 
 export async function getTransactions(subscriptionId: string, after: string): Promise<TransactionResponse> {
   try {

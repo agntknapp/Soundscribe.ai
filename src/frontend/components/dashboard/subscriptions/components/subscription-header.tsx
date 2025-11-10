@@ -1,11 +1,11 @@
 import { Subscription } from '@paddle/paddle-node-sdk';
 import Image from 'next/image';
-import { Status } from '@/components/shared/status/status';
-import { parseMoney } from '@/utils/paddle/parse-money';
+import { Status } from '@/frontend/components/shared/status/status';
+import { parseMoney } from '@/billing/utils/parse-money';
 import dayjs from 'dayjs';
-import { SubscriptionHeaderActionButton } from '@/components/dashboard/subscriptions/components/subscription-header-action-button';
-import { SubscriptionAlerts } from '@/components/dashboard/subscriptions/components/subscription-alerts';
-import { MobileSidebar } from '@/components/dashboard/layout/mobile-sidebar';
+import { SubscriptionHeaderActionButton } from '@/frontend/components/dashboard/subscriptions/components/subscription-header-action-button';
+import { SubscriptionAlerts } from '@/frontend/components/dashboard/subscriptions/components/subscription-alerts';
+import { MobileSidebar } from '@/frontend/components/dashboard/layout/mobile-sidebar';
 
 interface Props {
   subscription: Subscription;

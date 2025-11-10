@@ -54,13 +54,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       },
     });
 
-    if (!transaction.checkoutUrl) {
+    if (!transaction.checkout?.url) {
       return res.status(500).json({ error: 'No checkout URL returned from Paddle' });
     }
 
     return res.status(200).json({
       success: true,
-      checkoutUrl: transaction.checkoutUrl,
+      checkoutUrl: transaction.checkout.url,
       transactionId: transaction.id,
     });
   } catch (error) {

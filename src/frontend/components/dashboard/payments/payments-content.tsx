@@ -1,13 +1,13 @@
 'use client';
 
-import { getTransactions } from '@/utils/paddle/get-transactions';
-import { ErrorContent } from '@/components/dashboard/layout/error-content';
-import { DataTable } from '@/components/dashboard/payments/components/data-table';
-import { columns } from '@/components/dashboard/payments/components/columns';
+import { getTransactions } from '@/billing/utils/get-transactions';
+import { ErrorContent } from '@/frontend/components/dashboard/layout/error-content';
+import { DataTable } from '@/frontend/components/dashboard/payments/components/data-table';
+import { columns } from '@/frontend/components/dashboard/payments/components/columns';
 import { useEffect, useState } from 'react';
-import { LoadingScreen } from '@/components/dashboard/layout/loading-screen';
-import { usePagination } from '@/hooks/usePagination';
-import { TransactionResponse } from '@/lib/api.types';
+import { LoadingScreen } from '@/frontend/components/dashboard/layout/loading-screen';
+import { usePagination } from '@/frontend/hooks/usePagination';
+import { TransactionResponse } from '@/shared/types/api.types';
 
 interface Props {
   subscriptionId: string;

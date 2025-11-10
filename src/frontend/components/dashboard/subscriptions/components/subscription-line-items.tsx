@@ -1,7 +1,7 @@
-import { Card, CardContent, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardTitle } from '@/frontend/components/ui/card';
 import { Subscription } from '@paddle/paddle-node-sdk';
 import { Fragment } from 'react';
-import { parseMoney } from '@/utils/paddle/parse-money';
+import { parseMoney } from '@/billing/utils/parse-money';
 import Image from 'next/image';
 
 interface Props {

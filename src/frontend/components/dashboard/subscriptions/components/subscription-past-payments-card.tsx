@@ -1,11 +1,11 @@
-import { Card, CardContent, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardTitle } from '@/frontend/components/ui/card';
+import { Button } from '@/frontend/components/ui/button';
 import Link from 'next/link';
 import { Transaction } from '@paddle/paddle-node-sdk';
 import dayjs from 'dayjs';
-import { parseMoney } from '@/utils/paddle/parse-money';
-import { Status } from '@/components/shared/status/status';
-import { getPaymentReason } from '@/utils/paddle/data-helpers';
+import { parseMoney } from '@/billing/utils/parse-money';
+import { Status } from '@/frontend/components/shared/status/status';
+import { getPaymentReason } from '@/billing/utils/data-helpers';
 
 interface Props {
   subscriptionId: string;

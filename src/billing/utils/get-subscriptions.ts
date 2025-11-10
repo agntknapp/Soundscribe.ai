@@ -1,9 +1,9 @@
 'use server';
 
-import { getCustomerId } from '@/utils/paddle/get-customer-id';
-import { getPaddleInstance } from '@/utils/paddle/get-paddle-instance';
-import { SubscriptionResponse } from '@/lib/api.types';
-import { getErrorMessage } from '@/utils/paddle/data-helpers';
+import { getCustomerId } from '@/billing/utils/get-customer-id';
+import { getPaddleInstance } from '@/billing/utils/get-paddle-instance';
+import { SubscriptionResponse } from '@/shared/types/api.types';
+import { getErrorMessage } from '@/billing/utils/data-helpers';
 
 export async function getSubscriptions(): Promise<SubscriptionResponse> {
   try {

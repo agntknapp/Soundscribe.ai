@@ -1,8 +1,8 @@
-import { SubscriptionDetail } from '@/components/dashboard/subscriptions/components/subscription-detail';
-import { NoSubscriptionView } from '@/components/dashboard/subscriptions/views/no-subscription-view';
-import { MultipleSubscriptionsView } from '@/components/dashboard/subscriptions/views/multiple-subscriptions-view';
-import { SubscriptionErrorView } from '@/components/dashboard/subscriptions/views/subscription-error-view';
-import { getSubscriptions } from '@/utils/paddle/get-subscriptions';
+import { SubscriptionDetail } from '@/frontend/components/dashboard/subscriptions/components/subscription-detail';
+import { NoSubscriptionView } from '@/frontend/components/dashboard/subscriptions/views/no-subscription-view';
+import { MultipleSubscriptionsView } from '@/frontend/components/dashboard/subscriptions/views/multiple-subscriptions-view';
+import { SubscriptionErrorView } from '@/frontend/components/dashboard/subscriptions/views/subscription-error-view';
+import { getSubscriptions } from '@/billing/utils/get-subscriptions';
 
 export async function Subscriptions() {
   const { data: subscriptions } = await getSubscriptions();

@@ -40,7 +40,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const paddle = new Paddle(process.env.PADDLE_API_KEY || '');
 
     // Verify and unmarshal webhook event
-    const eventData = paddle.webhooks.unmarshal(rawBody, webhookSecret, signature);
+    const eventData = await paddle.webhooks.unmarshal(rawBody, webhookSecret, signature);
 
     // Process the webhook event
     const webhookProcessor = new ProcessWebhook();

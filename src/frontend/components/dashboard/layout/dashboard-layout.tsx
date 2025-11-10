@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ReactNode } from 'react';
-import { DashboardGradient } from '@/components/gradients/dashboard-gradient';
+import { DashboardGradient } from '@/frontend/components/gradients/dashboard-gradient';
 import '../../../styles/dashboard.css';
-import { Sidebar } from '@/components/dashboard/layout/sidebar';
-import { SidebarUserInfo } from '@/components/dashboard/layout/sidebar-user-info';
+import { Sidebar } from '@/frontend/components/dashboard/layout/sidebar';
+import { SidebarUserInfo } from '@/frontend/components/dashboard/layout/sidebar-user-info';
 
 interface Props {
   children: ReactNode;

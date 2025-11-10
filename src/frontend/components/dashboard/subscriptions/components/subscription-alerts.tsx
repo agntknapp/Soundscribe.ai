@@ -1,5 +1,5 @@
 import { Subscription } from '@paddle/paddle-node-sdk';
-import { Alert } from '@/components/ui/alert';
+import { Alert } from '@/frontend/components/ui/alert';
 import dayjs from 'dayjs';
 
 interface Props {
