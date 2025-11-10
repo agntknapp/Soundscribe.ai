@@ -13,9 +13,16 @@ build
 .env
 .env*.local
 .env.mcp
+modal_app/.env.modal
 
 # MCP Configuration (may contain sensitive data)
 .claude/mcp-config.local.json
+
+# Modal
+.modal_cache/
+__pycache__/
+*.pyc
+.pytest_cache/
 
 # Logs
 npm-debug.log*
