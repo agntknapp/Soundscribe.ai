@@ -22,16 +22,9 @@ interface Props {
 export function PriceCards({ loading, frequency, priceMap }: Props) {
   const { createCheckout, loading: checkoutLoading } = useHostedCheckout();
 
-  const SANDBOX_HOSTED_URL = 'https://sandbox-pay.paddle.io/hsc_01k9gnakvgaa6bts39s1942a41_vjkne5f43xade14cbawk6qkqrws26gp2';
-
   const handleGetStarted = (priceId: string) => {
-    // Temporary: open Paddle-hosted sandbox checkout directly for quick testing.
-    // This bypasses the server transaction creation and uses the provided sandbox URL.
-    try {
-      window.open(SANDBOX_HOSTED_URL, '_blank', 'noopener,noreferrer');
-    } catch (err) {
-      window.location.href = SANDBOX_HOSTED_URL;
-    }
+    // Create hosted checkout session via API
+    createCheckout(priceId);
   };
 
   return (
