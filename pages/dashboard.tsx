@@ -118,6 +118,19 @@ export default function DashboardPage() {
             <p className="text-lg text-muted-foreground">Manage your subscriptions and account settings</p>
           </div>
 
+          <div className="flex items-center gap-2 mb-6 border-b">
+            <Link href="/dashboard">
+              <Button variant="ghost" className="border-b-2 border-primary rounded-none">
+                Overview
+              </Button>
+            </Link>
+            <Link href="/dashboard/billing">
+              <Button variant="ghost" className="rounded-none">
+                Billing History
+              </Button>
+            </Link>
+          </div>
+
           <div className="space-y-6">
             <Card>
               <CardHeader>
