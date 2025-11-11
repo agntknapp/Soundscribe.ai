@@ -20,11 +20,11 @@ interface Props {
 }
 
 export function PriceCards({ loading, frequency, priceMap }: Props) {
-  const { createCheckout, loading: checkoutLoading } = useHostedCheckout();
+  const { open, loading: checkoutLoading, isReady } = useHostedCheckout();
 
   const handleGetStarted = (priceId: string) => {
-    // Create hosted checkout session via API
-    createCheckout(priceId);
+    // Open Paddle hosted checkout with the selected price ID
+    open(priceId);
   };
 
   return (
@@ -53,13 +53,13 @@ export function PriceCards({ loading, frequency, priceMap }: Props) {
                 <Link href="/contact">Contact Us</Link>
               </Button>
             ) : (
-              <Button 
-                className={'w-full'} 
+              <Button
+                className={'w-full'}
                 variant={'secondary'}
                 onClick={() => handleGetStarted(tier.priceId![frequency.value])}
-                disabled={checkoutLoading}
+                disabled={checkoutLoading || !isReady}
               >
-                {checkoutLoading ? 'Loading...' : 'Get started'}
+                {checkoutLoading ? 'Loading...' : !isReady ? 'Initializing...' : 'Get started'}
               </Button>
             )}
           </div>
