@@ -1,5 +1,4 @@
 import { GetServerSideProps } from 'next';
-import { useState } from 'react';
 import { User } from '@supabase/supabase-js';
 import Header from '@/frontend/components/home/header/header';
 import { HeroSection } from '@/frontend/components/home/hero-section/hero-section';
