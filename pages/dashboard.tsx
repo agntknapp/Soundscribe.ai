@@ -4,6 +4,7 @@ import { createClient } from '@/auth/client';
 import { Button } from '@/frontend/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/frontend/components/ui/card';
 import { Skeleton } from '@/frontend/components/ui/skeleton';
+import { Badge } from '@/frontend/components/ui/badge';
 import Link from 'next/link';
 import type { Subscription } from '@paddle/paddle-node-sdk';
 
@@ -12,6 +13,22 @@ interface SubscriptionResponse {
   hasMore: boolean;
   totalRecords: number;
 }
+
+const getStatusVariant = (status: string): 'success' | 'warning' | 'destructive' | 'secondary' => {
+  switch (status) {
+    case 'active':
+      return 'success';
+    case 'trialing':
+      return 'warning';
+    case 'past_due':
+    case 'paused':
+      return 'warning';
+    case 'canceled':
+      return 'destructive';
+    default:
+      return 'secondary';
+  }
+};
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -80,25 +97,25 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="text-2xl font-bold">
+      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto px-6 lg:px-8 py-4 flex items-center justify-between">
+          <Link href="/" className="text-2xl font-bold text-foreground hover:text-primary transition-colors">
             Soundscribe
           </Link>
           <nav className="flex items-center gap-4">
-            <span className="text-sm text-muted-foreground">{user?.email}</span>
-            <Button variant="ghost" size="sm" onClick={handleSignOut}>
+            <span className="text-sm text-muted-foreground hidden sm:inline">{user?.email}</span>
+            <Button variant="outline" size="sm" onClick={handleSignOut}>
               Sign out
             </Button>
           </nav>
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-8">
-        <div className="max-w-4xl mx-auto">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold mb-2">Dashboard</h1>
-            <p className="text-muted-foreground">Manage your subscriptions and account settings</p>
+      <main className="container mx-auto px-6 lg:px-8 py-12">
+        <div className="max-w-5xl mx-auto">
+          <div className="mb-10">
+            <h1 className="text-4xl font-bold mb-3 text-foreground">Dashboard</h1>
+            <p className="text-lg text-muted-foreground">Manage your subscriptions and account settings</p>
           </div>
 
           <div className="space-y-6">
@@ -126,22 +143,24 @@ export default function DashboardPage() {
                     {subscriptions.map((subscription) => (
                       <div
                         key={subscription.id}
-                        className="flex items-center justify-between p-4 border rounded-lg"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 border rounded-lg hover:border-primary/50 transition-colors"
                       >
-                        <div>
-                          <p className="font-medium">
-                            {subscription.items?.[0]?.price?.description || 'Subscription'}
-                          </p>
-                          <p className="text-sm text-muted-foreground">
-                            Status: {subscription.status}
-                          </p>
+                        <div className="flex-1 space-y-2">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <p className="font-semibold text-foreground">
+                              {subscription.items?.[0]?.price?.description || 'Subscription'}
+                            </p>
+                            <Badge variant={getStatusVariant(subscription.status)}>
+                              {subscription.status}
+                            </Badge>
+                          </div>
                           {subscription.currentBillingPeriod && (
                             <p className="text-sm text-muted-foreground">
                               Next billing: {new Date(subscription.currentBillingPeriod.endsAt).toLocaleDateString()}
                             </p>
                           )}
                         </div>
-                        <Button variant="outline" size="sm" asChild>
+                        <Button variant="outline" size="sm" asChild className="sm:w-auto w-full">
                           <a
                             href="#"
                             onClick={async (e) => {
