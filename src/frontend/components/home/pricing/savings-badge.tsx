@@ -8,16 +8,15 @@ export function SavingsBadge({ savingsPercent }: Props) {
   return (
     <div
       className={cn(
-        'absolute top-16 right-8',
+        'absolute -top-3 right-8',
         'px-3 py-1.5',
-        'bg-gradient-to-r from-emerald-500/20 to-teal-500/20',
-        'border border-emerald-500/40',
+        'bg-emerald-500 text-white',
         'rounded-full',
-        'backdrop-blur-sm'
+        'shadow-md'
       )}
     >
-      <span className={cn('text-xs font-semibold tracking-wide text-emerald-300')}>
-        SAVE {savingsPercent}% WITH ANNUAL
+      <span className="text-xs font-bold tracking-wide">
+        SAVE {savingsPercent}%
       </span>
     </div>
   );

@@ -9,23 +9,15 @@ interface Props {
 export function PriceTitle({ tier }: Props) {
   const { name, featured, icon } = tier;
   return (
-    <div
-      className={cn('flex justify-between items-center px-8 pt-8', {
-        'featured-price-title': featured,
-      })}
-    >
-      <div className={'flex items-center gap-[10px]'}>
-        <Image src={icon} height={40} width={40} alt={name} />
-        <p className={'text-[20px] leading-[30px] font-semibold'}>{name}</p>
+    <div className="flex justify-between items-start">
+      <div className="flex items-center gap-3">
+        <Image src={icon} height={40} width={40} alt={name} className="rounded-lg" />
+        <h3 className="text-xl font-semibold text-foreground">{name}</h3>
       </div>
       {featured && (
-        <div
-          className={
-            'flex items-center px-3 py-1 rounded-xs border border-secondary-foreground/10 text-[14px] h-[29px] leading-[21px] featured-card-badge'
-          }
-        >
-          Most popular
-        </div>
+        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
+          Popular
+        </span>
       )}
     </div>
   );

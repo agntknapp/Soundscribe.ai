@@ -7,11 +7,11 @@ interface Props {
 
 export function FeaturesList({ tier }: Props) {
   return (
-    <ul className={'p-8 flex flex-col gap-4'}>
+    <ul className="px-8 pb-8 flex flex-col gap-3 border-t pt-6">
       {tier.features.map((feature: string) => (
-        <li key={feature} className="flex gap-x-3">
-          <CircleCheck className={'h-6 w-6 text-muted-foreground'} />
-          <span className={'text-base'}>{feature}</span>
+        <li key={feature} className="flex gap-3 items-start">
+          <CircleCheck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+          <span className="text-sm text-foreground">{feature}</span>
         </li>
       ))}
     </ul>
