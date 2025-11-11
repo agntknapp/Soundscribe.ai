@@ -1,52 +1,136 @@
 # Soundscribe.ai Development Guidelines
 
-## Branch Strategy
+## Workflow & Branch Strategy
 - Work on `main` branch by default
 - Only create branches when explicitly requested for major features or risky changes
 - If creating a branch, use naming: `feat/feature-name` or `fix/bug-name`
+- Main branch deploys to production once app is live
 
 ## Sync Protocol
-- Before starting work: Remind me to pull latest changes from GitHub
-- After completing changes:
-  - Provide file change summary (see format below)
-  - Ask me to review before committing
-  - Remind me to push to GitHub after commit
-- Use conventional commit format: `feat:`, `fix:`, `chore:`, `docs:`
+**Before starting work:**
+- Remind me to pull latest changes from GitHub
+- Confirm you're working on the `main` branch
+- Ask what feature/task I want to work on
+
+**After completing work:**
+- Provide file change summary (see format below)
+- Ask me to review before committing
+- Remind me to push to GitHub after commit
+
+**Commit format:** Use conventional commits: `feat:`, `fix:`, `chore:`, `docs:`
 
 ## Change Summary Format
 After completing work, provide this summary:
 
 **Files Changed:**
-- `path/to/file.tsx` (+45 -12) - One sentence description of changes
-- `path/to/another.ts` (+8 -3) - One sentence description of changes
+- `path/to/file.tsx` (+45 -12) - One sentence description of WHAT changed
+- `path/to/another.ts` (+8 -3) - One sentence description of WHAT changed
 
-Keep each description to one short sentence focusing on WHAT changed.
+Keep descriptions brief and scannable.
 
-## Tech Stack Context
-- **Framework:** Next.js with App Router
-- **Database & Auth:** Supabase
-- **Billing:** Paddle
-- **Transcription:** Modal.com (GPU-powered Whisper)
-- **Storage:** Cloudflare R2
-- **Env Management:** Doppler
-- **Deployment:** Vercel (assumed - main branch auto-deploys)
+## Tech Stack & Architecture
 
-## Production Awareness
+**Hosting & Frontend:**
+- Next.js with App Router
+- Deployed on Cloudflare Pages
+
+**Storage:**
+- Cloudflare R2 for all files (audio uploads + transcripts)
+- Upload flow: User → R2 bucket
+- Transcripts: Modal saves to R2 after processing
+
+**Transcription Processing:**
+- Modal.com (GPU-powered Whisper)
+- Handles English/Spanish mixed audio
+- Flow: R2 upload → Modal detects → transcribes → saves to R2
+
+**Database & Auth:**
+- Supabase (authentication + database tables)
+- Tables track: file metadata, transcription status, user associations
+- Schema evolves based on what's needed beyond Paddle's hosted dashboard
+
+**Billing & Payments:**
+- Paddle (hosted checkout, billing portal, subscriptions, invoices)
+- Paddle owns the entire billing UX
+- Our tables supplement only when needed for app functionality
+
+**Environment Management:**
+- Doppler for environment variables
+
+## Architecture Principles
+- **Hosted-first approach:** Leverage external services for complex operations
+- Paddle handles billing, Modal handles transcription, R2 handles storage
+- Our app is the glue: manage uploads, display transcripts, track status
+- Keep Supabase tables minimal - don't duplicate what Paddle provides
+
+## Production Safety Alerts
 Alert me before making changes to:
 - Database schemas or migrations
+- R2 bucket operations or file storage logic
+- Modal transcription processing logic
 - Payment/billing flows (Paddle integration)
+- Authentication flows
 - API routes that affect live users
 - Environment configurations
-- Transcription job processing logic
 
 ## Code Preferences
 - Follow existing code style in the project
 - Keep components focused and single-purpose
 - Use TypeScript types consistently
 - Comment complex logic, especially around billing and transcription
+- Test payment flows carefully before pushing
 
 ## Development Philosophy
 - Simplicity over complexity (solo dev project)
 - Ship iteratively
-- Test payment flows carefully
-- Main branch is production once app is live
+- Main branch is our workspace
+- Use hosted services for heavy lifting
+
+## Design & UI Ownership
+
+**Design Approval Process:**
+- Before implementing any new UI components, describe the proposed layout and get approval
+- Provide options when there are multiple reasonable design approaches
+- I own all design decisions - styling, layout, component structure
+- Start simple, then iterate based on my feedback
+- Use Tailwind for styling (already in the project)
+
+**UI Philosophy:**
+- Clean, modern, professional SaaS aesthetic
+- Mobile-responsive by default
+- Accessibility matters (proper labels, keyboard nav, screen readers)
+- Fast and lightweight - avoid unnecessary complexity
+
+**Component Development:**
+- Build incrementally: basic structure → functionality → polish
+- Show me the basic version before adding fancy features
+- Separate data fetching logic from presentation components
+- Keep components reusable where sensible
+```
+
+---
+
+**Better Prompt for Claude Code:**
+```
+Hey! I've updated the .clinerules file with our complete workflow and architecture. Please read it now.
+
+Current status:
+- Just committed and pushed updated .clinerules
+- Ready to start work on main branch
+- I've pulled latest changes
+
+Let's build a simple Transcripts page (not a "dashboard" - just a focused page for viewing transcriptions).
+
+**Goal:** A clean page where users can see their uploaded files and transcription status.
+
+**Before you start coding:**
+1. Check our existing Supabase schema - what tables/columns do we have for tracking files and transcriptions?
+2. Propose a simple layout for this page:
+   - What should the URL/route be?
+   - What information should we display for each transcript?
+   - Should it be a table, cards, or list view?
+   - What actions should be available (view, download, delete)?
+
+**Show me your proposal first**, then we'll implement it together. I want to approve the design before we build.
+
+Remember: Start super simple. We can add features like search, filters, tabs, etc. later once the basic version works.
