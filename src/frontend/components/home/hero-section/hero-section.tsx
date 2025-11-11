@@ -1,14 +1,15 @@
 export function HeroSection() {
   return (
-    <section className={'mx-auto max-w-7xl px-[32px] relative flex items-center justify-between mt-16 mb-12'}>
-      <div className={'text-center w-full '}>
-        <h1 className={'text-[48px] leading-[48px] md:text-[80px] md:leading-[80px] tracking-[-1.6px] font-medium'}>
-          Powerful design tools.
+    <section className="mx-auto max-w-5xl px-6 md:px-8 relative flex items-center justify-center py-24 md:py-32">
+      <div className="text-center w-full space-y-6">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground">
+          Transform Audio with AI
           <br />
-          Simple pricing.
+          <span className="text-primary">Simple, Powerful Pricing</span>
         </h1>
-        <p className={'mt-6 text-[18px] leading-[27px] md:text-[20px] md:leading-[30px]'}>
-          Plans for teams of every size — from start-up to enterprise.
+        <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          Professional audio transcription and analysis powered by cutting-edge AI.
+          Choose a plan that scales with your needs.
         </p>
       </div>
     </section>
