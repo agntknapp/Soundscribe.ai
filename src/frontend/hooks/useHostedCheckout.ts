@@ -1,54 +1,87 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import type { Paddle } from '@paddle/paddle-js';
 
 export function useHostedCheckout() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [paddle, setPaddle] = useState<Paddle | undefined>(undefined);
 
-  const createCheckout = async (priceId: string, userEmail?: string) => {
+  // Initialize Paddle SDK on mount
+  useEffect(() => {
+    const clientToken = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN;
+    const environment = process.env.NEXT_PUBLIC_PADDLE_ENV;
+
+    if (!clientToken || !environment) {
+      console.error('Paddle SDK initialization failed: Missing NEXT_PUBLIC_PADDLE_CLIENT_TOKEN or NEXT_PUBLIC_PADDLE_ENV');
+      setError('Paddle SDK not configured. Please check environment variables.');
+      return;
+    }
+
+    // Dynamic import to avoid TypeScript module resolution issues
+    import('@paddle/paddle-js')
+      .then(({ initializePaddle }) => {
+        return initializePaddle({
+          token: clientToken,
+          environment: environment as 'sandbox' | 'production',
+        });
+      })
+      .then((paddleInstance) => {
+        if (paddleInstance) {
+          setPaddle(paddleInstance);
+        } else {
+          console.error('Paddle SDK initialization failed: initializePaddle returned undefined');
+          setError('Failed to initialize Paddle SDK');
+        }
+      })
+      .catch((err) => {
+        console.error('Paddle SDK initialization error:', err);
+        setError('Failed to load Paddle SDK');
+      });
+  }, []);
+
+  const open = (priceId: string) => {
+    // Validate priceId
+    if (!priceId || typeof priceId !== 'string' || priceId.trim() === '') {
+      const errorMsg = 'Cannot open checkout: priceId is missing or invalid';
+      console.error(errorMsg, { priceId });
+      setError(errorMsg);
+      return;
+    }
+
+    // Validate Paddle is initialized
+    if (!paddle) {
+      const errorMsg = 'Cannot open checkout: Paddle SDK is not initialized yet';
+      console.error(errorMsg);
+      setError(errorMsg);
+      return;
+    }
+
+    // Validate Checkout API is available
+    if (!paddle.Checkout) {
+      const errorMsg = 'Cannot open checkout: Paddle.Checkout is undefined';
+      console.error(errorMsg);
+      setError(errorMsg);
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
     try {
-      const response = await fetch('/api/checkout/create', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          priceId,
-          quantity: 1,
-          ...(userEmail && { userEmail }),
-        }),
+      // Open Paddle hosted checkout
+      paddle.Checkout.open({
+        items: [{ priceId }],
       });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.details || 'Failed to create checkout');
-      }
-
-      const data = await response.json();
-
-      if (data.success && data.checkoutUrl) {
-        // Open Paddle hosted checkout in a new tab to preserve the app state
-        // Use window.open from a user-initiated click to avoid popup blockers
-        try {
-          window.open(data.checkoutUrl, '_blank', 'noopener,noreferrer');
-        } catch (openErr) {
-          // Fallback to navigating the current window if opening a new tab fails
-          window.location.href = data.checkoutUrl;
-        }
-      } else {
-        throw new Error('No checkout URL returned');
-      }
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to create checkout';
-      setError(errorMessage);
+      const errorMessage = err instanceof Error ? err.message : 'Failed to open checkout';
       console.error('Checkout error:', err);
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
   };
 
-  return { createCheckout, loading, error };
+  return { open, loading, error, isReady: !!paddle };
 }
