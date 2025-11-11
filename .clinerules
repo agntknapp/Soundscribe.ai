@@ -1,0 +1,52 @@
+# Soundscribe.ai Development Guidelines
+
+## Branch Strategy
+- Work on `main` branch by default
+- Only create branches when explicitly requested for major features or risky changes
+- If creating a branch, use naming: `feat/feature-name` or `fix/bug-name`
+
+## Sync Protocol
+- Before starting work: Remind me to pull latest changes from GitHub
+- After completing changes:
+  - Provide file change summary (see format below)
+  - Ask me to review before committing
+  - Remind me to push to GitHub after commit
+- Use conventional commit format: `feat:`, `fix:`, `chore:`, `docs:`
+
+## Change Summary Format
+After completing work, provide this summary:
+
+**Files Changed:**
+- `path/to/file.tsx` (+45 -12) - One sentence description of changes
+- `path/to/another.ts` (+8 -3) - One sentence description of changes
+
+Keep each description to one short sentence focusing on WHAT changed.
+
+## Tech Stack Context
+- **Framework:** Next.js with App Router
+- **Database & Auth:** Supabase
+- **Billing:** Paddle
+- **Transcription:** Modal.com (GPU-powered Whisper)
+- **Storage:** Cloudflare R2
+- **Env Management:** Doppler
+- **Deployment:** Vercel (assumed - main branch auto-deploys)
+
+## Production Awareness
+Alert me before making changes to:
+- Database schemas or migrations
+- Payment/billing flows (Paddle integration)
+- API routes that affect live users
+- Environment configurations
+- Transcription job processing logic
+
+## Code Preferences
+- Follow existing code style in the project
+- Keep components focused and single-purpose
+- Use TypeScript types consistently
+- Comment complex logic, especially around billing and transcription
+
+## Development Philosophy
+- Simplicity over complexity (solo dev project)
+- Ship iteratively
+- Test payment flows carefully
+- Main branch is production once app is live
