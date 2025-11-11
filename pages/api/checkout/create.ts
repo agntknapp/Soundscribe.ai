@@ -35,8 +35,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
     }
 
-    // Create Paddle transaction
-    const paddle = getPaddleInstance();
+    // Get Paddle instance with server-side API key
+    let paddle;
+    try {
+      paddle = getPaddleInstance();
+    } catch (error) {
+      console.error('Failed to initialize Paddle instance:', error);
+      return res.status(500).json({
+        error: 'Paddle SDK configuration error',
+        details: error instanceof Error ? error.message : 'Unknown error',
+      });
+    }
+
+    // Create Paddle transaction using server-side API
     const transaction = await paddle.transactions.create({
       items: [
         {
@@ -65,9 +76,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     });
   } catch (error) {
     console.error('Error creating checkout:', error);
+
+    // Provide specific error messages for authentication failures
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+
+    if (errorMessage.includes('authentication') || errorMessage.includes('Authentication')) {
+      return res.status(401).json({
+        error: 'Paddle authentication failed',
+        details: 'PADDLE_API_KEY is missing or invalid. Ensure you are using the server-side API Key, not the client token.',
+        hint: 'Add PADDLE_API_KEY to your Doppler secrets or .env file',
+      });
+    }
+
     return res.status(500).json({
       error: 'Failed to create checkout',
-      details: error instanceof Error ? error.message : 'Unknown error',
+      details: errorMessage,
     });
   }
 }
