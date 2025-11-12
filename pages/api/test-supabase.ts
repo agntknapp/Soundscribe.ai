@@ -133,21 +133,31 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // ============================================
       // TEST 5: Check table schema
       // ============================================
-      const { data: tablesData, error: tablesError } = await supabaseAdmin.rpc(
-        'get_tables_info',
-        {},
-        { count: 'exact' }
-      ).catch(async () => {
-        // Fallback: Try direct query to information_schema
-        return await supabaseAdmin
+      let tablesData: any = null;
+      let tablesError: any = null;
+      let method = 'rpc';
+
+      // Try RPC first
+      const rpcResult = await supabaseAdmin.rpc('get_tables_info', {});
+
+      if (rpcResult.error) {
+        // RPC failed, try direct query
+        method = 'fallback';
+        const fallbackResult = await supabaseAdmin
           .from('information_schema.tables')
           .select('table_name')
           .eq('table_schema', 'public')
           .in('table_name', ['transcription_jobs', 'transcriptions', 'user_profiles', 'usage_history']);
-      });
+
+        tablesData = fallbackResult.data;
+        tablesError = fallbackResult.error;
+      } else {
+        tablesData = rpcResult.data;
+        tablesError = rpcResult.error;
+      }
 
       results.tests.tableSchema = {
-        method: tablesError ? 'fallback' : 'rpc',
+        method,
         tables: tablesData || [],
         error: tablesError?.message || null,
       };
