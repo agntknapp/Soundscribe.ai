@@ -17,7 +17,7 @@ export default function Home({ user, country }: HomeProps) {
     <div>
       <HomePageBackground />
       <Header user={user} />
-      <HeroSection />
+      <HeroSection user={user} />
       <Pricing country={country} />
       <Footer />
     </div>
