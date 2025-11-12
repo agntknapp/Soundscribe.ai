@@ -29,7 +29,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // ============================================
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const secretKey = process.env.SUPABASE_SECRET_KEY;
 
     // Check for old anon key (should not be used)
     const oldAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -37,7 +37,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     results.tests.envVars = {
       supabaseUrlExists: !!supabaseUrl,
       publishableKeyExists: !!publishableKey,
-      serviceRoleKeyExists: !!serviceRoleKey,
+      secretKeyExists: !!secretKey,
       oldAnonKeyExists: !!oldAnonKey,
       warnings: [],
     };
@@ -91,10 +91,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     };
 
     // ============================================
-    // TEST 4: Test database connection with service role
+    // TEST 4: Test database connection with secret key
     // ============================================
-    if (serviceRoleKey) {
-      const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey, {
+    if (secretKey) {
+      const supabaseAdmin = createClient(supabaseUrl, secretKey, {
         auth: {
           autoRefreshToken: false,
           persistSession: false,
@@ -154,7 +154,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     } else {
       results.tests.databaseConnection = {
         skipped: true,
-        reason: 'SUPABASE_SERVICE_ROLE_KEY not available',
+        reason: 'SUPABASE_SECRET_KEY not available',
       };
     }
 

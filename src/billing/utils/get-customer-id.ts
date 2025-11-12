@@ -11,14 +11,14 @@ export async function getCustomerId(email?: string): Promise<string> {
   }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const key = process.env.SUPABASE_SECRET_KEY;
 
   if (!url || !key) {
     console.error('Missing Supabase configuration');
     return '';
   }
 
-  // Use service role key for server-side queries
+  // Use secret key for server-side queries
   const supabase = createClient(url, key);
 
   try {
