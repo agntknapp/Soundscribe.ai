@@ -1,311 +1,136 @@
-# Soundscribe.ai - Claude Code Workflow & Guidelines
+# Soundscribe.ai Development Guidelines
 
-## Project Overview
-Soundscribe.ai is an AI-powered audio transcription platform with:
-- Social OAuth (Google, Apple) + Magic Link authentication
-- Free tier: 3 transcriptions/month (always free)
-- Paid tier: Unlimited transcriptions via Paddle
-- Audio processing via Modal serverless functions
-- Storage via Cloudflare R2
+## Workflow & Branch Strategy
+- Work on `main` branch by default
+- Only create branches when explicitly requested for major features or risky changes
+- If creating a branch, use naming: `feat/feature-name` or `fix/bug-name`
+- Main branch deploys to production once app is live
 
-## Development Workflow
+## Sync Protocol
+**Before starting work:**
+- Remind me to pull latest changes from GitHub
+- Confirm you're working on the `main` branch
+- Ask what feature/task I want to work on
 
-### Before Starting Work
-1. **Sync first**: Always pull latest changes from git
-2. **Check branch**: Work on assigned branch or create feature branch
-3. **Review context**: Read relevant files before making changes
+**After completing work:**
+- Provide file change summary (see format below)
+- Ask me to review before committing
+- Remind me to push to GitHub after commit
 
-### During Work
-1. **Propose before implementing**: Describe changes and get approval
-2. **Use TodoWrite**: Track multi-step tasks
-3. **Small commits**: Commit logical units of work
-4. **Clear messages**: Follow conventional commits (feat:, fix:, refactor:, etc.)
+**Commit format:** Use conventional commits: `feat:`, `fix:`, `chore:`, `docs:`
 
-### After Completing Work
-1. **Summarize changes**: List all files modified with brief descriptions
-2. **Test locally**: Verify changes work before pushing
-3. **Push to branch**: Always push to designated branch
-4. **Alert blockers**: Call out any issues that need user intervention
+## Change Summary Format
+After completing work, provide this summary:
 
-## Architecture
+**Files Changed:**
+- `path/to/file.tsx` (+45 -12) - One sentence description of WHAT changed
+- `path/to/another.ts` (+8 -3) - One sentence description of WHAT changed
 
-### Tech Stack
-- **Frontend**: Next.js (Pages Router), React, TypeScript, Tailwind, shadcn/ui
-- **Auth**: Supabase Auth (Google OAuth, Apple OAuth, Magic Link)
-- **Database**: Supabase Postgres with RLS
-- **Backend**: Modal serverless functions (Python)
-- **Storage**: Cloudflare R2
-- **Payments**: Paddle Billing
+Keep descriptions brief and scannable.
 
-### Key Directories
-- `pages/` - Next.js pages and API routes
-- `src/frontend/components/` - React components
-- `src/auth/` - Auth utilities (client/server)
-- `modal_app/` - Modal serverless backend (Python)
-- `supabase/migrations/` - Database migrations
+## Tech Stack & Architecture
 
-### Database Tables
-- `customers` - Paddle customer data
-- `subscriptions` - Paddle subscription data
-- `transcriptions` - User transcriptions with status tracking
+**Hosting & Frontend:**
+- Next.js with App Router
+- Deployed on Cloudflare Pages
 
-### Modal Endpoints (already deployed)
-- `paddle_webhook` - Handles Paddle events
-- `create_checkout` - Creates Paddle checkout sessions
-- `create_portal_session` - Customer portal access
-- `get_subscriptions` - Fetches user subscriptions
-- `transcribe_audio` - Processes audio → text (TO ADD)
-- `handle_supabase_webhook` - DB change trigger (TO ADD)
+**Storage:**
+- Cloudflare R2 for all files (audio uploads + transcripts)
+- Upload flow: User → R2 bucket
+- Transcripts: Modal saves to R2 after processing
 
-## Design Guidelines
+**Transcription Processing:**
+- Modal.com (GPU-powered Whisper)
+- Handles English/Spanish mixed audio
+- Flow: R2 upload → Modal detects → transcribes → saves to R2
 
-### UI/UX Principles
-1. **Bare bones first**: Functionality over polish in MVP phase
-2. **Use shadcn/ui**: Leverage existing components from `src/frontend/components/ui/`
-3. **Responsive**: Mobile-first design
-4. **Accessible**: Proper ARIA labels, keyboard navigation
-5. **Loading states**: Show skeletons/spinners during async operations
+**Database & Auth:**
+- Supabase (authentication + database tables)
+- Tables track: file metadata, transcription status, user associations
+- Schema evolves based on what's needed beyond Paddle's hosted dashboard
 
-### Messaging Tone
-- Frame free tier as **value**, not limitation
-  - ✅ "Get 3 free transcriptions every month"
-  - ❌ "Only 3 transcriptions allowed"
-- When limit reached:
-  - "You've used your 3 free transcriptions this month! 🎉
-    Upgrade to Pro for unlimited transcriptions starting at $X/month"
-- Professional but friendly
+**Billing & Payments:**
+- Paddle (hosted checkout, billing portal, subscriptions, invoices)
+- Paddle owns the entire billing UX
+- Our tables supplement only when needed for app functionality
 
-### Color/Brand
-- Use existing Tailwind theme
-- Primary actions: Use `Button` default variant
-- Destructive actions: Use `variant="destructive"`
-- Gradients: Already defined in `HomePageBackground` component
+**Environment Management:**
+- Doppler for environment variables
 
-## Code Standards
+## Architecture Principles
+- **Hosted-first approach:** Leverage external services for complex operations
+- Paddle handles billing, Modal handles transcription, R2 handles storage
+- Our app is the glue: manage uploads, display transcripts, track status
+- Keep Supabase tables minimal - don't duplicate what Paddle provides
 
-### TypeScript
-- Strict mode enabled
-- Proper typing (avoid `any` except where necessary)
-- Interface over type for objects
-- Export types used across files
+## Production Safety Alerts
+Alert me before making changes to:
+- Database schemas or migrations
+- R2 bucket operations or file storage logic
+- Modal transcription processing logic
+- Payment/billing flows (Paddle integration)
+- Authentication flows
+- API routes that affect live users
+- Environment configurations
 
-### React/Next.js
-- Functional components with hooks
-- Use `getServerSideProps` for auth checks
-- Client-side rendering for interactive components
-- Import from `@/` alias for absolute paths
+## Code Preferences
+- Follow existing code style in the project
+- Keep components focused and single-purpose
+- Use TypeScript types consistently
+- Comment complex logic, especially around billing and transcription
+- Test payment flows carefully before pushing
 
-### Database
-- Always use RLS policies
-- Use service role only in API routes/Modal backend
-- Generate columns for computed values (e.g., `created_at_month`)
-- Index foreign keys and frequently queried columns
+## Development Philosophy
+- Simplicity over complexity (solo dev project)
+- Ship iteratively
+- Main branch is our workspace
+- Use hosted services for heavy lifting
 
-### Auth
-- Protected routes: Check session in `getServerSideProps`
-- Client auth: Use `createClient()` from `@/auth/client`
-- Server auth: Use `getSSRSession()` from `@/auth/pages-router`
-- Sign out: Always redirect to landing page
+## Design & UI Ownership
 
-## MVP Core Flow
+**Design Approval Process:**
+- Before implementing any new UI components, describe the proposed layout and get approval
+- Provide options when there are multiple reasonable design approaches
+- I own all design decisions - styling, layout, component structure
+- Start simple, then iterate based on my feedback
+- Use Tailwind for styling (already in the project)
 
-### 1. Landing Page (/)
-- Show hero with value proposition
-- Display auth buttons: [Google] [Apple] [Continue with Email]
-- Free tier messaging: "Sign up free - 3 transcriptions every month"
-- Link to pricing page
+**UI Philosophy:**
+- Clean, modern, professional SaaS aesthetic
+- Mobile-responsive by default
+- Accessibility matters (proper labels, keyboard nav, screen readers)
+- Fast and lightweight - avoid unnecessary complexity
 
-### 2. Upload Page (/upload) - PROTECTED
-- Check authentication → redirect if not logged in
-- Display usage: "2 of 3 free transcriptions remaining this month"
-- File input: Drag-drop or browse (accept audio formats)
-- Validate file before upload
-- Upload to R2 with progress indicator
-- Create DB record with status='pending'
-- Redirect to `/status/[id]`
-
-### 3. Transcription Processing (Modal)
-- Supabase DB INSERT triggers webhook to Modal
-- Modal `handle_supabase_webhook` receives notification
-- Modal `transcribe_audio` processes audio file
-- Updates DB: status='completed', r2_transcript_key='...'
-
-### 4. Status Page (/status/[id]) - PROTECTED
-- Fetch transcription record from DB
-- Poll every 2 seconds while status='processing'
-- Show loading state with spinner
-- When completed: Show download button
-- Download button generates signed R2 URL
-
-## Security Considerations
-
-### API Routes
-- Verify Supabase session before processing
-- Validate input data
-- Rate limit sensitive endpoints
-- Use HTTPS only in production
-
-### R2 Signed URLs
-- Short expiration (5 minutes for uploads, 1 hour for downloads)
-- Unique keys per file (use UUIDs)
-- Never expose R2 credentials to client
-
-### RLS Policies
-- Users can only view/create their own transcriptions
-- Service role can update any transcription (for Modal webhook)
-- Test policies before deploying
-
-## Free Tier Enforcement
-
-### Usage Tracking
-- Count transcriptions per user per UTC month
-- Query: `created_at_month = to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM')`
-- Check before allowing upload
-- Display remaining count prominently
-
-### Limit Reached Flow
-1. User tries to upload → Check count
-2. If >= 3: Block upload, show upgrade message
-3. Provide clear CTA: "Upgrade to Pro" → /pricing
-4. Link directly to Paddle checkout
-
-## Environment Variables Required
-
-### Frontend (.env.local)
+**Component Development:**
+- Build incrementally: basic structure → functionality → polish
+- Show me the basic version before adding fancy features
+- Separate data fetching logic from presentation components
+- Keep components reusable where sensible
 ```
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=
-NEXT_PUBLIC_PADDLE_ENV=sandbox
-NEXT_PUBLIC_MODAL_BASE_URL=
-R2_ACCOUNT_ID=
-R2_ACCESS_KEY_ID=
-R2_SECRET_ACCESS_KEY=
-R2_BUCKET_NAME=soundscribe-media
-```
-
-### Modal (secrets)
-```
-soundscribe-supabase:
-  SUPABASE_URL
-  SUPABASE_SERVICE_ROLE_KEY
-
-soundscribe-paddle:
-  PADDLE_API_KEY
-  PADDLE_ENVIRONMENT
-
-soundscribe-r2:
-  R2_ACCOUNT_ID
-  R2_ACCESS_KEY_ID
-  R2_SECRET_ACCESS_KEY
-  R2_BUCKET_NAME
-```
-
-## Git Practices
-
-### Branches
-- `main` - Production-ready code
-- `claude/*` - Feature branches for Claude Code sessions
-
-### Commits
-- Use conventional commits format
-- Examples:
-  - `feat: add upload page with R2 integration`
-  - `fix: correct transcription status polling`
-  - `refactor: simplify auth checks`
-  - `docs: update README with Modal setup`
-
-### Before Pushing
-1. Review all changes
-2. Test locally
-3. Check for sensitive data (keys, secrets)
-4. Ensure branch name starts with `claude/`
-
-## Common Patterns
-
-### Protected Page Template
-```tsx
-export const getServerSideProps: GetServerSideProps = async (context) => {
-  const session = await getSSRSession(context);
-
-  if (!session) {
-    return {
-      redirect: {
-        destination: '/',
-        permanent: false,
-      },
-    };
-  }
-
-  return {
-    props: { user: session.user },
-  };
-};
-```
-
-### Supabase Query with RLS
-```tsx
-const supabase = createClient();
-const { data, error } = await supabase
-  .from('transcriptions')
-  .select('*')
-  .eq('user_id', user.id)
-  .order('created_at', { ascending: false });
-```
-
-### R2 Upload with Pre-signed URL
-```tsx
-// Backend generates signed URL
-const signedUrl = await generateR2UploadUrl(key);
-
-// Frontend uploads directly to R2
-await fetch(signedUrl, {
-  method: 'PUT',
-  body: file,
-  headers: { 'Content-Type': file.type },
-});
-```
-
-## Alert Requirements
-
-### Ask Before:
-- Modifying auth flows
-- Changing database schema (except during planned migrations)
-- Updating payment integration
-- Modifying R2 bucket structure
-- Deploying to production
-
-### Alert User About:
-- Missing environment variables
-- Failed database migrations
-- Supabase RLS policy issues
-- Modal deployment requirements
-- Breaking API changes
-
-## Next Phase Features (Not MVP)
-
-- Transcription history page with search/filters
-- Delete/rename transcriptions
-- Export formats (TXT, SRT, VTT)
-- Batch upload
-- Team collaboration
-- Advanced analytics
-- Webhook notifications
-- API access for Pro users
-
-## Questions to Ask
-
-When implementing features, consider:
-1. Does this require authentication?
-2. Is this protected by RLS?
-3. Do we need loading states?
-4. What happens on error?
-5. Is this accessible (keyboard, screen readers)?
-6. Does this work on mobile?
-7. Do we need rate limiting?
-8. Should this be tracked in analytics?
 
 ---
 
-**Remember**: Ship fast, iterate often. Get the core flow working first, then polish. Always prioritize user experience and security.
+**Better Prompt for Claude Code:**
+```
+Hey! I've updated the .clinerules file with our complete workflow and architecture. Please read it now.
+
+Current status:
+- Just committed and pushed updated .clinerules
+- Ready to start work on main branch
+- I've pulled latest changes
+
+Let's build a simple Transcripts page (not a "dashboard" - just a focused page for viewing transcriptions).
+
+**Goal:** A clean page where users can see their uploaded files and transcription status.
+
+**Before you start coding:**
+1. Check our existing Supabase schema - what tables/columns do we have for tracking files and transcriptions?
+2. Propose a simple layout for this page:
+   - What should the URL/route be?
+   - What information should we display for each transcript?
+   - Should it be a table, cards, or list view?
+   - What actions should be available (view, download, delete)?
+
+**Show me your proposal first**, then we'll implement it together. I want to approve the design before we build.
+
+Remember: Start super simple. We can add features like search, filters, tabs, etc. later once the basic version works.
