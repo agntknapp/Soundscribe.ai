@@ -1,0 +1,38 @@
+
+> soundscribe-ai@0.1.0 build /home/user/Soundscribe.ai
+> next build
+
+   ▲ Next.js 16.0.1 (Turbopack)
+
+   Running TypeScript ...
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 4.1s
+   Collecting page data ...
+ ⚠ You are using an experimental edge runtime, the API might change.
+ ⚠ You are using an experimental edge runtime, the API might change.
+ ⚠ You are using an experimental edge runtime, the API might change.
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5) in 2.3s
+   Finalizing page optimization ...
+
+Route (pages)
+┌ ƒ /
+├   /_app
+├ ○ /404
+├ ƒ /api/auth/callback
+├ ƒ /api/checkout/create
+├ ƒ /api/customer-portal
+├ ƒ /api/paddle-webhook
+├ ƒ /api/subscriptions
+├ ○ /checkout/success (667 ms)
+├ ƒ /dashboard
+├ ○ /login (665 ms)
+├ ƒ /pricing
+└ ○ /signup (664 ms)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

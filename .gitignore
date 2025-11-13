@@ -8,6 +8,14 @@ node_modules
 out
 dist
 build
+.vercel
+.open-next
+
+# Cloudflare
+wrangler.toml
+wrangler.json
+wrangler.jsonc
+.wrangler
 
 # Environment variables
 .env
