@@ -1,0 +1,20 @@
+Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+┌──────────────────────────────┐
+│ OpenNext — Cloudflare deploy │
+└──────────────────────────────┘
+
+
+Populating R2 incremental cache...
+WARN Batch upload failed: Please set R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, and CF_ACCOUNT_ID environment variables to enable faster batch upload for remote R2.
+Falling back to sequential uploads...
+Using sequential cache uploads.
+[0G  2%|                                             | 1/49 [00:00:<00:00:, 0.00it/s][31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mReceived a malformed response from the API[0m
+
+  upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, ... (length = 216)
+  GET /memberships -> 503 Service Unavailable
+  
+  If you think this is a bug, please open an issue at: [4mhttps://github.com/cloudflare/workers-sdk/issues/new/choose[0m
+
+
+ERROR Wrangler command failed
