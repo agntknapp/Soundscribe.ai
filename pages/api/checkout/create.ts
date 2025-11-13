@@ -1,3 +1,5 @@
+export const runtime = 'edge';
+
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getPaddleInstance } from '@/billing/utils/get-paddle-instance';
 import { createApiClient } from '@/auth/pages-router';

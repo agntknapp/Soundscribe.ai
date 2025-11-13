@@ -1,3 +1,5 @@
+export const runtime = 'edge';
+
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { Paddle } from '@paddle/paddle-node-sdk';
 import { ProcessWebhook } from '@/billing/utils/process-webhook';
