@@ -1,4 +1,4 @@
-export const runtime = 'experimental-edge';
+/// REMOVED_EDGE: export const runtime = 'server';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';

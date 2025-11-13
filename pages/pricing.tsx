@@ -1,4 +1,4 @@
-export const runtime = 'experimental-edge';
+/// REMOVED_EDGE: export const runtime = 'server';
 
 import { GetServerSideProps } from 'next';
 import { Pricing } from '@/frontend/components/home/pricing/pricing';
