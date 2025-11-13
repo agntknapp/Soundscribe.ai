@@ -12,15 +12,15 @@ build
 .open-next
 
 # Cloudflare
-wrangler.toml
-wrangler.json
-wrangler.jsonc
+# Note: wrangler.jsonc is committed (no secrets), but local override files are ignored
+wrangler.toml.local
 .wrangler
 
 # Environment variables
 .env
 .env*.local
 .env.mcp
+.dev.vars
 modal_app/.env.modal
 
 # MCP Configuration (may contain sensitive data)
