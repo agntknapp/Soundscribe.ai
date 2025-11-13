@@ -1,0 +1,15 @@
+Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+┌──────────────────────────────┐
+│ OpenNext — Cloudflare deploy │
+└──────────────────────────────┘
+
+
+Populating R2 incremental cache...
+WARN Batch upload failed: Please set R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, and CF_ACCOUNT_ID environment variables to enable faster batch upload for remote R2.
+Falling back to sequential uploads...
+Using sequential cache uploads.
+[0G  2%|                                             | 1/49 [00:00:<00:00:, 0.00it/s][31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mIn a non-interactive environment, it's necessary to set a CLOUDFLARE_API_TOKEN environment variable for wrangler to work. Please go to https://developers.cloudflare.com/fundamentals/api/get-started/create-token/ for instructions on how to create an api token, and assign its value to CLOUDFLARE_API_TOKEN.[0m
+
+
+ERROR Wrangler command failed
