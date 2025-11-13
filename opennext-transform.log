@@ -1,0 +1,99 @@
+Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+┌─────────────────────────────┐
+│ OpenNext — Cloudflare build │
+└─────────────────────────────┘
+
+App directory: /home/user/Soundscribe.ai
+Next.js version : 16.0.1
+@opennextjs/cloudflare version: 1.12.0
+@opennextjs/aws version: 3.8.5
+
+┌─────────────────────────────────┐
+│ OpenNext — Building Next.js app │
+└─────────────────────────────────┘
+
+
+> soundscribe-ai@0.1.0 build /home/user/Soundscribe.ai
+> next build
+
+   ▲ Next.js 16.0.1 (Turbopack)
+
+   Running TypeScript ...
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 7.4s
+   Collecting page data ...
+ ⚠ You are using an experimental edge runtime, the API might change.
+ ⚠ You are using an experimental edge runtime, the API might change.
+ ⚠ You are using an experimental edge runtime, the API might change.
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5) in 2.5s
+   Finalizing page optimization ...
+
+Route (pages)
+┌ ƒ /
+├   /_app
+├ ○ /404
+├ ƒ /api/auth/callback
+├ ƒ /api/checkout/create
+├ ƒ /api/customer-portal
+├ ƒ /api/paddle-webhook
+├ ƒ /api/subscriptions
+├ ○ /checkout/success (698 ms)
+├ ƒ /dashboard
+├ ○ /login (696 ms)
+├ ƒ /pricing
+└ ○ /signup (696 ms)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+┌──────────────────────────────┐
+│ OpenNext — Generating bundle │
+└──────────────────────────────┘
+
+Bundling middleware function...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+opennextjs-cloudflare build
+
+Build an OpenNext Cloudflare worker
+
+Options:
+      --help                        Show help                          [boolean]
+      --version                     Show version number                [boolean]
+  -c, --config                      Path to Wrangler configuration file [string]
+      --configPath                  Path to Wrangler configuration file
+                                                           [deprecated] [string]
+  -e, --env                         Wrangler environment to use for operations
+                                                                        [string]
+  -s, --skipNextBuild, --skipBuild  Skip building the Next.js app
+                                                      [boolean] [default: false]
+      --noMinify                    Disable worker minification
+                                                      [boolean] [default: false]
+      --skipWranglerConfigCheck     Skip checking for a Wrangler config
+                                                      [boolean] [default: false]
+      --openNextConfigPath          Path to the OpenNext configuration file
+                                                                        [string]
+
+Error: 
+--------------------------------------------------------------------------------
+pages/dashboard/react-loadable-manifest cannot use the edge runtime.
+OpenNext requires edge runtime function to be defined in a separate function.
+See the docs for more information on how to bundle edge runtime functions.
+--------------------------------------------------------------------------------
+        
+    at computeCopyFilesForPage (file:///home/user/Soundscribe.ai/node_modules/.pnpm/@opennextjs+aws@3.8.5/node_modules/@opennextjs/aws/dist/build/copyTracedFiles.js:108:23)
+    at file:///home/user/Soundscribe.ai/node_modules/.pnpm/@opennextjs+aws@3.8.5/node_modules/@opennextjs/aws/dist/build/copyTracedFiles.js:173:9
+    at Array.forEach (<anonymous>)
+    at copyTracedFiles (file:///home/user/Soundscribe.ai/node_modules/.pnpm/@opennextjs+aws@3.8.5/node_modules/@opennextjs/aws/dist/build/copyTracedFiles.js:172:12)
+    at generateBundle (file:///home/user/Soundscribe.ai/node_modules/.pnpm/@opennextjs+cloudflare@1.12.0_wrangler@4.47.0/node_modules/@opennextjs/cloudflare/dist/cli/build/open-next/createServerBundle.js:121:60)
+    at createServerBundle (file:///home/user/Soundscribe.ai/node_modules/.pnpm/@opennextjs+cloudflare@1.12.0_wrangler@4.47.0/node_modules/@opennextjs/cloudflare/dist/cli/build/open-next/createServerBundle.js:75:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async build (file:///home/user/Soundscribe.ai/node_modules/.pnpm/@opennextjs+cloudflare@1.12.0_wrangler@4.47.0/node_modules/@opennextjs/cloudflare/dist/cli/build/build.js:70:5)
+    at async buildCommand (file:///home/user/Soundscribe.ai/node_modules/.pnpm/@opennextjs+cloudflare@1.12.0_wrangler@4.47.0/node_modules/@opennextjs/cloudflare/dist/cli/commands/build.js:21:5)
