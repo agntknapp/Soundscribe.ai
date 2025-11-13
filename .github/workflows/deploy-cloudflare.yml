@@ -1,0 +1,55 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Doppler CLI
+        uses: dopplerhq/cli-action@v3
+
+      - name: Setup pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.11.1 --activate
+
+      - name: Install dependencies
+        env:
+          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
+        run: doppler run -- pnpm install --frozen-lockfile
+
+      - name: Build Next.js
+        env:
+          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
+        run: doppler run -- pnpm run build
+
+      - name: Build OpenNext artifacts
+        env:
+          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
+        run: doppler run -- npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
+
+      - name: Verify artifacts
+        run: |
+          if [ ! -d ".open-next" ] && [ ! -d ".cloudflare" ]; then
+            echo "ERROR: OpenNext transform did not produce Cloudflare artifacts"
+            exit 1
+          fi
+          echo "✅ Artifacts verified: $(ls -lh .open-next/worker.js)"
+
+      - name: Deploy to Cloudflare
+        env:
+          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
+        run: doppler run -- npx opennextjs-cloudflare deploy
