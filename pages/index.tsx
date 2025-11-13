@@ -1,3 +1,5 @@
+export const runtime = 'experimental-edge';
+
 import { GetServerSideProps } from 'next';
 import { User } from '@supabase/supabase-js';
 import Header from '@/frontend/components/home/header/header';
