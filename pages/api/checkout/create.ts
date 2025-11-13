@@ -1,4 +1,4 @@
-export const runtime = 'edge';
+/// REMOVED_EDGE: export const runtime = 'server';
 
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getPaddleInstance } from '@/billing/utils/get-paddle-instance';

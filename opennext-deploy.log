@@ -1,0 +1,66 @@
+Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+┌─────────────────────────────┐
+│ OpenNext — Cloudflare build │
+└─────────────────────────────┘
+
+App directory: /home/user/Soundscribe.ai
+Next.js version : 16.0.1
+@opennextjs/cloudflare version: 1.12.0
+@opennextjs/aws version: 3.8.5
+
+┌─────────────────────────────────┐
+│ OpenNext — Building Next.js app │
+└─────────────────────────────────┘
+
+
+> soundscribe-ai@0.1.0 build /home/user/Soundscribe.ai
+> next build
+
+   ▲ Next.js 16.0.1 (Turbopack)
+
+   Running TypeScript ...
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 6.6s
+   Collecting page data ...
+   Generating static pages (0/6) ...
+   Generating static pages (1/6) 
+   Generating static pages (2/6) 
+   Generating static pages (4/6) 
+ ✓ Generating static pages (6/6) in 2.5s
+   Finalizing page optimization ...
+
+Route (pages)
+┌ ƒ /
+├   /_app
+├ ○ /404
+├ ƒ /api/auth/callback
+├ ƒ /api/checkout/create
+├ ƒ /api/customer-portal
+├ ƒ /api/paddle-webhook
+├ ƒ /api/subscriptions
+├ ○ /checkout/success (725 ms)
+├ ○ /dashboard (722 ms)
+├ ○ /login (722 ms)
+├ ƒ /pricing
+└ ○ /signup (722 ms)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+┌──────────────────────────────┐
+│ OpenNext — Generating bundle │
+└──────────────────────────────┘
+
+Bundling middleware function...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+Applying code patches: 3.517s
+# copyPackageTemplateFiles
+[35m⚙️ Bundling the OpenNext server...
+[0m
+[35mWorker saved in `.open-next/worker.js` 🚀
+[0m
+OpenNext build complete.
