@@ -54,5 +54,5 @@ jobs:
         env:
           DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
         run: |
-          # Doppler injects all secrets including CLOUDFLARE_API_TOKEN
-          doppler run -- npx wrangler deploy --config wrangler.jsonc
+          # Deploy using wrangler pages deploy for Workers with Assets
+          doppler run -- npx wrangler pages deploy .open-next --project-name=soundscribe-ai
