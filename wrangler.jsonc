@@ -12,8 +12,8 @@
 		// OpenNext incremental cache bucket
 		{
 			"binding": "NEXT_INC_CACHE_R2_BUCKET",
-			"bucket_name": "soundscribe-cache",
-			"preview_bucket_name": "soundscribe-cache-preview"
+			"bucket_name": "soundscribe",
+			"preview_bucket_name": "soundscribe-preview"
 		},
 		// Media storage bucket (from Doppler R2_BUCKET_NAME)
 		{
