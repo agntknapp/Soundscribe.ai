@@ -9,14 +9,17 @@
 		"binding": "ASSETS"
 	},
 	"r2_buckets": [
-		// Use R2 incremental cache
-		// See https://opennext.js.org/cloudflare/caching
+		// OpenNext incremental cache bucket
 		{
 			"binding": "NEXT_INC_CACHE_R2_BUCKET",
-			// Create the bucket before deploying
-			// You can change the bucket name if you want
-			// See https://developers.cloudflare.com/workers/wrangler/commands/#r2-bucket-create
-			"bucket_name": "cache"
+			"bucket_name": "soundscribe-cache",
+			"preview_bucket_name": "soundscribe-cache-preview"
+		},
+		// Media storage bucket (from Doppler R2_BUCKET_NAME)
+		{
+			"binding": "MEDIA_BUCKET",
+			"bucket_name": "soundscribe",
+			"preview_bucket_name": "soundscribe-preview"
 		}
 	]
 }

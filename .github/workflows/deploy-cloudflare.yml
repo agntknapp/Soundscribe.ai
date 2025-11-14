@@ -52,4 +52,6 @@ jobs:
       - name: Deploy to Cloudflare
         env:
           DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
-        run: doppler run -- npx opennextjs-cloudflare deploy -- --keep-vars
+        run: |
+          # Doppler injects all secrets including CLOUDFLARE_API_TOKEN
+          doppler run -- npx opennextjs-cloudflare deploy
