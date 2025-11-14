@@ -10,4 +10,8 @@ export default defineCloudflareConfig({
 	incrementalCache: withRegionalCache(r2IncrementalCache, {
 		mode: "long-lived",
 	}),
+	// Force bundle Radix UI dependencies to avoid runtime module errors
+	cloudFront: {
+		externalDependencies: ["@radix-ui/react-toast"],
+	},
 });
