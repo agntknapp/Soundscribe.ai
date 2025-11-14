@@ -23,6 +23,11 @@ jobs:
           node-version: '22'
           cache: 'pnpm'
 
+      - name: Clean build artifacts
+        run: |
+          rm -rf .next .open-next node_modules/.cache
+          echo "✅ Cleaned build artifacts and caches"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 

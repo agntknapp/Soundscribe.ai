@@ -1,5 +1,13 @@
 # Soundscribe.ai Development Guidelines
 
+## Branching Policy
+- Always work directly on `main` branch
+- No feature branches unless explicitly instructed
+- Commit directly to main
+- Push to main immediately after each commit
+- GitHub Actions auto-deploys on push to main
+- Verify deployment succeeded before considering task complete
+
 ## Workflow & Branch Strategy
 - Work on `main` branch by default
 - Only create branches when explicitly requested for major features or risky changes
