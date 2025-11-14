@@ -55,4 +55,4 @@ jobs:
           DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
         run: |
           # Doppler injects all secrets including CLOUDFLARE_API_TOKEN
-          doppler run -- npx wrangler deploy
+          doppler run -- npx wrangler deploy --config wrangler.jsonc
