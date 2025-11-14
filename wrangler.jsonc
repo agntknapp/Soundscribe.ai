@@ -1,0 +1,26 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "soundscribe-ai",
+	"account_id": "d533095b78d63a31feaced5d943e0080",
+	"compatibility_date": "2025-11-11",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"r2_buckets": [
+		// OpenNext incremental cache bucket
+		{
+			"binding": "NEXT_INC_CACHE_R2_BUCKET",
+			"bucket_name": "soundscribe",
+			"preview_bucket_name": "soundscribe-preview"
+		},
+		// Media storage bucket (from Doppler R2_BUCKET_NAME)
+		{
+			"binding": "MEDIA_BUCKET",
+			"bucket_name": "soundscribe",
+			"preview_bucket_name": "soundscribe-preview"
+		}
+	]
+}
