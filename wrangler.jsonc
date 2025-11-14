@@ -2,6 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
 	"name": "soundscribe-ai",
+	"account_id": "d533095b78d63a31feaced5d943e0080",
 	"compatibility_date": "2025-11-11",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": {

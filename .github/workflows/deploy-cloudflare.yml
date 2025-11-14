@@ -23,23 +23,14 @@ jobs:
           node-version: '22'
           cache: 'pnpm'
 
-      - name: Install Doppler CLI
-        uses: dopplerhq/cli-action@v3
-
       - name: Install dependencies
-        env:
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
-        run: doppler run -- pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Build Next.js
-        env:
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
-        run: doppler run -- pnpm run build
+        run: pnpm run build
 
       - name: Build OpenNext artifacts
-        env:
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
-        run: doppler run -- npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
+        run: npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
 
       - name: Verify artifacts
         run: |
@@ -51,7 +42,8 @@ jobs:
 
       - name: Deploy to Cloudflare
         env:
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          # Doppler injects all secrets including CLOUDFLARE_API_TOKEN
-          doppler run -- npx wrangler deploy
+          # Deploy using wrangler pages deploy for Workers with Assets
+          npx wrangler pages deploy .open-next --project-name=soundscribe-ai
