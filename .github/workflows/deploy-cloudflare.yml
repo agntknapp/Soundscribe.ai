@@ -50,5 +50,5 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          # Deploy using wrangler pages deploy for Workers with Assets
-          npx wrangler pages deploy .open-next --project-name=soundscribe-ai
+          # Deploy using OpenNext's built-in Cloudflare Workers deployment
+          npx opennextjs-cloudflare deploy
