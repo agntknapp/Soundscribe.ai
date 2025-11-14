@@ -50,5 +50,5 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          # Deploy using OpenNext's built-in Cloudflare Workers deployment
-          npx opennextjs-cloudflare deploy
+          # Deploy as Cloudflare Worker (not Pages)
+          npx wrangler deploy
