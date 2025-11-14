@@ -106,12 +106,29 @@ function serializeCookie(name: string, value: string, options: CookieOptions = {
 /**
  * Get current user session from API route
  * Returns null if not authenticated
+ *
+ * SECURITY: Uses getUser() for proper asymmetric JWT validation (RS256)
+ * getUser() validates the JWT signature with Supabase's servers
+ * getSession() alone only reads cookies without verification
  */
 export async function getSession(req: NextApiRequest, res: NextApiResponse) {
   const supabase = createApiClient(req, res);
+
+  // Validate JWT signature with Supabase (asymmetric verification)
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    return null;
+  }
+
+  // Return session after user verification
   const {
     data: { session },
   } = await supabase.auth.getSession();
+
   return session;
 }
 
@@ -130,11 +147,28 @@ export async function requireAuth(req: NextApiRequest, res: NextApiResponse) {
 /**
  * Get current user session from getServerSideProps
  * Returns null if not authenticated
+ *
+ * SECURITY: Uses getUser() for proper asymmetric JWT validation (RS256)
+ * getUser() validates the JWT signature with Supabase's servers
+ * getSession() alone only reads cookies without verification
  */
 export async function getSSRSession(context: GetServerSidePropsContext) {
   const supabase = createSSRClient(context);
+
+  // Validate JWT signature with Supabase (asymmetric verification)
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    return null;
+  }
+
+  // Return session after user verification
   const {
     data: { session },
   } = await supabase.auth.getSession();
+
   return session;
 }
