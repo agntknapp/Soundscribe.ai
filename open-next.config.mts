@@ -10,4 +10,6 @@ export default defineCloudflareConfig({
 	incrementalCache: withRegionalCache(r2IncrementalCache, {
 		mode: "long-lived",
 	}),
+	// Mark Paddle SDK as external - will be resolved at runtime on Cloudflare
+	external: ["@paddle/paddle-node-sdk"],
 });
