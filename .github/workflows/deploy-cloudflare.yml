@@ -59,9 +59,16 @@ jobs:
 
           # Move assets from subdirectory to root for Pages deployment
           if [ -d ".open-next/assets" ]; then
-            echo "Moving assets to root of .open-next for Pages deployment..."
+            echo "Moving assets recursively to root of .open-next for Pages deployment..."
             cp -r .open-next/assets/* .open-next/
+            rm -rf .open-next/assets  # Clean up to avoid duplicates
             echo "✅ Assets moved to root"
+
+            # Verify asset structure post-move
+            if [ -d ".open-next/_next/static" ]; then
+              echo "Asset structure post-move:"
+              ls -la .open-next/_next/static | head -20
+            fi
           fi
 
           echo "✅ Artifacts verified and prepped:"
@@ -78,3 +85,14 @@ jobs:
           npx wrangler pages deploy .open-next \
             --project-name=${{ env.CF_PAGES_PROJECT }} \
             --commit-dirty=true
+
+      - name: Verify Deployment
+        run: |
+          echo "✅ Deployment complete!"
+          echo "Note: Each Pages deployment gets a unique URL with fresh cache."
+          echo "If assets are still 404ing, check that .open-next/_next/static exists with files."
+          if [ -d ".open-next/_next/static" ]; then
+            echo "Static assets found in deployment directory ✓"
+          else
+            echo "⚠️  WARNING: .open-next/_next/static directory not found!"
+          fi
