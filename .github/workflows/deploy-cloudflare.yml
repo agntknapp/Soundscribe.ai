@@ -8,6 +8,8 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      CF_PAGES_PROJECT: soundscribe-ai
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -37,27 +39,42 @@ jobs:
       - name: Build OpenNext artifacts
         run: npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
 
-      - name: Prepare for Pages Functions deployment
+      - name: Verify and Prep OpenNext artifacts
         run: |
-          # OpenNext generates worker.js (Workers format)
-          # Pages Functions expects _worker.js - create it
-          cp .open-next/worker.js .open-next/_worker.js
-          echo "✅ Created _worker.js for Pages Functions"
-
-          # Create wrangler.toml for Pages compatibility flags
-          echo 'name = "soundscribe-ai"' > .open-next/wrangler.toml
-          echo 'compatibility_date = "2025-11-15"' >> .open-next/wrangler.toml
-          echo 'compatibility_flags = ["nodejs_compat"]' >> .open-next/wrangler.toml
-          echo "✅ Created wrangler.toml with nodejs_compat flag"
-
-      - name: Verify artifacts
-        run: |
-          if [ ! -d ".open-next" ] || [ ! -f ".open-next/_worker.js" ]; then
-            echo "ERROR: OpenNext build failed or _worker.js not created"
-            exit 1
+          # Check for _worker.js, create from worker.js if needed
+          if [ ! -f ".open-next/_worker.js" ]; then
+            echo "ERROR: OpenNext build failed, _worker.js not found."
+            if [ -f ".open-next/worker.js" ]; then
+              echo "Found worker.js, renaming to _worker.js"
+              mv .open-next/worker.js .open-next/_worker.js
+            else
+              exit 1
+            fi
           fi
-          echo "✅ Build complete:"
-          ls -lh .open-next/worker.js .open-next/_worker.js
+
+          # Create wrangler.toml if it doesn't exist
+          if [ ! -f ".open-next/wrangler.toml" ]; then
+            echo "wrangler.toml not found, creating..."
+            echo "name = \"${{ env.CF_PAGES_PROJECT }}\"" > .open-next/wrangler.toml
+          fi
+
+          # Inject compatibility flags if missing
+          if ! grep -q 'compatibility_flags' .open-next/wrangler.toml; then
+            cat >> .open-next/wrangler.toml <<'EOF'
+          compatibility_flags = ["nodejs_compat"]
+          EOF
+          fi
+
+          # Inject compatibility date if missing
+          if ! grep -q 'compatibility_date' .open-next/wrangler.toml; then
+            echo 'compatibility_date = "2025-11-15"' >> .open-next/wrangler.toml
+          fi
+
+          echo "✅ Artifacts verified and prepped:"
+          ls -la .open-next
+          echo ""
+          echo "📄 wrangler.toml contents:"
+          cat .open-next/wrangler.toml
 
       - name: Deploy to Cloudflare Pages
         env:
@@ -66,4 +83,4 @@ jobs:
         run: |
           # Deploy to Cloudflare Pages
           # nodejs_compat flag is set in .open-next/wrangler.toml
-          npx wrangler pages deploy .open-next --project-name=soundscribe-ai
+          npx wrangler pages deploy .open-next --project-name=${{ env.CF_PAGES_PROJECT }}
