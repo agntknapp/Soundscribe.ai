@@ -50,5 +50,5 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          # Deploy as Cloudflare Worker (not Pages)
-          npx wrangler deploy
+          # Deploy to Cloudflare Pages
+          npx wrangler pages deploy .open-next --project-name=soundscribe-ai
