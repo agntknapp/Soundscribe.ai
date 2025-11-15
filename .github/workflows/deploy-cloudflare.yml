@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-cloudflare-pages-${{ github.ref }}
+  group: cloudflare-pages-production
   cancel-in-progress: true
 
 jobs:
