@@ -1,19 +1,33 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "soundscribe-ai",
+	"type": "javascript",
+	"main": ".open-next/_worker.js",
 	"compatibility_date": "2025-11-15",
-	"compatibility_flags": ["nodejs_compat"],
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
 	"pages_build_output_dir": ".open-next",
 	"r2_buckets": [
 		{
 			"binding": "NEXT_INC_CACHE_R2_BUCKET",
 			"bucket_name": "soundscribe",
-			"preview_bucket_name": "soundscribe-preview"
+			"preview_bucket_name": "soundscribe-preview",
+			"jurisdiction": "eu"
 		},
 		{
 			"binding": "MEDIA_BUCKET",
-			"bucket_name": "soundscribe",
-			"preview_bucket_name": "soundscribe-preview"
+			"bucket_name": "soundscribe-media",
+			"preview_bucket_name": "soundscribe-media-preview",
+			"jurisdiction": "eu"
 		}
-	]
+	],
+	"env": {
+		"production": {
+			"name": "soundscribe-ai"
+		},
+		"staging": {
+			"name": "soundscribe-ai-staging"
+		}
+	}
 }
