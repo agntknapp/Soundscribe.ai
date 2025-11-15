@@ -57,6 +57,13 @@ jobs:
             fi
           fi
 
+          # Move assets from subdirectory to root for Pages deployment
+          if [ -d ".open-next/assets" ]; then
+            echo "Moving assets to root of .open-next for Pages deployment..."
+            cp -r .open-next/assets/* .open-next/
+            echo "✅ Assets moved to root"
+          fi
+
           echo "✅ Artifacts verified and prepped:"
           ls -la .open-next
           echo ""
