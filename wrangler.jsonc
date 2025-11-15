@@ -10,13 +10,7 @@
 		{
 			"binding": "NEXT_INC_CACHE_R2_BUCKET",
 			"bucket_name": "soundscribe",
-			"preview_bucket_name": "soundscribe-preview",
-			"jurisdiction": "eu"
-		},
-		{
-			"binding": "MEDIA_BUCKET",
-			"bucket_name": "soundscribe-media",
-			"preview_bucket_name": "soundscribe-media-preview",
+			"preview_bucket_name": "soundscribe",
 			"jurisdiction": "eu"
 		}
 	]

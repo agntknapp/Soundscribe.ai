@@ -47,13 +47,14 @@ Configure these secrets in your GitHub repository settings (`Settings` → `Secr
 
 ## R2 Bucket Setup
 
-Before deploying, create the required R2 buckets in your Cloudflare account:
+Before deploying, ensure you have the required R2 bucket in your Cloudflare account:
 
 1. Go to **R2** section in Cloudflare Dashboard
-2. Create the following buckets:
-   - `soundscribe-media` (production)
-   - `soundscribe-media-preview` (preview/staging)
-3. Note the bucket names match the bindings in `wrangler.toml`
+2. Ensure the `soundscribe` bucket exists (used for all storage with folder prefixes):
+   - `incremental-cache/` - Next.js build cache
+   - `Media/` - User audio uploads
+   - `Transcripts/` - Generated transcripts
+3. Note the bucket name matches the binding in `wrangler.jsonc`
 
 ## Workflow Triggers
 
@@ -81,21 +82,31 @@ The workflow runs on:
 
 ## Key Configuration Details
 
-### wrangler.toml Structure
+### wrangler.jsonc Structure
 
-The workflow generates a Pages-compatible `wrangler.toml`:
+The project uses a Pages-compatible `wrangler.jsonc`:
 
-```toml
-name = "soundscribe-ai"
-compatibility_date = "2025-11-15"
-compatibility_flags = ["nodejs_compat"]
-pages_build_output_dir = ".open-next"
-
-[[r2_buckets]]
-binding = "MEDIA_BUCKET"
-bucket_name = "soundscribe-media"
-preview_bucket_name = "soundscribe-media-preview"
+```jsonc
+{
+  "name": "soundscribe-ai",
+  "compatibility_date": "2025-11-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": ".open-next",
+  "r2_buckets": [
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "soundscribe",
+      "preview_bucket_name": "soundscribe",
+      "jurisdiction": "eu"
+    }
+  ]
+}
 ```
+
+**Note:** This uses a single `soundscribe` bucket with folder prefixes:
+- `incremental-cache/` - Managed automatically by OpenNext
+- `Media/` - For user audio uploads (when implemented)
+- `Transcripts/` - For generated transcripts (when implemented)
 
 **Important:**
 - ❌ **No `account_id`**: Pages projects don't support this field
@@ -145,9 +156,10 @@ ls -la .open-next/
 ### R2 bucket binding errors
 
 **Solution**:
-1. Verify buckets exist in Cloudflare Dashboard
-2. Check bucket names match in `wrangler.toml`
+1. Verify the `soundscribe` bucket exists in Cloudflare Dashboard
+2. Check bucket name matches in `wrangler.jsonc`
 3. Ensure API token has R2 permissions
+4. Verify the bucket uses folder prefixes: `incremental-cache/`, `Media/`, `Transcripts/`
 
 ## Manual Deployment
 
@@ -166,18 +178,9 @@ pnpm exec open-next build --platform cloudflare
 # Rename worker file
 mv .open-next/worker.js .open-next/_worker.js
 
-# Create wrangler.toml (without account_id)
-cat > wrangler.toml << 'EOF'
-name = "soundscribe-ai"
-compatibility_date = "2025-11-15"
-compatibility_flags = ["nodejs_compat"]
-pages_build_output_dir = ".open-next"
-
-[[r2_buckets]]
-binding = "MEDIA_BUCKET"
-bucket_name = "soundscribe-media"
-preview_bucket_name = "soundscribe-media-preview"
-EOF
+# Verify wrangler.jsonc (already configured)
+cat wrangler.jsonc
+# Should show single NEXT_INC_CACHE_R2_BUCKET binding to "soundscribe" bucket
 
 # Deploy (ensure you're logged in with wrangler)
 export CLOUDFLARE_ACCOUNT_ID="your-account-id"
