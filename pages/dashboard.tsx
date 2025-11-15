@@ -8,7 +8,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/fro
 import { Skeleton } from '@/frontend/components/ui/skeleton';
 import { Badge } from '@/frontend/components/ui/badge';
 import Link from 'next/link';
-import type { Subscription } from '@paddle/paddle-node-sdk';
+// import type { Subscription } from '@paddle/paddle-node-sdk'; // Disabled for MVP
+
+// Placeholder type for MVP - will use Paddle SDK type after re-integration
+type Subscription = {
+  id: string;
+  status: string;
+  items?: Array<{
+    price?: {
+      description?: string;
+    };
+  }>;
+  currentBillingPeriod?: {
+    endsAt: string;
+  };
+};
 
 interface SubscriptionResponse {
   data: Subscription[];
