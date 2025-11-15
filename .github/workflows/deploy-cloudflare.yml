@@ -44,6 +44,14 @@ jobs:
           cp .open-next/worker.js .open-next/_worker.js
           echo "✅ Created _worker.js for Pages Functions"
 
+          # Create wrangler.toml for Pages compatibility flags
+          cat > .open-next/wrangler.toml <<'EOF'
+name = "soundscribe-ai"
+compatibility_date = "2025-11-15"
+compatibility_flags = ["nodejs_compat"]
+EOF
+          echo "✅ Created wrangler.toml with nodejs_compat flag"
+
       - name: Verify artifacts
         run: |
           if [ ! -d ".open-next" ] || [ ! -f ".open-next/_worker.js" ]; then
@@ -58,7 +66,6 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          # Deploy to Cloudflare Pages with nodejs_compat flag
-          npx wrangler pages deploy .open-next \
-            --project-name=soundscribe-ai \
-            --compatibility-flags=nodejs_compat
+          # Deploy to Cloudflare Pages
+          # nodejs_compat flag is set in .open-next/wrangler.toml
+          npx wrangler pages deploy .open-next --project-name=soundscribe-ai
