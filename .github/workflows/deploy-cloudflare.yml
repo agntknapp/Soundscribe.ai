@@ -37,13 +37,21 @@ jobs:
       - name: Build OpenNext artifacts
         run: npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
 
+      - name: Prepare for Pages Functions deployment
+        run: |
+          # OpenNext generates worker.js (Workers format)
+          # Pages Functions expects _worker.js - create it
+          cp .open-next/worker.js .open-next/_worker.js
+          echo "✅ Created _worker.js for Pages Functions"
+
       - name: Verify artifacts
         run: |
-          if [ ! -d ".open-next" ] && [ ! -d ".cloudflare" ]; then
+          if [ ! -d ".open-next" ]; then
             echo "ERROR: OpenNext transform did not produce Cloudflare artifacts"
             exit 1
           fi
-          echo "✅ Artifacts verified: $(ls -lh .open-next/worker.js)"
+          echo "✅ Artifacts verified:"
+          ls -lh .open-next/worker.js .open-next/_worker.js
 
       - name: Deploy to Cloudflare
         env:
