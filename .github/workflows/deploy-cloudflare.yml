@@ -58,17 +58,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
-      - name: Install Doppler CLI
-        uses: dopplerhq/cli-action@v3
-
-      - name: Inject secrets from Doppler
-        id: doppler
-        run: |
-          doppler secrets download --no-file --format env > .env.production.local
-        env:
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
-        continue-on-error: true
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
         env:
