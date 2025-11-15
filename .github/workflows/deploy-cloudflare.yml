@@ -43,11 +43,12 @@ jobs:
         run: |
           # Check for _worker.js, create from worker.js if needed
           if [ ! -f ".open-next/_worker.js" ]; then
-            echo "ERROR: OpenNext build failed, _worker.js not found."
+            echo "Note: _worker.js not found, checking for worker.js..."
             if [ -f ".open-next/worker.js" ]; then
               echo "Found worker.js, renaming to _worker.js"
               mv .open-next/worker.js .open-next/_worker.js
             else
+              echo "ERROR: Neither _worker.js nor worker.js found. OpenNext build may have failed."
               exit 1
             fi
           fi
@@ -63,4 +64,6 @@ jobs:
         run: |
           # Deploy to Cloudflare Pages
           # Configuration from root wrangler.jsonc (nodejs_compat, R2 bindings)
-          npx wrangler pages deploy .open-next --project-name=${{ env.CF_PAGES_PROJECT }}
+          npx wrangler pages deploy .open-next \
+            --project-name=${{ env.CF_PAGES_PROJECT }} \
+            --commit-dirty=true
