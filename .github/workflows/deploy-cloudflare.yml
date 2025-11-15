@@ -112,10 +112,25 @@ jobs:
           echo "📋 OpenNext directory structure:"
           find .open-next -maxdepth 2 -type d | head -20
 
+      - name: Verify Cloudflare API Token
+        run: |
+          echo "Testing Cloudflare API token..."
+          RESPONSE=$(curl -s "https://api.cloudflare.com/client/v4/user/tokens/verify" \
+            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}")
+          echo "$RESPONSE" | jq .
+
+          if echo "$RESPONSE" | jq -e '.success' > /dev/null 2>&1; then
+            echo "✅ Token verified successfully"
+          else
+            echo "❌ Token verification failed"
+            exit 1
+          fi
+
       - name: Deploy to Cloudflare Pages
         id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           echo "🚀 Deploying to Cloudflare Pages..."
 
