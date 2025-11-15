@@ -37,26 +37,20 @@ jobs:
       - name: Build OpenNext artifacts
         run: npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
 
-      - name: Prepare for Pages Functions deployment
-        run: |
-          # OpenNext generates worker.js (Workers format)
-          # Pages Functions expects _worker.js - create it
-          cp .open-next/worker.js .open-next/_worker.js
-          echo "✅ Created _worker.js for Pages Functions"
-
       - name: Verify artifacts
         run: |
-          if [ ! -d ".open-next" ]; then
-            echo "ERROR: OpenNext transform did not produce Cloudflare artifacts"
+          if [ ! -d ".open-next" ] || [ ! -f ".open-next/worker.js" ]; then
+            echo "ERROR: OpenNext build failed"
             exit 1
           fi
-          echo "✅ Artifacts verified:"
-          ls -lh .open-next/worker.js .open-next/_worker.js
+          echo "✅ Build complete:"
+          ls -lh .open-next/worker.js
 
-      - name: Deploy to Cloudflare
+      - name: Deploy to Cloudflare Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          # Deploy to Cloudflare Pages
-          npx wrangler pages deploy .open-next --project-name=soundscribe-ai
+          # Deploy using wrangler deploy (Workers with Assets)
+          # This reads wrangler.jsonc for configuration
+          npx wrangler deploy
