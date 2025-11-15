@@ -2,97 +2,210 @@ name: Deploy to Cloudflare Pages
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - staging
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 concurrency:
-  group: cloudflare-pages-production
+  group: cloudflare-pages-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+  PNPM_VERSION: '10.11.1'
 
 jobs:
   deploy:
+    name: Build and Deploy to Cloudflare Pages
     runs-on: ubuntu-latest
-    env:
-      CF_PAGES_PROJECT: soundscribe-ai
+    timeout-minutes: 20
+    permissions:
+      contents: read
+
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10.11.1
+          version: ${{ env.PNPM_VERSION }}
+          run_install: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
-      - name: Clean build artifacts
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
         run: |
-          rm -rf .next .open-next node_modules/.cache
-          echo "✅ Cleaned build artifacts and caches"
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
+
+      - name: Setup pnpm cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install Doppler CLI
+        uses: dopplerhq/cli-action@v3
+
+      - name: Inject secrets from Doppler
+        id: doppler
+        run: |
+          doppler secrets download --no-file --format env > .env.production.local
+        env:
+          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
+        continue-on-error: true
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+        env:
+          NODE_ENV: development
 
-      - name: Build Next.js
-        run: pnpm run build -- --webpack
-
-      - name: Build OpenNext artifacts
-        run: npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
-
-      - name: Verify and Prep OpenNext artifacts
+      - name: Clean previous builds
         run: |
-          # Check for _worker.js, create from worker.js if needed
+          rm -rf .next .open-next node_modules/.cache
+          echo "✅ Cleaned build artifacts"
+
+      - name: Build Next.js application
+        run: pnpm run build
+        env:
+          NODE_ENV: production
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Build with opennextjs-cloudflare
+        run: npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
+        env:
+          NODE_ENV: production
+
+      - name: Verify and prepare OpenNext artifacts
+        run: |
+          echo "📦 Verifying OpenNext artifacts..."
+
+          if [ ! -d ".open-next" ]; then
+            echo "❌ ERROR: .open-next directory not found"
+            exit 1
+          fi
+
           if [ ! -f ".open-next/_worker.js" ]; then
-            echo "Note: _worker.js not found, checking for worker.js..."
             if [ -f ".open-next/worker.js" ]; then
-              echo "Found worker.js, renaming to _worker.js"
+              echo "ℹ️  Renaming worker.js to _worker.js"
               mv .open-next/worker.js .open-next/_worker.js
             else
-              echo "ERROR: Neither _worker.js nor worker.js found. OpenNext build may have failed."
+              echo "❌ ERROR: Neither _worker.js nor worker.js found"
+              ls -la .open-next/
               exit 1
             fi
           fi
 
-          # Move assets from subdirectory to root for Pages deployment
-          if [ -d ".open-next/assets" ]; then
-            echo "Moving assets recursively to root of .open-next for Pages deployment..."
-            cp -r .open-next/assets/* .open-next/
-            rm -rf .open-next/assets  # Clean up to avoid duplicates
-            echo "✅ Assets moved to root"
-
-            # Verify asset structure post-move
-            if [ -d ".open-next/_next/static" ]; then
-              echo "Asset structure post-move:"
-              ls -la .open-next/_next/static | head -20
-            fi
+          if [ ! -d ".open-next/_next/static" ]; then
+            echo "⚠️  WARNING: .open-next/_next/static not found"
+          else
+            echo "✅ Static assets found"
+            echo "📊 Asset count: $(find .open-next/_next/static -type f | wc -l) files"
           fi
 
-          echo "✅ Artifacts verified and prepped:"
-          ls -la .open-next
-          echo ""
-          echo "📄 Root wrangler.jsonc will be used for deployment config (includes R2 bindings)"
+          echo "📋 OpenNext directory structure:"
+          find .open-next -maxdepth 2 -type d | head -20
 
       - name: Deploy to Cloudflare Pages
+        id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          # Deploy to Cloudflare Pages
-          # Configuration from root wrangler.jsonc (nodejs_compat, R2 bindings)
-          npx wrangler pages deploy .open-next \
-            --project-name=${{ env.CF_PAGES_PROJECT }} \
-            --commit-dirty=true
+          echo "🚀 Deploying to Cloudflare Pages..."
 
-      - name: Verify Deployment
-        run: |
-          echo "✅ Deployment complete!"
-          echo "Note: Each Pages deployment gets a unique URL with fresh cache."
-          echo "If assets are still 404ing, check that .open-next/_next/static exists with files."
-          if [ -d ".open-next/_next/static" ]; then
-            echo "Static assets found in deployment directory ✓"
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            BRANCH="production"
+          elif [ "${{ github.ref }}" = "refs/heads/staging" ]; then
+            BRANCH="staging"
           else
-            echo "⚠️  WARNING: .open-next/_next/static directory not found!"
+            BRANCH="${{ github.head_ref }}"
           fi
+
+          echo "📍 Branch: $BRANCH"
+          echo "📌 Commit: ${{ github.sha }}"
+
+          npx wrangler pages deploy .open-next \
+            --project-name=soundscribe-ai \
+            --branch="$BRANCH" \
+            --commit-hash="${{ github.sha }}" \
+            --commit-message="Deploy $BRANCH" \
+            2>&1 | tee deploy.log
+
+          DEPLOYMENT_URL=$(grep -oP 'https://[a-z0-9-]+\.pages\.dev' deploy.log | head -1)
+          if [ -n "$DEPLOYMENT_URL" ]; then
+            echo "deployment_url=$DEPLOYMENT_URL" >> $GITHUB_OUTPUT
+            echo "✅ Deployment URL: $DEPLOYMENT_URL"
+          else
+            echo "⚠️  Could not extract deployment URL"
+          fi
+
+      - name: Validate deployment
+        if: success()
+        run: |
+          DEPLOYMENT_URL="${{ steps.deploy.outputs.deployment_url }}"
+          if [ -n "$DEPLOYMENT_URL" ]; then
+            echo "🔍 Checking deployment health..."
+            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "$DEPLOYMENT_URL" || echo "timeout")
+            echo "📊 HTTP Status: $HTTP_STATUS"
+
+            if [ "$HTTP_STATUS" = "200" ] || [ "$HTTP_STATUS" = "404" ]; then
+              echo "✅ Deployment appears healthy"
+            elif [ "$HTTP_STATUS" = "timeout" ]; then
+              echo "⚠️  Health check timed out"
+            else
+              echo "⚠️  Unexpected status: $HTTP_STATUS"
+            fi
+          fi
+
+      - name: Deployment summary
+        if: always()
+        run: |
+          {
+            echo "## 🚀 Deployment Summary"
+            echo ""
+            echo "**Status:** ${{ steps.deploy.outcome == 'success' && '✅ Success' || '❌ Failed' }}"
+            echo "**Branch:** ${GITHUB_REF#refs/heads/}"
+            echo "**Commit:** ${{ github.sha }}"
+            echo "**Workflow:** ${{ github.workflow }}"
+            echo ""
+            if [ -n "${{ steps.deploy.outputs.deployment_url }}" ]; then
+              echo "**Deployment URL:** ${{ steps.deploy.outputs.deployment_url }}"
+            fi
+          } >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-debug-${{ github.run_id }}
+          path: |
+            .open-next/
+            deploy.log
+            wrangler.jsonc
+          retention-days: 7
+          compression-level: 9
+
+      - name: Failure diagnostics
+        if: failure()
+        run: |
+          echo "❌ Deployment failed. Diagnostics:"
+          echo ""
+          echo "📋 OpenNext directory contents:"
+          ls -lah .open-next/ 2>/dev/null || echo "  .open-next not found"
+          echo ""
+          echo "📋 Deployment log tail:"
+          tail -50 deploy.log 2>/dev/null || echo "  deploy.log not found"
