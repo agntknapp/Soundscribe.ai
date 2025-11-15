@@ -52,35 +52,15 @@ jobs:
             fi
           fi
 
-          # Create wrangler.toml if it doesn't exist
-          if [ ! -f ".open-next/wrangler.toml" ]; then
-            echo "wrangler.toml not found, creating..."
-            echo "name = \"${{ env.CF_PAGES_PROJECT }}\"" > .open-next/wrangler.toml
-          fi
-
-          # Inject compatibility flags if missing
-          if ! grep -q 'compatibility_flags' .open-next/wrangler.toml; then
-            cat >> .open-next/wrangler.toml <<'EOF'
-          compatibility_flags = ["nodejs_compat"]
-          EOF
-          fi
-
-          # Inject compatibility date if missing
-          if ! grep -q 'compatibility_date' .open-next/wrangler.toml; then
-            echo 'compatibility_date = "2025-11-15"' >> .open-next/wrangler.toml
-          fi
-
           echo "✅ Artifacts verified and prepped:"
           ls -la .open-next
           echo ""
-          echo "📄 wrangler.toml contents:"
-          cat .open-next/wrangler.toml
+          echo "📄 Root wrangler.jsonc will be used for deployment config (includes R2 bindings)"
 
       - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           # Deploy to Cloudflare Pages
-          # nodejs_compat flag is set in .open-next/wrangler.toml
+          # Configuration from root wrangler.jsonc (nodejs_compat, R2 bindings)
           npx wrangler pages deploy .open-next --project-name=${{ env.CF_PAGES_PROJECT }}
