@@ -1,21 +1,36 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "soundscribe-ai",
-	"compatibility_date": "2025-11-16",
-	"compatibility_flags": ["nodejs_compat"],
-	"pages_build_output_dir": ".open-next",
-	"assets": {
-		"directory": ".open-next/assets",
-		"binding": "ASSETS"
-	},
-	"r2_buckets": [
-		{
-			"binding": "NEXT_INC_CACHE_R2_BUCKET",
-			"bucket_name": "soundscribe"
-		},
-		{
-			"binding": "MEDIA_BUCKET",
-			"bucket_name": "soundscribe"
-		}
-	]
+  // Project name must match your Cloudflare Pages project
+  "name": "soundscribe-ai",
+
+  // Where OpenNext outputs the build artifacts
+  "pages_build_output_dir": ".open-next",
+
+  // R2 bucket bindings: both point to the same physical bucket "soundscribe"
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "soundscribe"
+    },
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "soundscribe"
+    }
+  ],
+
+  // Environment variables injected at runtime (via Doppler)
+  "vars": {
+    "CLOUDFLARE_ACCOUNT_ID": "${CLOUDFLARE_ACCOUNT_ID}",
+    "CLOUDFLARE_API_TOKEN": "${CLOUDFLARE_API_TOKEN}",
+
+    // Supabase
+    "NEXT_PUBLIC_SUPABASE_URL": "${NEXT_PUBLIC_SUPABASE_URL}",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY}",
+    "SUPABASE_SERVICE_ROLE_KEY": "${SUPABASE_SERVICE_ROLE_KEY}",
+
+    // Site URLs
+    "NEXT_PUBLIC_SITE_URL": "${NEXT_PUBLIC_SITE_URL}",
+    "SITE_URL": "${SITE_URL}"
+
+    // Paddle vars can be re‑enabled later when billing is active
+  }
 }
