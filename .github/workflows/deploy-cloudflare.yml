@@ -45,104 +45,30 @@ jobs:
           cache: 'pnpm'
 
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
-        env:
-          NODE_ENV: development
+        run: pnpm install --frozen-lockfile
 
-      - name: Clean previous builds
+      - name: Verify Cloudflare secrets
         run: |
-          rm -rf .next .open-next node_modules/.cache
-          echo "✅ Cleaned build artifacts"
-
-      - name: Build Next.js application
-        run: pnpm run build
-        env:
-          NODE_ENV: production
-          NEXT_TELEMETRY_DISABLED: 1
-          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-
-      - name: Generate OpenNext artifacts
-        run: |
-          echo "🔧 Running OpenNext transform..."
-          npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
-
-      - name: Verify and prepare OpenNext artifacts
-        run: |
-          echo "📦 Verifying OpenNext artifacts..."
-          if [ ! -d ".open-next" ]; then
-            echo "❌ ERROR: .open-next directory not found"
+          if [ -z "${{ secrets.CLOUDFLARE_API_TOKEN }}" ]; then
+            echo "❌ CLOUDFLARE_API_TOKEN is missing"
             exit 1
           fi
-          if [ ! -f ".open-next/_worker.js" ]; then
-            if [ -f ".open-next/worker.js" ]; then
-              echo "ℹ️  Renaming worker.js to _worker.js"
-              mv .open-next/worker.js .open-next/_worker.js
-            else
-              echo "❌ ERROR: Neither _worker.js nor worker.js found"
-              ls -la .open-next/
-              exit 1
-            fi
+          if [ -z "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" ]; then
+            echo "❌ CLOUDFLARE_ACCOUNT_ID is missing"
+            exit 1
           fi
-          echo "✅ OpenNext artifacts verified"
+        shell: bash
+
+      - name: Build OpenNext artifacts
+        run: pnpm exec open-next build
+        env:
+          NODE_ENV: production
 
       - name: Deploy to Cloudflare Pages
-        id: deploy
+        run: |
+          pnpm exec wrangler pages deploy .open-next/_worker.js \
+            --project-name=soundscribe-ai \
+            --branch=${{ github.ref_name }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          echo "🚀 Deploying to Cloudflare Pages..."
-          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
-            BRANCH="production"
-          elif [ "${{ github.ref }}" = "refs/heads/staging" ]; then
-            BRANCH="staging"
-          else
-            BRANCH="${{ github.head_ref }}"
-          fi
-          echo "📍 Branch: $BRANCH"
-          echo "📌 Commit: ${{ github.sha }}"
-          npx wrangler pages deploy .open-next \
-            --project-name=soundscribe-ai \
-            --branch="$BRANCH" \
-            --commit-hash="${{ github.sha }}" \
-            --commit-message="Deploy $BRANCH" \
-            2>&1 | tee deploy.log
-          DEPLOYMENT_URL=$(grep -oP 'https://[a-z0-9-]+\.pages\.dev' deploy.log | head -1)
-          if [ -n "$DEPLOYMENT_URL" ]; then
-            echo "deployment_url=$DEPLOYMENT_URL" >> $GITHUB_OUTPUT
-            echo "✅ Deployment URL: $DEPLOYMENT_URL"
-          else
-            echo "⚠️  Could not extract deployment URL"
-          fi
-
-      - name: Validate deployment
-        if: success()
-        run: |
-          DEPLOYMENT_URL="${{ steps.deploy.outputs.deployment_url }}"
-          if [ -n "$DEPLOYMENT_URL" ]; then
-            echo "🔍 Checking deployment health..."
-            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "$DEPLOYMENT_URL" || echo "timeout")
-            echo "📊 HTTP Status: $HTTP_STATUS"
-            if [ "$HTTP_STATUS" = "200" ] || [ "$HTTP_STATUS" = "404" ]; then
-              echo "✅ Deployment appears healthy"
-            elif [ "$HTTP_STATUS" = "timeout" ]; then
-              echo "⚠️  Health check timed out"
-            else
-              echo "⚠️  Unexpected status: $HTTP_STATUS"
-            fi
-          fi
-
-      - name: Deployment summary
-        if: always()
-        run: |
-          {
-            echo "## 🚀 Deployment Summary"
-            echo ""
-            echo "**Branch:** ${GITHUB_REF#refs/heads/}"
-            echo "**Commit:** ${{ github.sha }}"
-            echo "**Workflow:** ${{ github.workflow }}"
-            echo ""
-            if [ -n "${{ steps.deploy.outputs.deployment_url }}" ]; then
-              echo "**Deployment URL:** ${{ steps.deploy.outputs.deployment_url }}"
-            fi
-          } >> $GITHUB_STEP_SUMMARY
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
