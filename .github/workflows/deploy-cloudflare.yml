@@ -77,22 +77,21 @@ jobs:
           NODE_ENV: production
           NEXT_TELEMETRY_DISABLED: 1
 
-      - name: Build with opennextjs-cloudflare
-        run: npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts --skipNextBuild
+      - name: Install Doppler CLI
+        run: curl -Ls https://cli.doppler.com/install.sh | sh
+
+      - name: Build with opennextjs-cloudflare (via Doppler)
+        run: doppler run --config=prod -- npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts --skipNextBuild
         env:
-          NODE_ENV: production
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
 
       - name: Verify and prepare OpenNext artifacts
         run: |
           echo "📦 Verifying OpenNext artifacts..."
-
           if [ ! -d ".open-next" ]; then
             echo "❌ ERROR: .open-next directory not found"
             exit 1
           fi
-
           if [ ! -f ".open-next/_worker.js" ]; then
             if [ -f ".open-next/worker.js" ]; then
               echo "ℹ️  Renaming worker.js to _worker.js"
@@ -103,39 +102,19 @@ jobs:
               exit 1
             fi
           fi
-
           if [ ! -d ".open-next/_next/static" ]; then
             echo "⚠️  WARNING: .open-next/_next/static not found"
           else
             echo "✅ Static assets found"
             echo "📊 Asset count: $(find .open-next/_next/static -type f | wc -l) files"
           fi
-
           echo "📋 OpenNext directory structure:"
           find .open-next -maxdepth 2 -type d | head -20
 
-      - name: Verify Cloudflare API Token
-        run: |
-          echo "Testing Cloudflare API token..."
-          RESPONSE=$(curl -s "https://api.cloudflare.com/client/v4/user/tokens/verify" \
-            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}")
-          echo "$RESPONSE" | jq .
-
-          if echo "$RESPONSE" | jq -e '.success' > /dev/null 2>&1; then
-            echo "✅ Token verified successfully"
-          else
-            echo "❌ Token verification failed"
-            exit 1
-          fi
-
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Pages (via Doppler)
         id: deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           echo "🚀 Deploying to Cloudflare Pages..."
-
           if [ "${{ github.ref }}" = "refs/heads/main" ]; then
             BRANCH="production"
           elif [ "${{ github.ref }}" = "refs/heads/staging" ]; then
@@ -143,17 +122,14 @@ jobs:
           else
             BRANCH="${{ github.head_ref }}"
           fi
-
           echo "📍 Branch: $BRANCH"
           echo "📌 Commit: ${{ github.sha }}"
-
-          npx wrangler pages deploy .open-next \
+          doppler run --config=prod -- npx wrangler pages deploy .open-next \
             --project-name=soundscribe-ai \
             --branch="$BRANCH" \
             --commit-hash="${{ github.sha }}" \
             --commit-message="Deploy $BRANCH" \
             2>&1 | tee deploy.log
-
           DEPLOYMENT_URL=$(grep -oP 'https://[a-z0-9-]+\.pages\.dev' deploy.log | head -1)
           if [ -n "$DEPLOYMENT_URL" ]; then
             echo "deployment_url=$DEPLOYMENT_URL" >> $GITHUB_OUTPUT
@@ -161,6 +137,8 @@ jobs:
           else
             echo "⚠️  Could not extract deployment URL"
           fi
+        env:
+          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
 
       - name: Validate deployment
         if: success()
@@ -170,7 +148,6 @@ jobs:
             echo "🔍 Checking deployment health..."
             HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "$DEPLOYMENT_URL" || echo "timeout")
             echo "📊 HTTP Status: $HTTP_STATUS"
-
             if [ "$HTTP_STATUS" = "200" ] || [ "$HTTP_STATUS" = "404" ]; then
               echo "✅ Deployment appears healthy"
             elif [ "$HTTP_STATUS" = "timeout" ]; then
@@ -186,7 +163,6 @@ jobs:
           {
             echo "## 🚀 Deployment Summary"
             echo ""
-            echo "**Status:** ${{ steps.deploy.outcome == 'success' && '✅ Success' || '❌ Failed' }}"
             echo "**Branch:** ${GITHUB_REF#refs/heads/}"
             echo "**Commit:** ${{ github.sha }}"
             echo "**Workflow:** ${{ github.workflow }}"
@@ -207,14 +183,3 @@ jobs:
             wrangler.jsonc
           retention-days: 7
           compression-level: 9
-
-      - name: Failure diagnostics
-        if: failure()
-        run: |
-          echo "❌ Deployment failed. Diagnostics:"
-          echo ""
-          echo "📋 OpenNext directory contents:"
-          ls -lah .open-next/ 2>/dev/null || echo "  .open-next not found"
-          echo ""
-          echo "📋 Deployment log tail:"
-          tail -50 deploy.log 2>/dev/null || echo "  deploy.log not found"
