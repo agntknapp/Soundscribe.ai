@@ -4,6 +4,7 @@
 	"name": "soundscribe-ai",
 	"compatibility_date": "2025-11-16",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"pages_build_output_dir": ".open-next",
 	"assets": {
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
