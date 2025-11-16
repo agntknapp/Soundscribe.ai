@@ -1,0 +1,166 @@
+
+> soundscribe-ai@0.1.0 build C:\Users\tpktp\Documents\GitHub\Soundscribe.ai
+> next build && opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
+
+   ▲ Next.js 16.0.1 (Turbopack)
+   - Environments: .env.local
+
+   Running TypeScript ...
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 1837.4ms
+   Collecting page data ...
+   Generating static pages (0/6) ...
+   Generating static pages (1/6) 
+   Generating static pages (2/6) 
+   Generating static pages (4/6) 
+ ✓ Generating static pages (6/6) in 656.1ms
+   Finalizing page optimization ...
+
+Route (pages)
+┌ ƒ /
+├   /_app
+├ ○ /404
+├ ƒ /api/auth/callback
+├ ƒ /api/checkout/create
+├ ƒ /api/customer-portal
+├ ƒ /api/paddle-webhook
+├ ƒ /api/subscriptions
+├ ○ /checkout/success
+├ ○ /dashboard
+├ ○ /login
+├ ƒ /pricing
+└ ○ /signup
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+┌─────────────────────────────┐
+│ OpenNext — Cloudflare build │
+└─────────────────────────────┘
+
+WARN OpenNext is not fully compatible with Windows.
+WARN For optimal performance, it is recommended to use Windows Subsystem for Linux (WSL).
+WARN While OpenNext may function on Windows, it could encounter unpredictable failures during runtime.
+App directory: C:\Users\tpktp\Documents\GitHub\Soundscribe.ai
+Next.js version : 16.0.1
+@opennextjs/cloudflare version: 1.12.0
+@opennextjs/aws version: 3.8.5
+
+┌─────────────────────────────────┐
+│ OpenNext — Building Next.js app │
+└─────────────────────────────────┘
+
+
+> soundscribe-ai@0.1.0 build C:\Users\tpktp\Documents\GitHub\Soundscribe.ai
+> next build && opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
+
+   ▲ Next.js 16.0.1 (Turbopack)
+   - Environments: .env.local
+
+   Running TypeScript ...
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 4.0s
+   Collecting page data ...
+   Generating static pages (0/6) ...
+   Generating static pages (1/6) 
+   Generating static pages (2/6) 
+   Generating static pages (4/6) 
+ ✓ Generating static pages (6/6) in 663.8ms
+   Finalizing page optimization ...
+ ⚠ Failed to copy traced files for C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\server\pages\_app.js Error: EPERM: operation not permitted, symlink 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\node_modules\.pnpm\react@19.2.0\node_modules\react' -> 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\standalone\node_modules\react'
+    at ignore-listed frames {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\node_modules\\.pnpm\\react@19.2.0\\node_modules\\react',
+  dest: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\.next\\standalone\\node_modules\\react'
+}
+ ⚠ Failed to copy traced files for C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\server\pages\_error.js Error: EPERM: operation not permitted, symlink 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\node_modules\.pnpm\react@19.2.0\node_modules\react' -> 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\standalone\node_modules\.pnpm\next@16.0.1_react-dom@19.2.0_react@19.2.0__react@19.2.0\node_modules\react'
+    at ignore-listed frames {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\node_modules\\.pnpm\\react@19.2.0\\node_modules\\react',
+  dest: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\.next\\standalone\\node_modules\\.pnpm\\next@16.0.1_react-dom@19.2.0_react@19.2.0__react@19.2.0\\node_modules\\react'
+}
+ ⚠ Failed to copy traced files for C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\server\pages\_document.js Error: EPERM: operation not permitted, symlink 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\node_modules\.pnpm\react@19.2.0\node_modules\react' -> 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\standalone\node_modules\.pnpm\styled-jsx@5.1.6_react@19.2.0\node_modules\react'
+    at ignore-listed frames {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\node_modules\\.pnpm\\react@19.2.0\\node_modules\\react',
+  dest: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\.next\\standalone\\node_modules\\.pnpm\\styled-jsx@5.1.6_react@19.2.0\\node_modules\\react'
+}
+ ⚠ Failed to copy traced files for C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\server\pages\api\auth\callback.js Error: EPERM: operation not permitted, symlink 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\node_modules\.pnpm\tslib@2.8.1\node_modules\tslib' -> 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\standalone\node_modules\.pnpm\@supabase+auth-js@2.80.0\node_modules\tslib'
+    at ignore-listed frames {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\node_modules\\.pnpm\\tslib@2.8.1\\node_modules\\tslib',
+  dest: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\.next\\standalone\\node_modules\\.pnpm\\@supabase+auth-js@2.80.0\\node_modules\\tslib'
+}
+ ⚠ Failed to copy traced files for C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\server\pages\index.js Error: EPERM: operation not permitted, symlink 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\node_modules\.pnpm\react@19.2.0\node_modules\react' -> 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\standalone\node_modules\.pnpm\@radix-ui+react-compose-ref_3dbb0a9626c1a631c12d9af8af215f6d\node_modules\react'
+    at ignore-listed frames {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\node_modules\\.pnpm\\react@19.2.0\\node_modules\\react',
+  dest: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\.next\\standalone\\node_modules\\.pnpm\\@radix-ui+react-compose-ref_3dbb0a9626c1a631c12d9af8af215f6d\\node_modules\\react'
+}
+ ⚠ Failed to copy traced files for C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\server\pages\pricing.js Error: EPERM: operation not permitted, symlink 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\node_modules\.pnpm\@radix-ui+react-compose-ref_3dbb0a9626c1a631c12d9af8af215f6d\node_modules\@radix-ui\react-compose-refs' -> 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\standalone\node_modules\.pnpm\node_modules\@radix-ui\react-compose-refs'
+    at ignore-listed frames {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\node_modules\\.pnpm\\@radix-ui+react-compose-ref_3dbb0a9626c1a631c12d9af8af215f6d\\node_modules\\@radix-ui\\react-compose-refs',
+  dest: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\.next\\standalone\\node_modules\\.pnpm\\node_modules\\@radix-ui\\react-compose-refs'
+}
+
+> Build error occurred
+Error: EPERM: operation not permitted, symlink 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\node_modules\.pnpm\@next+env@16.0.1\node_modules\@next\env' -> 'C:\Users\tpktp\Documents\GitHub\Soundscribe.ai\.next\standalone\node_modules\.pnpm\next@16.0.1_react-dom@19.2.0_react@19.2.0__react@19.2.0\node_modules\@next\env'
+    at ignore-listed frames {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'symlink',
+  path: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\node_modules\\.pnpm\\@next+env@16.0.1\\node_modules\\@next\\env',
+  dest: 'C:\\Users\\tpktp\\Documents\\GitHub\\Soundscribe.ai\\.next\\standalone\\node_modules\\.pnpm\\next@16.0.1_react-dom@19.2.0_react@19.2.0__react@19.2.0\\node_modules\\@next\\env'
+}
+ ELIFECYCLE  Command failed with exit code 1.
+opennextjs-cloudflare build
+
+Build an OpenNext Cloudflare worker
+
+Options:
+      --help                        Show help                          [boolean]
+      --version                     Show version number                [boolean]
+  -c, --config                      Path to Wrangler configuration file [string]
+      --configPath                  Path to Wrangler configuration file
+                                                           [deprecated] [string]
+  -e, --env                         Wrangler environment to use for operations
+                                                                        [string]
+  -s, --skipNextBuild, --skipBuild  Skip building the Next.js app
+                                                      [boolean] [default: false]
+      --noMinify                    Disable worker minification
+                                                      [boolean] [default: false]
+      --skipWranglerConfigCheck     Skip checking for a Wrangler config
+                                                      [boolean] [default: false]
+      --openNextConfigPath          Path to the OpenNext configuration file
+                                                                        [string]
+
+Error: Command failed: pnpm build
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:882:11)
+    at Object.execSync (node:child_process:954:15)
+    at buildNextjsApp (file:///C:/Users/tpktp/Documents/GitHub/Soundscribe.ai/node_modules/.pnpm/@opennextjs+aws@3.8.5/node_modules/@opennextjs/aws/dist/build/buildNextApp.js:15:8)
+    at build (file:///C:/Users/tpktp/Documents/GitHub/Soundscribe.ai/node_modules/.pnpm/@opennextjs+cloudflare@1.12.0_wrangler@4.48.0/node_modules/@opennextjs/cloudflare/dist/cli/build/build.js:47:9)
+    at buildCommand (file:///C:/Users/tpktp/Documents/GitHub/Soundscribe.ai/node_modules/.pnpm/@opennextjs+cloudflare@1.12.0_wrangler@4.48.0/node_modules/@opennextjs/cloudflare/dist/cli/commands/build.js:21:11) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 17880,
+  stdout: null,
+  stderr: null
+}
+ ELIFECYCLE  Command failed with exit code 1.

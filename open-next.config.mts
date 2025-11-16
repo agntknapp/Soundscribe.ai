@@ -5,6 +5,10 @@ import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cac
 import { withRegionalCache } from "@opennextjs/cloudflare/overrides/incremental-cache/regional-cache";
 
 export default defineCloudflareConfig({
+	// Adapter: use Cloudflare Pages runtime
+	adapter: "cloudflare-pages",
+	// Enable the Pages Router integration so Pages handles Next.js routing
+	pagesRouter: true,
 	// R2 cache with regional layer for better performance
 	// Uses "long-lived" mode by default (30-minute ISR/SSG reuse)
 	incrementalCache: withRegionalCache(r2IncrementalCache, {
