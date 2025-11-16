@@ -59,9 +59,13 @@ jobs:
         env:
           NODE_ENV: production
           NEXT_TELEMETRY_DISABLED: 1
-          # Example: secrets/variables synced from Doppler
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Generate OpenNext artifacts
+        run: |
+          echo "🔧 Running OpenNext transform..."
+          npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts
 
       - name: Verify and prepare OpenNext artifacts
         run: |
