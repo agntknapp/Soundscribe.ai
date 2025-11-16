@@ -7,15 +7,24 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "build:worker": "npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts --skipNextBuild",
+
+    // Build OpenNext artifacts for Cloudflare
+    "build:worker": "pnpm exec open-next build --openNextConfigPath open-next.config.mts --skipNextBuild",
+
+    // Full build (Next.js + OpenNext)
     "build:full": "pnpm build && pnpm build:worker",
-    "pages:build": "opennextjs-cloudflare build",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+
+    // Pages Router build/deploy helpers
+    "pages:build": "pnpm exec open-next build",
+    "preview": "pnpm exec open-next build && pnpm exec wrangler pages preview .open-next/_worker.js",
+    "deploy": "pnpm exec open-next build && pnpm exec wrangler pages deploy .open-next/_worker.js",
+
+    // Wrangler type generation
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.12.0",
+    "@opennextjs/open-next": "^2.4.0",        // <-- Added CLI
     "@tailwindcss/postcss": "^4.1.17",
     "@types/node": "^24.10.0",
     "@types/react": "^18.3.17",
