@@ -15,8 +15,8 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "devDependencies": {
+    "open-next": "^2.4.0",
     "@opennextjs/cloudflare": "^1.12.0",
-    "@opennextjs/open-next": "^2.4.0",
     "@tailwindcss/postcss": "^4.1.17",
     "@types/node": "^24.10.0",
     "@types/react": "^18.3.17",
