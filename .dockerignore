@@ -1,0 +1,63 @@
+# Dependencies
+node_modules
+pnpm-lock.yaml
+
+# Next.js build output
+.next
+out
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.production.local
+
+# Testing
+coverage
+.nyc_output
+
+# Misc
+.DS_Store
+*.pem
+.vscode
+.idea
+
+# Git
+.git
+.gitignore
+
+# CI/CD
+.github
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# Cloudflare specific (not needed for Cloud Run)
+.open-next
+wrangler.json
+open-next.config.mts
+
+# Deployment logs
+deploy*.log
+build-output.log
+opennext*.log
+pages-transform.log
+transform.tail.log
+
+# Backup files
+*.bak*
+
+# Modal app (separate deployment)
+modal_app
+
+# Documentation
+README.md
+*.md
+
+# Vercel
+.vercel
