@@ -77,13 +77,14 @@ jobs:
           NODE_ENV: production
           NEXT_TELEMETRY_DISABLED: 1
 
-      - name: Install Doppler CLI
-        run: curl -Ls https://cli.doppler.com/install.sh | sh
+      # ✅ Official Doppler Action
+      - name: Setup Doppler CLI
+        uses: dopplerhq/cli-action@v1
+        with:
+          doppler-token: ${{ secrets.DOPPLER_TOKEN }}
 
       - name: Build with opennextjs-cloudflare (via Doppler)
         run: doppler run --config=prod -- npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts --skipNextBuild
-        env:
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
 
       - name: Verify and prepare OpenNext artifacts
         run: |
@@ -137,8 +138,6 @@ jobs:
           else
             echo "⚠️  Could not extract deployment URL"
           fi
-        env:
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
 
       - name: Validate deployment
         if: success()
