@@ -81,6 +81,14 @@ jobs:
       - name: Setup Doppler CLI
         uses: dopplerhq/cli-action@v1
 
+      # ✅ Verify Doppler token access to prod
+      - name: Verify Doppler token access to prod
+        run: |
+          echo "🔐 Checking Doppler token access..."
+          doppler secrets download --config=prod --no-file | head -10
+        env:
+          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
+
       - name: Build with opennextjs-cloudflare (via Doppler)
         run: doppler run --config=prod -- npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts --skipNextBuild
         env:
