@@ -44,23 +44,6 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
-
-      - name: Setup pnpm cache
-        uses: actions/cache@v4
-        with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
-      - name: Clear pnpm cache
-        run: pnpm store prune
-
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
         env:
@@ -76,23 +59,9 @@ jobs:
         env:
           NODE_ENV: production
           NEXT_TELEMETRY_DISABLED: 1
-
-      # ✅ Install Doppler CLI
-      - name: Setup Doppler CLI
-        uses: dopplerhq/cli-action@v1
-
-      # ✅ Verify Doppler token access to prod
-      - name: Verify Doppler token access to prod
-        run: |
-          echo "🔐 Checking Doppler token access..."
-          doppler secrets download --config=prod --no-file | head -10
-        env:
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
-
-      - name: Build with opennextjs-cloudflare (via Doppler)
-        run: doppler run --config=prod -- npx opennextjs-cloudflare build --openNextConfigPath open-next.config.mts --skipNextBuild
-        env:
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
+          # Example: secrets/variables synced from Doppler
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
       - name: Verify and prepare OpenNext artifacts
         run: |
@@ -111,16 +80,9 @@ jobs:
               exit 1
             fi
           fi
-          if [ ! -d ".open-next/_next/static" ]; then
-            echo "⚠️  WARNING: .open-next/_next/static not found"
-          else
-            echo "✅ Static assets found"
-            echo "📊 Asset count: $(find .open-next/_next/static -type f | wc -l) files"
-          fi
-          echo "📋 OpenNext directory structure:"
-          find .open-next -maxdepth 2 -type d | head -20
+          echo "✅ OpenNext artifacts verified"
 
-      - name: Deploy to Cloudflare Pages (via Doppler)
+      - name: Deploy to Cloudflare Pages
         id: deploy
         run: |
           echo "🚀 Deploying to Cloudflare Pages..."
@@ -133,7 +95,7 @@ jobs:
           fi
           echo "📍 Branch: $BRANCH"
           echo "📌 Commit: ${{ github.sha }}"
-          doppler run --config=prod -- npx wrangler pages deploy .open-next \
+          npx wrangler pages deploy .open-next \
             --project-name=soundscribe-ai \
             --branch="$BRANCH" \
             --commit-hash="${{ github.sha }}" \
@@ -146,8 +108,6 @@ jobs:
           else
             echo "⚠️  Could not extract deployment URL"
           fi
-        env:
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
 
       - name: Validate deployment
         if: success()
@@ -180,15 +140,3 @@ jobs:
               echo "**Deployment URL:** ${{ steps.deploy.outputs.deployment_url }}"
             fi
           } >> $GITHUB_STEP_SUMMARY
-
-      - name: Upload artifacts on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: deployment-debug-${{ github.run_id }}
-          path: |
-            .open-next/
-            deploy.log
-            wrangler.jsonc
-          retention-days: 7
-          compression-level: 9
