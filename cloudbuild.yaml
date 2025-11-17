@@ -59,10 +59,10 @@ steps:
       - '--set-env-vars'
       - 'NODE_ENV=production,NEXT_TELEMETRY_DISABLED=1'
       
-      # === INJECT SECRETS (TYPO FIXED - NO HYPHEN AFTER "Sync") ===
+      # === INJECT SECRETS ===
       # Format: ENV_VAR_NAME=SECRET_NAME_IN_GCP:latest
 
-      # --- Cloudflare/R2 (Obsolete - but mapped if needed) ---
+      # --- Cloudflare/R2 (Legacy - kept for compatibility) ---
       - '--set-secrets=CLOUDFLARE_ACCOUNT_ID=GCP-Secret-Manager-SyncCLOUDFLARE_ACCOUNT_ID:latest'
       - '--set-secrets=CLOUDFLARE_API_TOKEN=GCP-Secret-Manager-SyncCLOUDFLARE_API_TOKEN:latest'
       - '--set-secrets=NEXT_INC_CACHE_R2_BUCKET=GCP-Secret-Manager-SyncNEXT_INC_CACHE_R2_BUCKET:latest'
@@ -87,7 +87,9 @@ steps:
       - '--set-secrets=NEXT_PUBLIC_PADDLE_PRODUCT_ID=GCP-Secret-Manager-SyncNEXT_PUBLIC_PADDLE_PRODUCT_ID:latest'
       - '--set-secrets=NEXT_PUBLIC_PADDLE_PRODUCT_ID_FREE=GCP-Secret-Manager-SyncNEXT_PUBLIC_PADDLE_PRODUCT_ID_FREE:latest'
       - '--set-secrets=NEXT_PUBLIC_SITE_URL=GCP-Secret-Manager-SyncNEXT_PUBLIC_SITE_URL:latest'
-      - '--set-secrets=NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=GCP-Secret-Manager-SyncNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:latest'
+      
+      # --- Supabase Client-Side (FIXED) ---
+      - '--set-secrets=NEXT_PUBLIC_SUPABASE_ANON_KEY=GCP-Secret-Manager-SyncNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:latest'
       - '--set-secrets=NEXT_PUBLIC_SUPABASE_URL=GCP-Secret-Manager-SyncNEXT_PUBLIC_SUPABASE_URL:latest'
 
       # --- Paddle Server-Side ---
