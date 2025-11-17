@@ -59,50 +59,50 @@ steps:
       - '--set-env-vars'
       - 'NODE_ENV=production,NEXT_TELEMETRY_DISABLED=1'
       
-      # === INJECT SECRETS FROM GCP SECRET MANAGER (SYNCED FROM DOPPLER) ===
+      # === INJECT SECRETS (TYPO FIXED - NO HYPHEN AFTER "Sync") ===
       # Format: ENV_VAR_NAME=SECRET_NAME_IN_GCP:latest
 
       # --- Cloudflare/R2 (Obsolete - but mapped if needed) ---
-      - '--set-secrets=CLOUDFLARE_ACCOUNT_ID=GCP-Secret-Manager-Sync-CLOUDFLARE_ACCOUNT_ID:latest'
-      - '--set-secrets=CLOUDFLARE_API_TOKEN=GCP-Secret-Manager-Sync-CLOUDFLARE_API_TOKEN:latest'
-      - '--set-secrets=NEXT_INC_CACHE_R2_BUCKET=GCP-Secret-Manager-Sync-NEXT_INC_CACHE_R2_BUCKET:latest'
-      - '--set-secrets=R2_ACCESS_KEY_ID=GCP-Secret-Manager-Sync-R2_ACCESS_KEY_ID:latest'
-      - '--set-secrets=R2_ACCOUNT_ID=GCP-Secret-Manager-Sync-R2_ACCOUNT_ID:latest'
-      - '--set-secrets=R2_BUCKET_NAME=GCP-Secret-Manager-Sync-R2_BUCKET_NAME:latest'
-      - '--set-secrets=R2_ENDPOINT=GCP-Secret-Manager-Sync-R2_ENDPOINT:latest'
-      - '--set-secrets=R2_SECRET_ACCESS_KEY=GCP-Secret-Manager-Sync-R2_SECRET_ACCESS_KEY:latest'
+      - '--set-secrets=CLOUDFLARE_ACCOUNT_ID=GCP-Secret-Manager-SyncCLOUDFLARE_ACCOUNT_ID:latest'
+      - '--set-secrets=CLOUDFLARE_API_TOKEN=GCP-Secret-Manager-SyncCLOUDFLARE_API_TOKEN:latest'
+      - '--set-secrets=NEXT_INC_CACHE_R2_BUCKET=GCP-Secret-Manager-SyncNEXT_INC_CACHE_R2_BUCKET:latest'
+      - '--set-secrets=R2_ACCESS_KEY_ID=GCP-Secret-Manager-SyncR2_ACCESS_KEY_ID:latest'
+      - '--set-secrets=R2_ACCOUNT_ID=GCP-Secret-Manager-SyncR2_ACCOUNT_ID:latest'
+      - '--set-secrets=R2_BUCKET_NAME=GCP-Secret-Manager-SyncR2_BUCKET_NAME:latest'
+      - '--set-secrets=R2_ENDPOINT=GCP-Secret-Manager-SyncR2_ENDPOINT:latest'
+      - '--set-secrets=R2_SECRET_ACCESS_KEY=GCP-Secret-Manager-SyncR2_SECRET_ACCESS_KEY:latest'
 
       # --- Modal ---
-      - '--set-secrets=MODAL_TOKEN_ID=GCP-Secret-Manager-Sync-MODAL_TOKEN_ID:latest'
-      - '--set-secrets=MODAL_TOKEN_SECRET=GCP-Secret-Manager-Sync-MODAL_TOKEN_SECRET:latest'
-      - '--set-secrets=MODAL_WEBHOOK_URL=GCP-Secret-Manager-Sync-MODAL_WEBHOOK_URL:latest'
+      - '--set-secrets=MODAL_TOKEN_ID=GCP-Secret-Manager-SyncMODAL_TOKEN_ID:latest'
+      - '--set-secrets=MODAL_TOKEN_SECRET=GCP-Secret-Manager-SyncMODAL_TOKEN_SECRET:latest'
+      - '--set-secrets=MODAL_WEBHOOK_URL=GCP-Secret-Manager-SyncMODAL_WEBHOOK_URL:latest'
 
       # --- Next.js Public ---
-      - '--set-secrets=NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=GCP-Secret-Manager-Sync-NEXT_PUBLIC_PADDLE_CLIENT_TOKEN:latest'
-      - '--set-secrets=NEXT_PUBLIC_PADDLE_ENV=GCP-Secret-Manager-Sync-NEXT_PUBLIC_PADDLE_ENV:latest'
-      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRICE_ID_FREE_MONTHLY=GCP-Secret-Manager-Sync-NEXT_PUBLIC_PADDLE_PRICE_ID_FREE_MONTHLY:latest'
-      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRICE_ID_FREE_YEARLY=GCP-Secret-Manager-Sync-NEXT_PUBLIC_PADDLE_PRICE_ID_FREE_YEARLY:latest'
-      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRICE_ID_MONTHLY=GCP-Secret-Manager-Sync-NEXT_PUBLIC_PADDLE_PRICE_ID_MONTHLY:latest'
-      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRICE_ID_YEARLY=GCP-Secret-Manager-Sync-NEXT_PUBLIC_PADDLE_PRICE_ID_YEARLY:latest'
-      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRODUCT_ID=GCP-Secret-Manager-Sync-NEXT_PUBLIC_PADDLE_PRODUCT_ID:latest'
-      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRODUCT_ID_FREE=GCP-Secret-Manager-Sync-NEXT_PUBLIC_PADDLE_PRODUCT_ID_FREE:latest'
-      - '--set-secrets=NEXT_PUBLIC_SITE_URL=GCP-Secret-Manager-Sync-NEXT_PUBLIC_SITE_URL:latest'
-      - '--set-secrets=NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=GCP-Secret-Manager-Sync-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:latest'
-      - '--set-secrets=NEXT_PUBLIC_SUPABASE_URL=GCP-Secret-Manager-Sync-NEXT_PUBLIC_SUPABASE_URL:latest'
+      - '--set-secrets=NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=GCP-Secret-Manager-SyncNEXT_PUBLIC_PADDLE_CLIENT_TOKEN:latest'
+      - '--set-secrets=NEXT_PUBLIC_PADDLE_ENV=GCP-Secret-Manager-SyncNEXT_PUBLIC_PADDLE_ENV:latest'
+      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRICE_ID_FREE_MONTHLY=GCP-Secret-Manager-SyncNEXT_PUBLIC_PADDLE_PRICE_ID_FREE_MONTHLY:latest'
+      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRICE_ID_FREE_YEARLY=GCP-Secret-Manager-SyncNEXT_PUBLIC_PADDLE_PRICE_ID_FREE_YEARLY:latest'
+      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRICE_ID_MONTHLY=GCP-Secret-Manager-SyncNEXT_PUBLIC_PADDLE_PRICE_ID_MONTHLY:latest'
+      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRICE_ID_YEARLY=GCP-Secret-Manager-SyncNEXT_PUBLIC_PADDLE_PRICE_ID_YEARLY:latest'
+      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRODUCT_ID=GCP-Secret-Manager-SyncNEXT_PUBLIC_PADDLE_PRODUCT_ID:latest'
+      - '--set-secrets=NEXT_PUBLIC_PADDLE_PRODUCT_ID_FREE=GCP-Secret-Manager-SyncNEXT_PUBLIC_PADDLE_PRODUCT_ID_FREE:latest'
+      - '--set-secrets=NEXT_PUBLIC_SITE_URL=GCP-Secret-Manager-SyncNEXT_PUBLIC_SITE_URL:latest'
+      - '--set-secrets=NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=GCP-Secret-Manager-SyncNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:latest'
+      - '--set-secrets=NEXT_PUBLIC_SUPABASE_URL=GCP-Secret-Manager-SyncNEXT_PUBLIC_SUPABASE_URL:latest'
 
       # --- Paddle Server-Side ---
-      - '--set-secrets=PADDLE_API_KEY=GCP-Secret-Manager-Sync-PADDLE_API_KEY:latest'
-      - '--set-secrets=PADDLE_ENV=GCP-Secret-Manager-Sync-PADDLE_ENV:latest'
-      - '--set-secrets=PADDLE_ENVIRONMENT=GCP-Secret-Manager-Sync-PADDLE_ENVIRONMENT:latest'
-      - '--set-secrets=PADDLE_NOTIFICATION_WEBHOOK_SECRET=GCP-Secret-Manager-Sync-PADDLE_NOTIFICATION_WEBHOOK_SECRET:latest'
-      - '--set-secrets=PADDLE_WEBHOOK_SECRET=GCP-Secret-Manager-Sync-PADDLE_WEBHOOK_SECRET:latest'
+      - '--set-secrets=PADDLE_API_KEY=GCP-Secret-Manager-SyncPADDLE_API_KEY:latest'
+      - '--set-secrets=PADDLE_ENV=GCP-Secret-Manager-SyncPADDLE_ENV:latest'
+      - '--set-secrets=PADDLE_ENVIRONMENT=GCP-Secret-Manager-SyncPADDLE_ENVIRONMENT:latest'
+      - '--set-secrets=PADDLE_NOTIFICATION_WEBHOOK_SECRET=GCP-Secret-Manager-SyncPADDLE_NOTIFICATION_WEBHOOK_SECRET:latest'
+      - '--set-secrets=PADDLE_WEBHOOK_SECRET=GCP-Secret-Manager-SyncPADDLE_WEBHOOK_SECRET:latest'
 
       # --- Supabase Server-Side ---
-      - '--set-secrets=SUPABASE_SERVICE_ROLE_KEY=GCP-Secret-Manager-Sync-SUPABASE_SERVICE_ROLE_KEY:latest'
+      - '--set-secrets=SUPABASE_SERVICE_ROLE_KEY=GCP-Secret-Manager-SyncSUPABASE_SERVICE_ROLE_KEY:latest'
       
       # --- Other ---
-      - '--set-secrets=MEDIA=GCP-Secret-Manager-Sync-MEDIA:latest'
-      - '--set-secrets=SITE_URL=GCP-Secret-Manager-Sync-SITE_URL:latest'
+      - '--set-secrets=MEDIA=GCP-Secret-Manager-SyncMEDIA:latest'
+      - '--set-secrets=SITE_URL=GCP-Secret-Manager-SyncSITE_URL:latest'
 
     id: 'deploy-cloud-run'
     waitFor: ['push-image', 'push-latest']
