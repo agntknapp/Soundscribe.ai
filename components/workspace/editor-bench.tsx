@@ -1,10 +1,8 @@
-'use client';
-
 import { Cloud, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlayerControls } from './player-controls';
 import { TranscriptSegmentItem } from './transcript-segment';
-import { MOCK_TRANSCRIPT } from '@/lib/mock-data'; // ⚠️ TODO: Replace with real props data
+import { MOCK_TRANSCRIPT } from '@/lib/mock-data';
 import { TranscriptionFile } from '@/lib/types';
 
 interface EditorBenchProps {
@@ -53,25 +51,20 @@ export function EditorBench({
     );
   }
 
-  // Completed State
   const isVideo = file.type === 'video';
   const playerHeight = isVideo ? 'h-[50%]' : 'h-[30%]';
 
   return (
     <div className="flex flex-col h-full bg-zinc-950 relative">
-      {/* PLAYER SECTION */}
-      {/* ⚠️ TODO (Code): Replace these divs with <ReactPlayer> */}
       <div className={`${playerHeight} bg-black relative border-b border-zinc-800 flex flex-col transition-all duration-300`}>
         {isVideo ? (
           <div className="w-full h-full flex items-center justify-center relative group overflow-hidden">
-            {/* Placeholder Video Visual */}
             <img src="/api/placeholder/800/450" alt="Video" className="h-full w-full object-cover opacity-50" />
             <div className="absolute inset-0 flex items-center justify-center bg-black/20 backdrop-blur-[2px]">
                <span className="flex flex-col items-center gap-2 text-zinc-500">
                   <Video size={48} className="opacity-50" />
                </span>
             </div>
-            {/* Mock Caption Overlay */}
             <div className="absolute bottom-20 left-0 right-0 text-center">
               <span className="bg-black/60 text-white px-4 py-2 rounded-lg text-lg font-medium backdrop-blur-sm">
                 Welcome to the future of sound.
@@ -80,7 +73,6 @@ export function EditorBench({
           </div>
         ) : (
           <div className="w-full h-full flex items-center justify-center px-12 bg-zinc-925">
-             {/* Waveform Visual */}
              <div className="flex items-end justify-center gap-0.5 h-24 w-full opacity-80">
                 {[...Array(60)].map((_, i) => {
                    const height = Math.sin(i * 0.2) * 40 + 50 + Math.random() * 30;
@@ -104,7 +96,6 @@ export function EditorBench({
         />
       </div>
 
-      {/* TRANSCRIPT SECTION */}
       <div className="flex-1 overflow-y-auto bg-zinc-950 scroll-smooth">
         <div className="max-w-4xl mx-auto py-8 px-6 space-y-1">
           {MOCK_TRANSCRIPT.map((segment) => {

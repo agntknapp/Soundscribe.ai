@@ -1,15 +1,14 @@
 #!/bin/bash
 
-# 1. Create Directory Structure
-echo "📂 Creating directory structure..."
-mkdir -p app/workspace
+# 1. Create Directory Structure (Pages Router)
+echo "📂 Creating directory structure for Pages Router..."
+mkdir -p pages/workspace
 mkdir -p components/workspace/intelligence-deck
 mkdir -p components/ui
 mkdir -p lib
 mkdir -p hooks
 
-# 2. Create Files
-
+# 2. Create Lib/Types (Same as before - Universal)
 echo "📝 Creating lib/types.ts..."
 cat << 'EOF' > lib/types.ts
 export interface TranscriptionFile {
@@ -54,6 +53,7 @@ export interface User {
 }
 EOF
 
+# 3. Create Mock Data (Same as before - Universal)
 echo "📝 Creating lib/mock-data.ts..."
 cat << 'EOF' > lib/mock-data.ts
 import { TranscriptionFile, TranscriptSegment, Speaker } from './types';
@@ -157,30 +157,24 @@ export const MOCK_SPEAKERS: Speaker[] = [
 ];
 EOF
 
+# 4. Create Hooks (Updated: Removed 'use client')
 echo "📝 Creating hooks/use-sidebar-state.ts..."
 cat << 'EOF' > hooks/use-sidebar-state.ts
-'use client';
-
 import { useState, useEffect } from 'react';
 
 export function useSidebarState() {
-  // Default to open on larger screens
   const [isOpen, setIsOpen] = useState(true);
 
   useEffect(() => {
     const handleResize = () => {
-      // Auto-collapse on mobile/tablet (< 1024px)
-      // Auto-open on desktop (>= 1024px)
       if (window.innerWidth >= 1024) {
         setIsOpen(true);
       } else {
         setIsOpen(false);
       }
     };
-
-    // Set initial state
+    
     handleResize();
-
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
@@ -189,10 +183,10 @@ export function useSidebarState() {
 }
 EOF
 
+# 5. Create Components (Updated: Removed 'use client')
+
 echo "📝 Creating components/workspace/workspace-header.tsx..."
 cat << 'EOF' > components/workspace/workspace-header.tsx
-'use client';
-
 import { Settings, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -208,9 +202,8 @@ export function WorkspaceHeader({ user, onToggleSidebar, currentFileName }: Work
   const usagePercentage = Math.min((user.minutes_used / user.minutes_limit) * 100, 100);
 
   return (
-    <header className="h-14 border-b border-zinc-800 bg-zinc-950 flex items-center justify-between px-4 flex-shrink-0 z-20">
+    <header className="h-14 border-b border-zinc-800 bg-zinc-950 flex items-center justify-between px-4 flex-shrink-0 z-20 sticky top-0">
       <div className="flex items-center gap-4">
-        {/* Mobile Menu Trigger */}
         <button className="md:hidden text-zinc-400" onClick={onToggleSidebar}>
           <Menu size={20} />
         </button>
@@ -223,7 +216,6 @@ export function WorkspaceHeader({ user, onToggleSidebar, currentFileName }: Work
         </div>
       </div>
 
-      {/* Center Info (Desktop) */}
       <div className="hidden md:flex items-center gap-6">
          <div className="flex items-center gap-2 px-3 py-1.5 bg-zinc-900/50 rounded-full border border-zinc-800/50">
             <span className="text-[10px] font-semibold text-indigo-400 uppercase tracking-wider">Workspace</span>
@@ -232,7 +224,6 @@ export function WorkspaceHeader({ user, onToggleSidebar, currentFileName }: Work
          </div>
       </div>
 
-      {/* Right Actions */}
       <div className="flex items-center gap-3">
         <div className="hidden md:flex flex-col items-end mr-2">
            <div className="flex items-center gap-2 text-[10px] text-zinc-400 mb-0.5">
@@ -248,7 +239,6 @@ export function WorkspaceHeader({ user, onToggleSidebar, currentFileName }: Work
         <Button variant="ghost" size="icon" className="text-zinc-400 hover:text-white hidden sm:flex">
            <Settings size={18} />
         </Button>
-        {/* ⚠️ TODO (Code): Wire up UserProfile Dropdown */}
         <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 border-2 border-zinc-900 shadow-lg cursor-pointer" title={user.name}></div>
       </div>
     </header>
@@ -258,12 +248,9 @@ EOF
 
 echo "📝 Creating components/workspace/file-list-item.tsx..."
 cat << 'EOF' > components/workspace/file-list-item.tsx
-'use client';
-
 import { FileAudio, FileVideo } from 'lucide-react';
 import { TranscriptionFile } from '@/lib/types';
 
-// Helper function for duration formatting
 const formatTime = (seconds: number) => {
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
@@ -314,8 +301,6 @@ EOF
 
 echo "📝 Creating components/workspace/library-sidebar.tsx..."
 cat << 'EOF' > components/workspace/library-sidebar.tsx
-'use client';
-
 import { useState } from 'react';
 import { Search, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -352,7 +337,6 @@ export function LibrarySidebar({
 
   return (
     <div className="flex flex-col h-full bg-zinc-950 border-r border-zinc-800 w-full">
-      {/* Search & Filter */}
       <div className="p-4 border-b border-zinc-800 space-y-3">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={14} />
@@ -370,7 +354,6 @@ export function LibrarySidebar({
         </Button>
       </div>
 
-      {/* File List */}
       <div className="flex-1 overflow-y-auto p-3 space-y-1">
         {filteredFiles.map((file) => (
           <FileListItem 
@@ -382,14 +365,12 @@ export function LibrarySidebar({
         ))}
       </div>
 
-      {/* Usage Footer */}
       <div className="p-4 bg-zinc-900/30 border-t border-zinc-800">
         <div className="flex justify-between items-end mb-2">
           <div>
             <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">{tier} Plan</p>
             <p className="text-xs text-zinc-300 mt-0.5">{minutesUsed} of {minutesLimit} mins used</p>
           </div>
-          {/* ⚠️ TODO (Code): Wire to Paddle/Billing */}
           <Button variant="outline" size="sm" className="text-[10px] h-6 border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/10">
             Upgrade
           </Button>
@@ -403,11 +384,8 @@ EOF
 
 echo "📝 Creating components/workspace/player-controls.tsx..."
 cat << 'EOF' > components/workspace/player-controls.tsx
-'use client';
-
 import { Play, Pause, SkipBack, SkipForward, Volume2, Maximize } from 'lucide-react';
 
-// Helper
 const formatTime = (seconds: number) => {
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
@@ -419,7 +397,6 @@ interface PlayerControlsProps {
   onPlayPause: () => void;
   duration: number;
   currentTime: number;
-  // ⚠️ TODO (Code): Add onSeek prop when connecting to real player
 }
 
 export function PlayerControls({ isPlaying, onPlayPause, duration, currentTime }: PlayerControlsProps) {
@@ -427,7 +404,6 @@ export function PlayerControls({ isPlaying, onPlayPause, duration, currentTime }
 
   return (
     <div className="absolute bottom-0 left-0 right-0 h-14 bg-gradient-to-t from-zinc-950 to-transparent flex flex-col justify-end px-4 pb-3 gap-2 border-t border-white/5 backdrop-blur-[1px]">
-      {/* Scrubber */}
       <div className="relative h-1 bg-zinc-800/50 rounded-full cursor-pointer group">
          <div 
             className="absolute top-0 left-0 h-full bg-indigo-500 rounded-full" 
@@ -439,7 +415,6 @@ export function PlayerControls({ isPlaying, onPlayPause, duration, currentTime }
          ></div>
       </div>
       
-      {/* Buttons */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
           <button onClick={onPlayPause} className="h-8 w-8 rounded-full bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors">
@@ -467,8 +442,6 @@ EOF
 
 echo "📝 Creating components/workspace/transcript-segment.tsx..."
 cat << 'EOF' > components/workspace/transcript-segment.tsx
-'use client';
-
 import { MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TranscriptSegment } from '@/lib/types';
@@ -488,7 +461,6 @@ export function TranscriptSegmentItem({ segment, isActive, onClick }: Transcript
           : 'hover:bg-zinc-900 border border-transparent'
       }`}
     >
-      {/* Timestamp */}
       <div className="w-16 pt-1 flex-shrink-0">
         <span 
           className={`text-xs font-mono font-medium cursor-pointer hover:underline ${
@@ -500,7 +472,6 @@ export function TranscriptSegmentItem({ segment, isActive, onClick }: Transcript
         </span>
       </div>
 
-      {/* Content */}
       <div className="flex-1 space-y-1.5">
         <div className={`text-xs font-bold uppercase tracking-wider ${segment.speaker_color}`}>
           {segment.speaker}
@@ -510,7 +481,6 @@ export function TranscriptSegmentItem({ segment, isActive, onClick }: Transcript
         </p>
       </div>
       
-      {/* Hover Actions */}
       <div className="w-6 opacity-0 group-hover:opacity-100 transition-opacity pt-1">
          <Button variant="ghost" size="icon" className="h-6 w-6 text-zinc-500 hover:text-zinc-300">
            <MoreVertical size={14} />
@@ -523,13 +493,11 @@ EOF
 
 echo "📝 Creating components/workspace/editor-bench.tsx..."
 cat << 'EOF' > components/workspace/editor-bench.tsx
-'use client';
-
 import { Cloud, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlayerControls } from './player-controls';
 import { TranscriptSegmentItem } from './transcript-segment';
-import { MOCK_TRANSCRIPT } from '@/lib/mock-data'; // ⚠️ TODO: Replace with real props data
+import { MOCK_TRANSCRIPT } from '@/lib/mock-data';
 import { TranscriptionFile } from '@/lib/types';
 
 interface EditorBenchProps {
@@ -578,25 +546,20 @@ export function EditorBench({
     );
   }
 
-  // Completed State
   const isVideo = file.type === 'video';
   const playerHeight = isVideo ? 'h-[50%]' : 'h-[30%]';
 
   return (
     <div className="flex flex-col h-full bg-zinc-950 relative">
-      {/* PLAYER SECTION */}
-      {/* ⚠️ TODO (Code): Replace these divs with <ReactPlayer> */}
       <div className={`${playerHeight} bg-black relative border-b border-zinc-800 flex flex-col transition-all duration-300`}>
         {isVideo ? (
           <div className="w-full h-full flex items-center justify-center relative group overflow-hidden">
-            {/* Placeholder Video Visual */}
             <img src="/api/placeholder/800/450" alt="Video" className="h-full w-full object-cover opacity-50" />
             <div className="absolute inset-0 flex items-center justify-center bg-black/20 backdrop-blur-[2px]">
                <span className="flex flex-col items-center gap-2 text-zinc-500">
                   <Video size={48} className="opacity-50" />
                </span>
             </div>
-            {/* Mock Caption Overlay */}
             <div className="absolute bottom-20 left-0 right-0 text-center">
               <span className="bg-black/60 text-white px-4 py-2 rounded-lg text-lg font-medium backdrop-blur-sm">
                 Welcome to the future of sound.
@@ -605,7 +568,6 @@ export function EditorBench({
           </div>
         ) : (
           <div className="w-full h-full flex items-center justify-center px-12 bg-zinc-925">
-             {/* Waveform Visual */}
              <div className="flex items-end justify-center gap-0.5 h-24 w-full opacity-80">
                 {[...Array(60)].map((_, i) => {
                    const height = Math.sin(i * 0.2) * 40 + 50 + Math.random() * 30;
@@ -629,7 +591,6 @@ export function EditorBench({
         />
       </div>
 
-      {/* TRANSCRIPT SECTION */}
       <div className="flex-1 overflow-y-auto bg-zinc-950 scroll-smooth">
         <div className="max-w-4xl mx-auto py-8 px-6 space-y-1">
           {MOCK_TRANSCRIPT.map((segment) => {
@@ -652,8 +613,6 @@ EOF
 
 echo "📝 Creating components/workspace/upgrade-overlay.tsx..."
 cat << 'EOF' > components/workspace/upgrade-overlay.tsx
-'use client';
-
 import { Lock, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -699,8 +658,6 @@ EOF
 
 echo "📝 Creating components/workspace/intelligence-deck/speakers-panel.tsx..."
 cat << 'EOF' > components/workspace/intelligence-deck/speakers-panel.tsx
-'use client';
-
 import { Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Speaker } from '@/lib/types';
@@ -752,8 +709,6 @@ EOF
 
 echo "📝 Creating components/workspace/intelligence-deck/captions-panel.tsx..."
 cat << 'EOF' > components/workspace/intelligence-deck/captions-panel.tsx
-'use client';
-
 import { Type, Palette } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -791,8 +746,6 @@ EOF
 
 echo "📝 Creating components/workspace/intelligence-deck/translation-panel.tsx..."
 cat << 'EOF' > components/workspace/intelligence-deck/translation-panel.tsx
-'use client';
-
 export function TranslationPanel() {
   return <div className="p-4 text-zinc-400 text-sm">Translation controls placeholder...</div>;
 }
@@ -800,12 +753,9 @@ EOF
 
 echo "📝 Creating components/workspace/intelligence-deck/dubbing-panel.tsx..."
 cat << 'EOF' > components/workspace/intelligence-deck/dubbing-panel.tsx
-'use client';
-
 import { UpgradeOverlay } from '../upgrade-overlay';
 
 export function DubbingPanel() {
-  // Dubbing is Enterprise only
   return (
     <UpgradeOverlay 
       title="AI Dubbing" 
@@ -819,8 +769,6 @@ EOF
 
 echo "📝 Creating components/workspace/intelligence-deck.tsx..."
 cat << 'EOF' > components/workspace/intelligence-deck.tsx
-'use client';
-
 import { Users, Video, Globe, Mic, Lock } from 'lucide-react';
 import { SpeakersPanel } from './intelligence-deck/speakers-panel';
 import { CaptionsPanel } from './intelligence-deck/captions-panel';
@@ -863,7 +811,6 @@ export function IntelligenceDeck({ activeTab, onTabChange, userTier }: Intellige
 
   return (
     <div className="flex flex-col h-full bg-zinc-950 border-l border-zinc-800 w-full">
-      {/* Tabs Header */}
       <div className="grid grid-cols-4 border-b border-zinc-800 bg-zinc-950">
         {tabs.map((tab) => (
           <button
@@ -888,7 +835,6 @@ export function IntelligenceDeck({ activeTab, onTabChange, userTier }: Intellige
         ))}
       </div>
       
-      {/* Content */}
       <div className="flex-1 overflow-y-auto bg-zinc-950">
         {renderContent()}
       </div>
@@ -897,12 +843,12 @@ export function IntelligenceDeck({ activeTab, onTabChange, userTier }: Intellige
 }
 EOF
 
-echo "📝 Creating app/workspace/page.tsx..."
-cat << 'EOF' > app/workspace/page.tsx
-'use client';
-
+# 6. Create the MAIN PAGE (PAGES ROUTER)
+echo "📝 Creating pages/workspace/index.tsx..."
+cat << 'EOF' > pages/workspace/index.tsx
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
+import Head from 'next/head';
 
 // Components
 import { WorkspaceHeader } from '@/components/workspace/workspace-header';
@@ -956,6 +902,9 @@ export default function WorkspacePage() {
 
   return (
     <div className="flex flex-col h-screen bg-zinc-950 text-zinc-100 font-sans overflow-hidden selection:bg-indigo-500/30">
+      <Head>
+        <title>Workspace | Soundscribe.ai</title>
+      </Head>
       
       <WorkspaceHeader 
         user={user} 
@@ -1037,4 +986,4 @@ export default function WorkspacePage() {
 }
 EOF
 
-echo "✅ Setup complete! All files generated."
+echo "✅ Setup complete! Pages Router file structure generated in /pages/workspace."

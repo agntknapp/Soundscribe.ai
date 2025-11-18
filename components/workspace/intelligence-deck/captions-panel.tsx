@@ -1,5 +1,3 @@
-'use client';
-
 import { Type, Palette } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 

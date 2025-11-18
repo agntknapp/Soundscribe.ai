@@ -1,9 +1,6 @@
-'use client';
-
 import { FileAudio, FileVideo } from 'lucide-react';
 import { TranscriptionFile } from '@/lib/types';
 
-// Helper function for duration formatting
 const formatTime = (seconds: number) => {
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);

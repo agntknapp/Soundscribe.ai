@@ -1,5 +1,3 @@
-'use client';
-
 import { MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TranscriptSegment } from '@/lib/types';
@@ -19,7 +17,6 @@ export function TranscriptSegmentItem({ segment, isActive, onClick }: Transcript
           : 'hover:bg-zinc-900 border border-transparent'
       }`}
     >
-      {/* Timestamp */}
       <div className="w-16 pt-1 flex-shrink-0">
         <span 
           className={`text-xs font-mono font-medium cursor-pointer hover:underline ${
@@ -31,7 +28,6 @@ export function TranscriptSegmentItem({ segment, isActive, onClick }: Transcript
         </span>
       </div>
 
-      {/* Content */}
       <div className="flex-1 space-y-1.5">
         <div className={`text-xs font-bold uppercase tracking-wider ${segment.speaker_color}`}>
           {segment.speaker}
@@ -41,7 +37,6 @@ export function TranscriptSegmentItem({ segment, isActive, onClick }: Transcript
         </p>
       </div>
       
-      {/* Hover Actions */}
       <div className="w-6 opacity-0 group-hover:opacity-100 transition-opacity pt-1">
          <Button variant="ghost" size="icon" className="h-6 w-6 text-zinc-500 hover:text-zinc-300">
            <MoreVertical size={14} />

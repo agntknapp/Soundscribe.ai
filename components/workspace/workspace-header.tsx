@@ -1,5 +1,3 @@
-'use client';
-
 import { Settings, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -15,9 +13,8 @@ export function WorkspaceHeader({ user, onToggleSidebar, currentFileName }: Work
   const usagePercentage = Math.min((user.minutes_used / user.minutes_limit) * 100, 100);
 
   return (
-    <header className="h-14 border-b border-zinc-800 bg-zinc-950 flex items-center justify-between px-4 flex-shrink-0 z-20">
+    <header className="h-14 border-b border-zinc-800 bg-zinc-950 flex items-center justify-between px-4 flex-shrink-0 z-20 sticky top-0">
       <div className="flex items-center gap-4">
-        {/* Mobile Menu Trigger */}
         <button className="md:hidden text-zinc-400" onClick={onToggleSidebar}>
           <Menu size={20} />
         </button>
@@ -30,7 +27,6 @@ export function WorkspaceHeader({ user, onToggleSidebar, currentFileName }: Work
         </div>
       </div>
 
-      {/* Center Info (Desktop) */}
       <div className="hidden md:flex items-center gap-6">
          <div className="flex items-center gap-2 px-3 py-1.5 bg-zinc-900/50 rounded-full border border-zinc-800/50">
             <span className="text-[10px] font-semibold text-indigo-400 uppercase tracking-wider">Workspace</span>
@@ -39,7 +35,6 @@ export function WorkspaceHeader({ user, onToggleSidebar, currentFileName }: Work
          </div>
       </div>
 
-      {/* Right Actions */}
       <div className="flex items-center gap-3">
         <div className="hidden md:flex flex-col items-end mr-2">
            <div className="flex items-center gap-2 text-[10px] text-zinc-400 mb-0.5">
@@ -55,7 +50,6 @@ export function WorkspaceHeader({ user, onToggleSidebar, currentFileName }: Work
         <Button variant="ghost" size="icon" className="text-zinc-400 hover:text-white hidden sm:flex">
            <Settings size={18} />
         </Button>
-        {/* ⚠️ TODO (Code): Wire up UserProfile Dropdown */}
         <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 border-2 border-zinc-900 shadow-lg cursor-pointer" title={user.name}></div>
       </div>
     </header>

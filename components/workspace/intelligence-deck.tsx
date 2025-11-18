@@ -1,5 +1,3 @@
-'use client';
-
 import { Users, Video, Globe, Mic, Lock } from 'lucide-react';
 import { SpeakersPanel } from './intelligence-deck/speakers-panel';
 import { CaptionsPanel } from './intelligence-deck/captions-panel';
@@ -42,7 +40,6 @@ export function IntelligenceDeck({ activeTab, onTabChange, userTier }: Intellige
 
   return (
     <div className="flex flex-col h-full bg-zinc-950 border-l border-zinc-800 w-full">
-      {/* Tabs Header */}
       <div className="grid grid-cols-4 border-b border-zinc-800 bg-zinc-950">
         {tabs.map((tab) => (
           <button
@@ -67,7 +64,6 @@ export function IntelligenceDeck({ activeTab, onTabChange, userTier }: Intellige
         ))}
       </div>
       
-      {/* Content */}
       <div className="flex-1 overflow-y-auto bg-zinc-950">
         {renderContent()}
       </div>

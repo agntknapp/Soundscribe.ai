@@ -1,8 +1,5 @@
-'use client';
-
 import { Play, Pause, SkipBack, SkipForward, Volume2, Maximize } from 'lucide-react';
 
-// Helper
 const formatTime = (seconds: number) => {
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
@@ -14,7 +11,6 @@ interface PlayerControlsProps {
   onPlayPause: () => void;
   duration: number;
   currentTime: number;
-  // ⚠️ TODO (Code): Add onSeek prop when connecting to real player
 }
 
 export function PlayerControls({ isPlaying, onPlayPause, duration, currentTime }: PlayerControlsProps) {
@@ -22,7 +18,6 @@ export function PlayerControls({ isPlaying, onPlayPause, duration, currentTime }
 
   return (
     <div className="absolute bottom-0 left-0 right-0 h-14 bg-gradient-to-t from-zinc-950 to-transparent flex flex-col justify-end px-4 pb-3 gap-2 border-t border-white/5 backdrop-blur-[1px]">
-      {/* Scrubber */}
       <div className="relative h-1 bg-zinc-800/50 rounded-full cursor-pointer group">
          <div 
             className="absolute top-0 left-0 h-full bg-indigo-500 rounded-full" 
@@ -34,7 +29,6 @@ export function PlayerControls({ isPlaying, onPlayPause, duration, currentTime }
          ></div>
       </div>
       
-      {/* Buttons */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
           <button onClick={onPlayPause} className="h-8 w-8 rounded-full bg-white text-black flex items-center justify-center hover:bg-zinc-200 transition-colors">

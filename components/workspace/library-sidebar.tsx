@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import { Search, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -36,7 +34,6 @@ export function LibrarySidebar({
 
   return (
     <div className="flex flex-col h-full bg-zinc-950 border-r border-zinc-800 w-full">
-      {/* Search & Filter */}
       <div className="p-4 border-b border-zinc-800 space-y-3">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={14} />
@@ -54,7 +51,6 @@ export function LibrarySidebar({
         </Button>
       </div>
 
-      {/* File List */}
       <div className="flex-1 overflow-y-auto p-3 space-y-1">
         {filteredFiles.map((file) => (
           <FileListItem 
@@ -66,14 +62,12 @@ export function LibrarySidebar({
         ))}
       </div>
 
-      {/* Usage Footer */}
       <div className="p-4 bg-zinc-900/30 border-t border-zinc-800">
         <div className="flex justify-between items-end mb-2">
           <div>
             <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">{tier} Plan</p>
             <p className="text-xs text-zinc-300 mt-0.5">{minutesUsed} of {minutesLimit} mins used</p>
           </div>
-          {/* ⚠️ TODO (Code): Wire to Paddle/Billing */}
           <Button variant="outline" size="sm" className="text-[10px] h-6 border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/10">
             Upgrade
           </Button>

@@ -1,7 +1,6 @@
-'use client';
-
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
+import Head from 'next/head';
 
 // Components
 import { WorkspaceHeader } from '@/components/workspace/workspace-header';
@@ -55,6 +54,9 @@ export default function WorkspacePage() {
 
   return (
     <div className="flex flex-col h-screen bg-zinc-950 text-zinc-100 font-sans overflow-hidden selection:bg-indigo-500/30">
+      <Head>
+        <title>Workspace | Soundscribe.ai</title>
+      </Head>
       
       <WorkspaceHeader 
         user={user} 
