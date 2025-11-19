@@ -3,7 +3,6 @@
 import { useCallback, useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useDropzone } from 'react-dropzone';
-import { useRouter } from 'next/router';
 import { Card, CardContent } from '@/frontend/components/ui/card';
 import { Button } from '@/frontend/components/ui/button';
 import { Skeleton } from '@/frontend/components/ui/skeleton';
