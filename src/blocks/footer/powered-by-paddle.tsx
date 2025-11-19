@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Separator } from '@/frontend/components/ui/separator';
+import { Separator } from '@/common/ui/separator';
 import { ArrowUpRight } from 'lucide-react';
 
 export function PoweredByPaddle() {

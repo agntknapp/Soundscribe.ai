@@ -1,4 +1,4 @@
-import { BillingFrequency, IBillingFrequency } from '@/shared/constants/billing-frequency';
+import { BillingFrequency, IBillingFrequency } from '@/common/constants/billing-frequency';
 
 interface ToggleProps {
   frequency: IBillingFrequency;

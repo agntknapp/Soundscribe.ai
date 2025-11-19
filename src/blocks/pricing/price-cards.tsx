@@ -1,16 +1,16 @@
 'use client';
 
-import { PricingTier } from '@/shared/constants/pricing-tier';
-import { IBillingFrequency } from '@/shared/constants/billing-frequency';
+import { PricingTier } from '@/common/constants/pricing-tier';
+import { IBillingFrequency } from '@/common/constants/billing-frequency';
 import { FeaturesList } from './features-list';
 import { PriceAmount } from './price-amount';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/common/ui/button';
 import { PriceTitle } from './price-title';
-import { Separator } from '@/components/ui/separator';
+import { Separator } from '@/common/ui/separator';
 import { SavingsBadge } from './savings-badge';
 import Link from 'next/link';
-import { useHostedCheckout } from '@/hooks/useHostedCheckout';
+import { useHostedCheckout } from '@/common/hooks/useHostedCheckout';
 
 interface Props {
   loading: boolean;

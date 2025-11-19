@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/common/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/common/ui/card';
 
 export default function CheckoutSuccessPage() {
   const router = useRouter();

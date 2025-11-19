@@ -1,1 +1,0 @@
-// ...existing code from src/features/workspace/player-controls.tsx

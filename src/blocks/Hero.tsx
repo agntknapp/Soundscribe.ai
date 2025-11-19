@@ -3,11 +3,11 @@
 import { useCallback, useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useDropzone } from 'react-dropzone';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Card, CardContent } from '@/common/ui/card';
+import { Button } from '@/common/ui/button';
+import { Skeleton } from '@/common/ui/skeleton';
 import { Upload, File, X, ArrowRight } from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
+import { useAuth } from '@/common/hooks/useAuth';
 
 export function Hero() {
   const router = useRouter();

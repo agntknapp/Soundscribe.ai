@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { requireAuth } from '@/auth/pages-router';
-import { getPaddleInstance } from '@/billing/utils/get-paddle-instance';
-import { getCustomerId } from '@/billing/utils/get-customer-id';
+import { requireAuth } from '@/lib/auth/pages-router';
+import { getPaddleInstance } from '@/blocks/billing/utils/get-paddle-instance';
+import { getCustomerId } from '@/blocks/billing/utils/get-customer-id';
 
 /**
  * Get user's Paddle subscriptions
