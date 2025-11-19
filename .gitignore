@@ -87,3 +87,6 @@ supabase/.temp/
 Docker
 
 .dockerignore
+
+# Ignore TypeScript build info
+tsconfig.tsbuildinfo
