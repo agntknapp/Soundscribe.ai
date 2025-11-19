@@ -4,10 +4,10 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 
 interface Props {
-  user: User | null;
+  user?: User | null;
 }
 
-export function Header({ user }: Props) {
+export function Header({ user = null }: Props) {
   return (
     <nav>
       <div className="mx-auto max-w-7xl relative px-[32px] py-[18px] flex items-center justify-between">
