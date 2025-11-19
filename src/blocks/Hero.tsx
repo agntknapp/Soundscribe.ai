@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useEffect } from 'react';
+import { useRouter } from 'next/router';
 import { useDropzone } from 'react-dropzone';
 import { useRouter } from 'next/router';
 import { Card, CardContent } from '@/frontend/components/ui/card';
@@ -41,6 +42,23 @@ export function Hero() {
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
   };
+
+  const handleStartTranscribing = () => {
+    if (user) {
+      // User is authenticated, go to workspace
+      router.push('/workspace');
+    } else {
+      // User needs to log in first
+      router.push('/login');
+    }
+  };
+
+  // Auto-redirect to workspace if user is already authenticated
+  useEffect(() => {
+    if (user) {
+      router.push('/workspace');
+    }
+  }, [user, router]);
 
   return (
     <section className="container mx-auto px-6 lg:px-8 py-16 md:py-24">
