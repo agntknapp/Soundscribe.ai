@@ -1,5 +1,5 @@
 import { Lock, Check } from 'lucide-react';
-import { Button } from '@/common/ui/button';
+import { Button } from '@/shared/ui/button';
 
 interface UpgradeOverlayProps {
   title: string;

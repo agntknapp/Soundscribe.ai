@@ -1,6 +1,6 @@
 import { MoreVertical } from 'lucide-react';
-import { Button } from '@/common/ui/button';
-import { TranscriptSegment } from '@/common/types';
+import { Button } from '@/shared/ui/button';
+import { TranscriptSegment } from '@/shared/types';
 
 interface TranscriptSegmentProps {
   segment: TranscriptSegment;

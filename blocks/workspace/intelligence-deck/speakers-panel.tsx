@@ -1,6 +1,6 @@
 import { Download } from 'lucide-react';
-import { Button } from '@/common/ui/button';
-import { Speaker } from '@/common/types';
+import { Button } from '@/shared/ui/button';
+import { Speaker } from '@/shared/types';
 
 interface SpeakersPanelProps {
   speakers: Speaker[];

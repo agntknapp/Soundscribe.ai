@@ -9,14 +9,14 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-import { useAuth } from '@/common/hooks/use-auth';
-import { useTranscriptions, type TranscriptionFile } from '@/common/hooks/use-transcriptions';
-import { useUpload } from '@/common/hooks/use-upload';
+import { useAuth } from '@/shared/hooks/use-auth';
+import { useTranscriptions, type TranscriptionFile } from '@/shared/hooks/use-transcriptions';
+import { useUpload } from '@/shared/hooks/use-upload';
 import { LibrarySidebar } from '@/blocks/workspace/library-sidebar-upload';
-import { Button } from '@/common/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/common/ui/card';
-import { Badge } from '@/common/ui/badge';
-import { Skeleton } from '@/common/ui/skeleton';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Badge } from '@/shared/ui/badge';
+import { Skeleton } from '@/shared/ui/skeleton';
 import { LogOut, User, Sparkles } from 'lucide-react';
 import { createClient } from '@/lib/auth/client';
 

@@ -9,10 +9,10 @@
 import { useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Upload, File, Clock, CheckCircle, XCircle, Loader2 } from 'lucide-react';
-import { Card } from '@/common/ui/card';
-import { Button } from '@/common/ui/button';
-import { ScrollArea } from '@/common/ui/scroll-area';
-import type { TranscriptionFile } from '@/common/hooks/use-transcriptions';
+import { Card } from '@/shared/ui/card';
+import { Button } from '@/shared/ui/button';
+import { ScrollArea } from '@/shared/ui/scroll-area';
+import type { TranscriptionFile } from '@/shared/hooks/use-transcriptions';
 
 interface LibrarySidebarProps {
   files: TranscriptionFile[];

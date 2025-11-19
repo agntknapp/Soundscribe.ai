@@ -1,9 +1,9 @@
 import { Cloud, Video } from 'lucide-react';
-import { Button } from '@/common/ui/button';
+import { Button } from '@/shared/ui/button';
 import { PlayerControls } from './player-controls';
 import { TranscriptSegmentItem } from './transcript-segment';
 import { MOCK_TRANSCRIPT } from '@/lib/mock-data';
-import { TranscriptionFile } from '@/common/types';
+import { TranscriptionFile } from '@/shared/types';
 
 interface EditorBenchProps {
   file: TranscriptionFile | null;

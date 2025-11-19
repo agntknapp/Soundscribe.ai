@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Search, Upload } from 'lucide-react';
-import { Button } from '@/common/ui/button';
-import { Progress } from '@/common/ui/progress';
+import { Button } from '@/shared/ui/button';
+import { Progress } from '@/shared/ui/progress';
 import { FileListItem } from './file-list-item';
-import type { TranscriptionFile } from '@/common/types';
+import type { TranscriptionFile } from '@/shared/types';
 
 interface LibrarySidebarProps {
   files: TranscriptionFile[];

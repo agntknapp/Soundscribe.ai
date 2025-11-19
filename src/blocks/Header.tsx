@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { User } from '@supabase/supabase-js';
 import Image from 'next/image';
-import { Button } from '@/common/ui/button';
+import { Button } from '@/shared/ui/button';
 
 interface Props {
   user?: User | null;

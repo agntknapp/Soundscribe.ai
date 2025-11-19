@@ -1,4 +1,4 @@
-import { TranscriptSegment, Speaker } from '@/common/types';
+import { TranscriptSegment, Speaker } from '@/shared/types';
 
 // Mock transcript data used for development and UI preview
 export const MOCK_TRANSCRIPT: TranscriptSegment[] = [

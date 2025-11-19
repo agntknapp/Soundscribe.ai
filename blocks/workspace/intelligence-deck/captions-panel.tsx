@@ -1,5 +1,5 @@
 import { Type, Palette } from 'lucide-react';
-import { Button } from '@/common/ui/button';
+import { Button } from '@/shared/ui/button';
 
 export function CaptionsPanel() {
    return (

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { createClient } from '@/lib/auth/client';
-import { Button } from '@/common/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/common/ui/card';
-import { Skeleton } from '@/common/ui/skeleton';
-import { Badge } from '@/common/ui/badge';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Skeleton } from '@/shared/ui/skeleton';
+import { Badge } from '@/shared/ui/badge';
 import Link from 'next/link';
 import type { Subscription } from '@paddle/paddle-node-sdk';
 

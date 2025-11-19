@@ -1,7 +1,7 @@
 import { Settings, Menu } from 'lucide-react';
-import { Button } from '@/common/ui/button';
-import { Progress } from '@/common/ui/progress';
-import { User } from '@/common/types';
+import { Button } from '@/shared/ui/button';
+import { Progress } from '@/shared/ui/progress';
+import { User } from '@/shared/types';
 
 interface WorkspaceHeaderProps {
   user: User;

@@ -1,4 +1,4 @@
-import { Tier } from '@/common/constants/pricing-tier';
+import { Tier } from '@/shared/constants/pricing-tier';
 import { CircleCheck } from 'lucide-react';
 
 interface Props {

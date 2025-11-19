@@ -1,5 +1,5 @@
 import { FileAudio, FileVideo } from 'lucide-react';
-import { TranscriptionFile } from '@/common/types';
+import { TranscriptionFile } from '@/shared/types';
 
 const formatTime = (seconds: number) => {
   const mins = Math.floor(seconds / 60);
