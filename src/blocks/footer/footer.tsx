@@ -1,5 +1,5 @@
-import { BuiltUsingTools } from '@/frontend/components/home/footer/built-using-tools';
-import { PoweredByPaddle } from '@/frontend/components/home/footer/powered-by-paddle';
+import { BuiltUsingTools } from '@/shared/ui/footer/built-using-tools';
+import { PoweredByPaddle } from '@/shared/ui/footer/powered-by-paddle';
 
 export function Footer() {
   return (

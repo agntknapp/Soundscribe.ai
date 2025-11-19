@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { getPaddleInstance } from '@/billing/utils/get-paddle-instance';
-import { createApiClient } from '@/auth/pages-router';
+import { getPaddleInstance } from '@/blocks/billing/utils/get-paddle-instance';
+import { createApiClient } from '@/lib/auth/pages-router';
 
 /**
  * Create Paddle hosted checkout session

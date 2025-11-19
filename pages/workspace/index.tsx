@@ -9,20 +9,20 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-import { useAuth } from '@/hooks/use-auth';
-import { useTranscriptions, type TranscriptionFile } from '@/hooks/use-transcriptions';
-import { useUpload } from '@/hooks/use-upload';
-import { LibrarySidebar } from '@/features/workspace/library-sidebar-upload';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/shared/hooks/use-auth';
+import { useTranscriptions, type TranscriptionFile } from '@/shared/hooks/use-transcriptions';
+import { useUpload } from '@/shared/hooks/use-upload';
+import { LibrarySidebar } from '@/blocks/workspace/library-sidebar-upload';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Badge } from '@/shared/ui/badge';
+import { Skeleton } from '@/shared/ui/skeleton';
 import { LogOut, User, Sparkles } from 'lucide-react';
-import { useSupabaseClient } from '@supabase/auth-helpers-react';
+import { createClient } from '@/lib/auth/client';
 
 export default function WorkspacePage() {
   const router = useRouter();
-  const supabase = useSupabaseClient();
+  const supabase = createClient();
   const { user, profile, loading: authLoading } = useAuth();
   const { files, loading: filesLoading } = useTranscriptions();
   const { uploadFile, uploadMultipleFiles, isUploading } = useUpload();

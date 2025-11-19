@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { Paddle } from '@paddle/paddle-node-sdk';
-import { ProcessWebhook } from '@/billing/utils/process-webhook';
+import { ProcessWebhook } from '@/blocks/billing/utils/process-webhook';
 
 // Disable Next.js body parsing - Paddle needs raw body for signature verification
 export const config = {

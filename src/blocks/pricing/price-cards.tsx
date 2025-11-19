@@ -5,12 +5,12 @@ import { IBillingFrequency } from '@/shared/constants/billing-frequency';
 import { FeaturesList } from './features-list';
 import { PriceAmount } from './price-amount';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { PriceTitle } from './price-title';
-import { Separator } from '@/components/ui/separator';
+import { Separator } from '@/shared/ui/separator';
 import { SavingsBadge } from './savings-badge';
 import Link from 'next/link';
-import { useHostedCheckout } from '@/hooks/useHostedCheckout';
+import { useHostedCheckout } from '@/shared/hooks/useHostedCheckout';
 
 interface Props {
   loading: boolean;

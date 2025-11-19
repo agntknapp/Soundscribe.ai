@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { createApiClient } from '@/auth/pages-router';
+import { createApiClient } from '@/lib/auth/pages-router';
 
 /**
  * OAuth callback handler for Supabase authentication

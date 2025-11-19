@@ -1,6 +1,6 @@
-import { Header } from '@/blocks/Header';
-import { Hero } from '@/blocks/Hero';
-import { Footer } from '@/blocks/Footer';
+import { Header } from '@/shared/ui/header/Header';
+import { Hero } from '@/blocks/hero/Hero';
+import { Footer } from '@/shared/ui/footer/Footer';
 
 export default function Home() {
   return (

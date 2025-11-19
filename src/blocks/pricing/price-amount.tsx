@@ -1,6 +1,6 @@
 import { Tier } from '@/shared/constants/pricing-tier';
 import { cn } from '@/lib/utils';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Skeleton } from '@/shared/ui/skeleton';
 
 interface Props {
   loading: boolean;
