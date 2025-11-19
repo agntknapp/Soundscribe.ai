@@ -1,0 +1,1 @@
+// ...existing code from src/features/workspace/file-list-item.tsx
