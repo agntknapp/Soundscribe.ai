@@ -1,7 +1,7 @@
 import type { AppProps } from 'next/app';
-import '@/frontend/styles/globals.css';
-import '@/frontend/styles/home-page.css';
-import { Toaster } from '@/frontend/components/ui/toaster';
+import '@/styles/globals.css';
+import '@/styles/home-page.css';
+import { Toaster } from '@/components/ui/toaster';
 import { SessionContextProvider } from '@supabase/auth-helpers-react';
 import { createPagesBrowserClient } from '@supabase/auth-helpers-nextjs';
 import { useState } from 'react';

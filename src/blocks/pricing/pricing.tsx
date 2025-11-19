@@ -1,9 +1,9 @@
 import { Toggle } from './toggle';
-import { PriceCards } from '@/frontend/components/home/pricing/price-cards';
+import { PriceCards } from './price-cards';
 import { useEffect, useState } from 'react';
 import { BillingFrequency, IBillingFrequency } from '@/shared/constants/billing-frequency';
 import type { Paddle } from '@paddle/paddle-js';
-import { usePaddlePrices } from '@/frontend/hooks/usePaddlePrices';
+import { usePaddlePrices } from '@/hooks/usePaddlePrices';
 
 interface Props {
   country: string;

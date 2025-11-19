@@ -1,22 +1,35 @@
 import Link from 'next/link';
-import { Button } from '@/frontend/components/ui/button';
+import { User } from '@supabase/supabase-js';
+import Image from 'next/image';
+import { Button } from '@/components/ui/button';
 
-export function Header() {
+interface Props {
+  user: User | null;
+}
+
+export function Header({ user }: Props) {
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto px-6 lg:px-8 py-4 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold text-foreground hover:text-primary transition-colors">
-          Soundscribe
-        </Link>
-
-        <nav className="flex items-center gap-4">
-          <Link href="/signup">
-            <Button size="lg" className="font-semibold">
-              Try Free
-            </Button>
+    <nav>
+      <div className="mx-auto max-w-7xl relative px-[32px] py-[18px] flex items-center justify-between">
+        <div className="flex flex-1 items-center justify-start">
+          <Link className="flex items-center" href={'/'}>
+            <Image className="w-auto block" src="/logo.svg" width={180} height={32} alt="Soundscribe" />
           </Link>
-        </nav>
+        </div>
+        <div className="flex flex-1 items-center justify-end">
+          <div className="flex space-x-4">
+            {user?.id ? (
+              <Button variant={'secondary'} asChild={true}>
+                <Link href={'/dashboard'}>Dashboard</Link>
+              </Button>
+            ) : (
+              <Button asChild={true} variant={'secondary'}>
+                <Link href={'/login'}>Sign in</Link>
+              </Button>
+            )}
+          </div>
+        </div>
       </div>
-    </header>
+    </nav>
   );
 }

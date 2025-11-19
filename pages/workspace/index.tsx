@@ -12,11 +12,11 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/hooks/use-auth';
 import { useTranscriptions, type TranscriptionFile } from '@/hooks/use-transcriptions';
 import { useUpload } from '@/hooks/use-upload';
-import { LibrarySidebar } from '@/frontend/components/workspace/LibrarySidebar';
-import { Button } from '@/frontend/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/frontend/components/ui/card';
-import { Badge } from '@/frontend/components/ui/badge';
-import { Skeleton } from '@/frontend/components/ui/skeleton';
+import { LibrarySidebar } from '@/features/workspace/library-sidebar-upload';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { LogOut, User, Sparkles } from 'lucide-react';
 import { useSupabaseClient } from '@supabase/auth-helpers-react';
 
@@ -138,8 +138,8 @@ export default function WorkspacePage() {
                       activeFile.status === 'completed'
                         ? 'default'
                         : activeFile.status === 'failed'
-                        ? 'destructive'
-                        : 'secondary'
+                          ? 'destructive'
+                          : 'secondary'
                     }
                   >
                     {activeFile.status}

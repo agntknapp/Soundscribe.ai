@@ -2,15 +2,15 @@
 
 import { PricingTier } from '@/shared/constants/pricing-tier';
 import { IBillingFrequency } from '@/shared/constants/billing-frequency';
-import { FeaturesList } from '@/frontend/components/home/pricing/features-list';
-import { PriceAmount } from '@/frontend/components/home/pricing/price-amount';
+import { FeaturesList } from './features-list';
+import { PriceAmount } from './price-amount';
 import { cn } from '@/lib/utils';
-import { Button } from '@/frontend/components/ui/button';
-import { PriceTitle } from '@/frontend/components/home/pricing/price-title';
-import { Separator } from '@/frontend/components/ui/separator';
-import { SavingsBadge } from '@/frontend/components/home/pricing/savings-badge';
+import { Button } from '@/components/ui/button';
+import { PriceTitle } from './price-title';
+import { Separator } from '@/components/ui/separator';
+import { SavingsBadge } from './savings-badge';
 import Link from 'next/link';
-import { useHostedCheckout } from '@/frontend/hooks/useHostedCheckout';
+import { useHostedCheckout } from '@/hooks/useHostedCheckout';
 
 interface Props {
   loading: boolean;

@@ -9,9 +9,9 @@
 import { useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Upload, File, Clock, CheckCircle, XCircle, Loader2 } from 'lucide-react';
-import { Card } from '@/frontend/components/ui/card';
-import { Button } from '@/frontend/components/ui/button';
-import { ScrollArea } from '@/frontend/components/ui/scroll-area';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import type { TranscriptionFile } from '@/hooks/use-transcriptions';
 
 interface LibrarySidebarProps {
@@ -89,11 +89,10 @@ export function LibrarySidebar({
       <div className="p-4">
         <Card
           {...getRootProps()}
-          className={`border-2 border-dashed cursor-pointer transition-colors ${
-            isDragActive
+          className={`border-2 border-dashed cursor-pointer transition-colors ${isDragActive
               ? 'border-primary bg-primary/5'
               : 'border-muted-foreground/25 hover:border-primary/50'
-          } ${isUploading ? 'opacity-50 cursor-not-allowed' : ''}`}
+            } ${isUploading ? 'opacity-50 cursor-not-allowed' : ''}`}
         >
           <input {...getInputProps()} />
           <div className="p-6 flex flex-col items-center gap-2">
@@ -124,11 +123,10 @@ export function LibrarySidebar({
               <button
                 key={file.id}
                 onClick={() => onSelectFile(file)}
-                className={`w-full p-3 rounded-lg text-left transition-colors ${
-                  activeFile?.id === file.id
+                className={`w-full p-3 rounded-lg text-left transition-colors ${activeFile?.id === file.id
                     ? 'bg-primary/10 border border-primary/20'
                     : 'hover:bg-muted/50'
-                }`}
+                  }`}
               >
                 <div className="flex items-start gap-2">
                   <File className="w-4 h-4 mt-0.5 flex-shrink-0" />

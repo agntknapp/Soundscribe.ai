@@ -1,5 +1,5 @@
 import { GetServerSideProps } from 'next';
-import { Pricing } from '@/frontend/components/home/pricing/pricing';
+import { Pricing } from '@/blocks/pricing/pricing';
 import Link from 'next/link';
 
 interface PricingPageProps {

@@ -3,15 +3,15 @@
 import { useCallback, useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useDropzone } from 'react-dropzone';
-import { Card, CardContent } from '@/frontend/components/ui/card';
-import { Button } from '@/frontend/components/ui/button';
-import { Skeleton } from '@/frontend/components/ui/skeleton';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Upload, File, X, ArrowRight } from 'lucide-react';
-import { useAuth } from '@/frontend/hooks/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 export function Hero() {
   const router = useRouter();
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated, loading, user } = useAuth();
   const [files, setFiles] = useState<File[]>([]);
 
   const onDrop = useCallback((acceptedFiles: File[]) => {
@@ -114,9 +114,8 @@ export function Hero() {
             <CardContent className="p-8 md:p-12">
               <div
                 {...getRootProps()}
-                className={`cursor-pointer transition-all ${
-                  isDragActive ? 'scale-[0.98] opacity-80' : ''
-                }`}
+                className={`cursor-pointer transition-all ${isDragActive ? 'scale-[0.98] opacity-80' : ''
+                  }`}
               >
                 <input {...getInputProps()} />
                 <div className="flex flex-col items-center justify-center space-y-4">
