@@ -7,6 +7,21 @@ import logging
 from typing import Dict, Any, Optional, Tuple, List
 
 import modal
+import requests
+
+# Optional but used in several helper functions — importing at top-level
+# makes missing-dependency errors obvious early and simplifies runtime
+from supabase import create_client
+from google.cloud import storage
+from google.oauth2 import service_account
+
+# faster-whisper and torch are used to load models
+from faster_whisper import WhisperModel
+import torch
+
+# FastAPI helpers used by ASGI app
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 # Setup Logging
 logging.basicConfig(level=logging.INFO)
