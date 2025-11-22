@@ -5,7 +5,7 @@
  */
 
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { createApiClient, requireAuth } from '@/lib/auth/pages-router';
+import { createServerClient } from '@supabase/ssr';
 import { Storage } from '@google-cloud/storage';
 import formidable from 'formidable';
 import fs from 'fs';
@@ -33,9 +33,33 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    // Require authentication
-    const supabase = createApiClient(req, res);
-    const session = await requireAuth(req, res);
+    // Create Supabase client with cookie-based auth
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+      {
+        cookies: {
+          getAll() {
+            return Object.keys(req.cookies).map((name) => ({
+              name,
+              value: req.cookies[name] || '',
+            }));
+          },
+          setAll() {
+            // No-op for API routes (cookies are read-only)
+          },
+        },
+      }
+    );
+
+    // Get session from cookies
+    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+
+    if (sessionError || !session) {
+      console.error('Auth error:', sessionError);
+      return res.status(401).json({ error: 'Unauthorized' });
+    }
+
     const userId = session.user.id;
 
     // Parse multipart form data with 5GB limit
@@ -119,8 +143,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Trigger Modal transcription
     try {
       const modalBaseUrl = process.env.NEXT_PUBLIC_MODAL_BASE_URL;
-      const modalTokenId = process.env.MODAL_TOKEN_ID;
-      const modalTokenSecret = process.env.MODAL_TOKEN_SECRET;
 
       // Critical check: Modal URL must be configured
       if (!modalBaseUrl) {
@@ -128,22 +150,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         throw new Error('Modal webhook URL not configured');
       }
 
-      // Create Bearer token from Modal credentials
-      const token = modalTokenId && modalTokenSecret
-        ? Buffer.from(`${modalTokenId}:${modalTokenSecret}`).toString('base64')
-        : '';
-
       // Append /transcribe path to the Modal base URL
       const modalUrl = `${modalBaseUrl}/transcribe`;
 
       console.log(`[Modal] Calling transcription endpoint: ${modalUrl.replace(/\/\/.*@/, '//<TOKEN>@')}`);
       console.log(`[Modal] Job ID: ${fileId}, File: ${uploadedFile.originalFilename}`);
+      console.log(`[Modal] User ID: ${userId}`);
 
       const modalResponse = await fetch(modalUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...(token && { 'Authorization': `Bearer ${token}` }),
+          'Authorization': `Bearer ${session.access_token}`,
         },
         body: JSON.stringify({
           job_id: fileId,
