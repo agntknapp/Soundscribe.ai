@@ -15,35 +15,35 @@ interface FileListItemProps {
 
 export function FileListItem({ file, isActive, onClick }: FileListItemProps) {
   const statusColors: Record<string, string> = {
-    completed: 'text-emerald-400',
-    processing: 'text-amber-400',
-    failed: 'text-red-400',
-    error: 'text-red-400',
-    idle: 'text-zinc-500'
+    completed: 'text-success',
+    processing: 'text-accent',
+    failed: 'text-destructive',
+    error: 'text-destructive',
+    idle: 'text-muted-foreground'
   };
 
   return (
-    <button 
+    <button
       onClick={onClick}
       className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all text-left group ${
-        isActive 
-          ? 'bg-zinc-800 border-l-2 border-indigo-500 shadow-md' 
-          : 'hover:bg-zinc-900 border-l-2 border-transparent'
+        isActive
+          ? 'bg-muted border-l-2 border-primary shadow-md'
+          : 'hover:bg-muted/50 border-l-2 border-transparent'
       }`}
     >
-      <div className={`h-10 w-10 rounded-lg flex items-center justify-center ${isActive ? 'bg-indigo-500/20 text-indigo-400' : 'bg-zinc-800 text-zinc-500 group-hover:bg-zinc-800 group-hover:text-zinc-400'}`}>
+      <div className={`h-10 w-10 rounded-lg flex items-center justify-center ${isActive ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground group-hover:bg-muted group-hover:text-foreground'}`}>
         {file.type === 'video' ? <FileVideo size={18} /> : <FileAudio size={18} />}
       </div>
       <div className="flex-1 min-w-0">
-        <h4 className={`text-sm font-medium truncate ${isActive ? 'text-white' : 'text-zinc-400 group-hover:text-zinc-300'}`}>
+        <h4 className={`text-sm font-medium truncate ${isActive ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'}`}>
           {file.name}
         </h4>
         <div className="flex items-center gap-2 mt-1">
           <span className={`text-[10px] font-medium capitalize ${statusColors[file.status]}`}>
             {file.status}
           </span>
-          <span className="text-[10px] text-zinc-600">•</span>
-          <span className="text-[10px] text-zinc-500">{formatTime(file.duration)}</span>
+          <span className="text-[10px] text-muted-foreground/50">•</span>
+          <span className="text-[10px] text-muted-foreground">{formatTime(file.duration)}</span>
         </div>
       </div>
     </button>

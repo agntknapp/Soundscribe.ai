@@ -11,6 +11,26 @@ module.exports = {
       padding: '2rem',
     },
     extend: {
+      colors: {
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+        primary: {
+          DEFAULT: 'hsl(var(--primary))',
+          foreground: 'hsl(var(--primary-foreground))',
+        },
+        accent: {
+          DEFAULT: 'hsl(var(--accent))',
+          foreground: 'hsl(var(--accent-foreground))',
+        },
+        muted: {
+          DEFAULT: 'hsl(var(--muted))',
+          foreground: 'hsl(var(--muted-foreground))',
+        },
+        border: 'hsl(var(--border))',
+        ring: 'hsl(var(--ring))',
+        destructive: 'hsl(var(--destructive))',
+        success: 'hsl(var(--success))',
+      },
       borderRadius: {
         lg: 'var(--radius-base)',
         md: 'calc(var(--radius-base) - 2px)',

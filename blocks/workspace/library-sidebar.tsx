@@ -33,19 +33,19 @@ export function LibrarySidebar({
   const usagePercentage = Math.min((minutesUsed / minutesLimit) * 100, 100);
 
   return (
-    <div className="flex flex-col h-full bg-zinc-950 border-r border-zinc-800 w-full">
-      <div className="p-4 border-b border-zinc-800 space-y-3">
+    <div className="flex flex-col h-full bg-background border-r border-border w-full">
+      <div className="p-4 border-b border-border space-y-3">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={14} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={14} />
           <input
             type="text"
             placeholder="Search files..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-md pl-9 pr-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500/50 transition-colors"
+            className="w-full h-9 bg-muted border border-border rounded-md pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
           />
         </div>
-        <Button variant="default" className="w-full gap-2 bg-indigo-600 hover:bg-indigo-500" onClick={onUpload}>
+        <Button variant="default" className="w-full gap-2 bg-primary hover:bg-primary/90" onClick={onUpload}>
           <Upload size={14} />
           <span>Upload New</span>
         </Button>
@@ -62,17 +62,17 @@ export function LibrarySidebar({
         ))}
       </div>
 
-      <div className="p-4 bg-zinc-900/30 border-t border-zinc-800">
+      <div className="p-4 bg-muted/30 border-t border-border">
         <div className="flex justify-between items-end mb-2">
           <div>
-            <p className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">{tier} Plan</p>
-            <p className="text-xs text-zinc-300 mt-0.5">{minutesUsed} of {minutesLimit} mins used</p>
+            <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">{tier} Plan</p>
+            <p className="text-xs text-foreground mt-0.5">{minutesUsed} of {minutesLimit} mins used</p>
           </div>
-          <Button variant="outline" size="sm" className="text-[10px] h-6 border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/10">
+          <Button variant="outline" size="sm" className="text-[10px] h-6 border-primary/30 text-primary hover:bg-primary/10">
             Upgrade
           </Button>
         </div>
-        <Progress value={usagePercentage} className="h-1.5 bg-zinc-900" />
+        <Progress value={usagePercentage} className="h-1.5 bg-muted" />
       </div>
     </div>
   );
