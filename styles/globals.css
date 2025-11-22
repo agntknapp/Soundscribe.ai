@@ -71,10 +71,14 @@
     border-color: hsl(var(--border));
   }
 
+  /* CRITICAL: Apply gradient body background for depth */
   body {
-    background-color: hsl(var(--background));
+    background-image: linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--card)) 100%);
+    background-attachment: fixed;
     color: hsl(var(--foreground));
     font-feature-settings: "rlig" 1, "calt" 1;
+    min-height: 100vh;
+    @apply antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
