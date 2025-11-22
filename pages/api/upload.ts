@@ -15,6 +15,7 @@ import { randomUUID } from 'crypto';
 export const config = {
   api: {
     bodyParser: false,
+    responseLimit: false,
   },
 };
 
@@ -37,10 +38,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const session = await requireAuth(req, res);
     const userId = session.user.id;
 
-    // Parse multipart form data with 500MB limit
+    // Parse multipart form data with 5GB limit
     const form = formidable({
-      maxFileSize: 500 * 1024 * 1024, // 500MB max per file
-      maxTotalFileSize: 500 * 1024 * 1024, // 500MB total
+      maxFileSize: 5 * 1024 * 1024 * 1024, // 5GB max per file
+      maxTotalFileSize: 5 * 1024 * 1024 * 1024, // 5GB total
       keepExtensions: true,
     });
 
@@ -48,11 +49,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     try {
       [fields, files] = await form.parse(req);
     } catch (err: any) {
-      console.error('Upload parse error:', err);
-      if (err.code === 'LIMIT_FILE_SIZE' || err.httpCode === 413) {
-        return res.status(413).json({ error: 'File too large. Maximum file size is 500MB.' });
+      if (err.code === 'LIMIT_FILE_SIZE' || err.message?.includes('maxFileSize')) {
+        return res.status(413).json({ error: 'File too large. Maximum 5GB.' });
       }
-      return res.status(500).json({ error: 'Failed to parse upload: ' + err.message });
+      console.error('Upload parse error:', err);
+      return res.status(500).json({ error: 'Upload failed' });
     }
 
     const uploadedFile = files.file?.[0];
