@@ -1,0 +1,195 @@
+/**
+ * API Route: /api/upload
+ * Handles file uploads to Google Cloud Storage
+ * Creates transcription job entries in Supabase
+ */
+
+import type { NextApiRequest, NextApiResponse } from 'next';
+import { createApiClient, requireAuth } from '@/lib/auth/pages-router';
+import { Storage } from '@google-cloud/storage';
+import formidable from 'formidable';
+import fs from 'fs';
+import { v4 as uuidv4 } from 'uuid';
+
+// Disable Next.js body parser to handle multipart form data
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+};
+
+const GCS_BUCKET = 'soundscribemedia';
+const GCS_PROJECT_ID = process.env.GCP_PROJECT_ID || 'soundscribe-ai';
+
+// Initialize GCS client (uses Application Default Credentials in Cloud Run)
+const storage = new Storage({
+  projectId: GCS_PROJECT_ID,
+});
+
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  try {
+    // Require authentication
+    const supabase = createApiClient(req, res);
+    const session = await requireAuth(req, res);
+    const userId = session.user.id;
+
+    // Parse multipart form data
+    const form = formidable({
+      maxFileSize: 500 * 1024 * 1024, // 500MB max
+      keepExtensions: true,
+    });
+
+    const [fields, files] = await form.parse(req);
+
+    const uploadedFile = files.file?.[0];
+    if (!uploadedFile) {
+      return res.status(400).json({ error: 'No file provided' });
+    }
+
+    // Generate unique file ID and GCS path
+    const fileId = uuidv4();
+    const fileExtension = uploadedFile.originalFilename?.split('.').pop() || 'mp3';
+    const gcsFileName = `${userId}/${fileId}.${fileExtension}`;
+
+    // Upload to GCS
+    const bucket = storage.bucket(GCS_BUCKET);
+    const blob = bucket.file(gcsFileName);
+
+    const stream = fs.createReadStream(uploadedFile.filepath);
+    await new Promise((resolve, reject) => {
+      stream
+        .pipe(
+          blob.createWriteStream({
+            metadata: {
+              contentType: uploadedFile.mimetype || 'audio/mpeg',
+              metadata: {
+                userId,
+                originalName: uploadedFile.originalFilename || 'unknown',
+              },
+            },
+            resumable: false, // For files under 5MB
+          })
+        )
+        .on('finish', resolve)
+        .on('error', reject);
+    });
+
+    // Clean up temporary file
+    fs.unlinkSync(uploadedFile.filepath);
+
+    // Generate public URL
+    const publicUrl = `https://storage.googleapis.com/${GCS_BUCKET}/${gcsFileName}`;
+
+    // Create transcription job entry in Supabase
+    const { data: jobData, error: jobError } = await supabase
+      .from('transcription_jobs')
+      .insert({
+        id: fileId,
+        user_id: userId,
+        filename: uploadedFile.originalFilename || 'Untitled',
+        file_url: publicUrl,
+        file_size: uploadedFile.size,
+        status: 'pending',
+        has_speakers: false,
+        has_captions: false,
+      })
+      .select()
+      .single();
+
+    if (jobError) {
+      console.error('Error creating transcription job:', jobError);
+      throw new Error('Failed to create transcription job');
+    }
+
+    // Trigger Modal transcription
+    try {
+      const modalWebhookUrl = process.env.MODAL_WEBHOOK_URL;
+      const modalTokenId = process.env.MODAL_TOKEN_ID;
+      const modalTokenSecret = process.env.MODAL_TOKEN_SECRET;
+
+      if (!modalWebhookUrl) {
+        console.warn('MODAL_WEBHOOK_URL not configured - skipping transcription trigger');
+      } else {
+        // Create Bearer token from Modal credentials
+        const token = modalTokenId && modalTokenSecret
+          ? Buffer.from(`${modalTokenId}:${modalTokenSecret}`).toString('base64')
+          : '';
+
+        const modalResponse = await fetch(`${modalWebhookUrl}/transcribe`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token && { 'Authorization': `Bearer ${token}` }),
+          },
+          body: JSON.stringify({
+            job_id: fileId,
+            audio_url: publicUrl,
+            user_id: userId,
+            original_filename: uploadedFile.originalFilename || 'Untitled',
+            options: {
+              model: 'small',
+              language: 'auto',
+              output_formats: ['srt', 'vtt', 'text', 'json'],
+              word_timestamps: true,
+            },
+          }),
+        });
+
+        if (!modalResponse.ok) {
+          const errorText = await modalResponse.text();
+          console.error('Modal transcription trigger failed:', errorText);
+          throw new Error(`Modal API error: ${modalResponse.status} ${errorText}`);
+        }
+
+        const modalData = await modalResponse.json();
+        console.log('Modal transcription triggered successfully:', modalData);
+
+        // Update job status to 'processing' after Modal accepts
+        const { error: updateError } = await supabase
+          .from('transcription_jobs')
+          .update({
+            status: 'processing',
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', fileId);
+
+        if (updateError) {
+          console.error('Error updating job status:', updateError);
+          // Don't throw - transcription is already started
+        }
+      }
+    } catch (modalError: any) {
+      console.error('Modal trigger error:', modalError);
+
+      // Update job status to 'failed' if Modal trigger fails
+      await supabase
+        .from('transcription_jobs')
+        .update({
+          status: 'failed',
+          error_message: modalError.message,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', fileId);
+
+      // Don't throw - file is uploaded, just transcription failed
+      // Client can retry transcription later
+    }
+
+    return res.status(200).json({
+      success: true,
+      fileId,
+      filename: uploadedFile.originalFilename,
+      url: publicUrl,
+      job: jobData,
+    });
+  } catch (error: any) {
+    console.error('Upload error:', error);
+    return res.status(500).json({
+      error: error.message || 'Upload failed',
+    });
+  }
+}
