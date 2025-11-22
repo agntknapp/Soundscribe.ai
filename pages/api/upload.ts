@@ -118,61 +118,76 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     // Trigger Modal transcription
     try {
-      const modalWebhookUrl = process.env.MODAL_WEBHOOK_URL;
+      const modalBaseUrl = process.env.NEXT_PUBLIC_MODAL_BASE_URL;
       const modalTokenId = process.env.MODAL_TOKEN_ID;
       const modalTokenSecret = process.env.MODAL_TOKEN_SECRET;
 
-      if (!modalWebhookUrl) {
-        console.warn('MODAL_WEBHOOK_URL not configured - skipping transcription trigger');
-      } else {
-        // Create Bearer token from Modal credentials
-        const token = modalTokenId && modalTokenSecret
-          ? Buffer.from(`${modalTokenId}:${modalTokenSecret}`).toString('base64')
-          : '';
-
-        const modalResponse = await fetch(`${modalWebhookUrl}/transcribe`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(token && { 'Authorization': `Bearer ${token}` }),
-          },
-          body: JSON.stringify({
-            job_id: fileId,
-            audio_url: publicUrl,
-            user_id: userId,
-            original_filename: uploadedFile.originalFilename || 'Untitled',
-            options: {
-              model: 'small',
-              language: 'auto',
-              output_formats: ['srt', 'vtt', 'text', 'json'],
-              word_timestamps: true,
-            },
-          }),
-        });
-
-        if (!modalResponse.ok) {
-          const errorText = await modalResponse.text();
-          console.error('Modal transcription trigger failed:', errorText);
-          throw new Error(`Modal API error: ${modalResponse.status} ${errorText}`);
-        }
-
-        const modalData = await modalResponse.json();
-        console.log('Modal transcription triggered successfully:', modalData);
-
-        // Update job status to 'processing' after Modal accepts
-        const { error: updateError } = await supabase
-          .from('transcription_jobs')
-          .update({
-            status: 'processing',
-            updated_at: new Date().toISOString(),
-          })
-          .eq('id', fileId);
-
-        if (updateError) {
-          console.error('Error updating job status:', updateError);
-          // Don't throw - transcription is already started
-        }
+      // Critical check: Modal URL must be configured
+      if (!modalBaseUrl) {
+        console.error('CRITICAL: NEXT_PUBLIC_MODAL_BASE_URL is undefined - cannot trigger transcription');
+        throw new Error('Modal webhook URL not configured');
       }
+
+      // Create Bearer token from Modal credentials
+      const token = modalTokenId && modalTokenSecret
+        ? Buffer.from(`${modalTokenId}:${modalTokenSecret}`).toString('base64')
+        : '';
+
+      // Use the Modal URL directly (it's the full function endpoint)
+      const modalUrl = modalBaseUrl;
+
+      console.log(`[Modal] Calling transcription endpoint: ${modalUrl.replace(/\/\/.*@/, '//<TOKEN>@')}`);
+      console.log(`[Modal] Job ID: ${fileId}, File: ${uploadedFile.originalFilename}`);
+
+      const modalResponse = await fetch(modalUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token && { 'Authorization': `Bearer ${token}` }),
+        },
+        body: JSON.stringify({
+          job_id: fileId,
+          audio_url: publicUrl,
+          user_id: userId,
+          original_filename: uploadedFile.originalFilename || 'Untitled',
+          options: {
+            model: 'small',
+            language: 'auto',
+            output_formats: ['srt', 'vtt', 'text', 'json'],
+            word_timestamps: true,
+          },
+        }),
+      });
+
+      console.log(`[Modal] Response status: ${modalResponse.status} ${modalResponse.statusText}`);
+
+      if (!modalResponse.ok) {
+        const errorText = await modalResponse.text();
+        console.error('[Modal] Transcription trigger failed:', {
+          status: modalResponse.status,
+          statusText: modalResponse.statusText,
+          error: errorText,
+        });
+        throw new Error(`Modal API error: ${modalResponse.status} ${errorText}`);
+      }
+
+      const modalData = await modalResponse.json();
+      console.log('[Modal] Transcription triggered successfully:', modalData);
+
+      // Update job status to 'processing' after Modal accepts
+      const { error: updateError } = await supabase
+        .from('transcription_jobs')
+        .update({
+          status: 'processing',
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', fileId);
+
+      if (updateError) {
+        console.error('Error updating job status:', updateError);
+        // Don't throw - transcription is already started
+      }
+
     } catch (modalError: any) {
       console.error('Modal trigger error:', modalError);
 
