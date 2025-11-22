@@ -119,8 +119,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Trigger Modal transcription
     try {
       const modalBaseUrl = process.env.NEXT_PUBLIC_MODAL_BASE_URL;
-      const modalTokenId = process.env.MODAL_TOKEN_ID;
-      const modalTokenSecret = process.env.MODAL_TOKEN_SECRET;
 
       // Critical check: Modal URL must be configured
       if (!modalBaseUrl) {
@@ -128,22 +126,22 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         throw new Error('Modal webhook URL not configured');
       }
 
-      // Create Bearer token from Modal credentials
-      const token = modalTokenId && modalTokenSecret
-        ? Buffer.from(`${modalTokenId}:${modalTokenSecret}`).toString('base64')
-        : '';
+      // Use Supabase access token for Modal authentication
+      // Modal validates this with supabase.auth.get_user(token)
+      const supabaseAccessToken = session.access_token;
 
       // Append /transcribe path to the Modal base URL
       const modalUrl = `${modalBaseUrl}/transcribe`;
 
-      console.log(`[Modal] Calling transcription endpoint: ${modalUrl.replace(/\/\/.*@/, '//<TOKEN>@')}`);
+      console.log(`[Modal] Calling transcription endpoint: ${modalUrl}`);
       console.log(`[Modal] Job ID: ${fileId}, File: ${uploadedFile.originalFilename}`);
+      console.log(`[Modal] Using Supabase JWT for authentication`);
 
       const modalResponse = await fetch(modalUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...(token && { 'Authorization': `Bearer ${token}` }),
+          'Authorization': `Bearer ${supabaseAccessToken}`,
         },
         body: JSON.stringify({
           job_id: fileId,
