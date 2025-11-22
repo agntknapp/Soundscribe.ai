@@ -9,7 +9,7 @@ import { createApiClient, requireAuth } from '@/lib/auth/pages-router';
 import { Storage } from '@google-cloud/storage';
 import formidable from 'formidable';
 import fs from 'fs';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 
 // Disable Next.js body parser to handle multipart form data
 export const config = {
@@ -51,7 +51,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     // Generate unique file ID and GCS path
-    const fileId = uuidv4();
+    const fileId = randomUUID();
     const fileExtension = uploadedFile.originalFilename?.split('.').pop() || 'mp3';
     const gcsFileName = `${userId}/${fileId}.${fileExtension}`;
 
