@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { User } from '@supabase/supabase-js';
 import Image from 'next/image';
 import { Button } from '@/shared/ui/button';
+import { ThemeToggle } from '@/shared/ui/theme-toggle';
 
 interface Props {
   user: User | null;
@@ -17,7 +18,8 @@ export default function Header({ user }: Props) {
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end">
-          <div className="flex space-x-4">
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
             {user?.id ? (
               <Button variant={'secondary'} asChild={true}>
                 <Link href={'/dashboard'}>Dashboard</Link>
