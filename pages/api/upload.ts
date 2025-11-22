@@ -133,8 +133,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         ? Buffer.from(`${modalTokenId}:${modalTokenSecret}`).toString('base64')
         : '';
 
-      // Use the Modal URL directly (it's the full function endpoint)
-      const modalUrl = modalBaseUrl;
+      // Append /transcribe path to the Modal base URL
+      const modalUrl = `${modalBaseUrl}/transcribe`;
 
       console.log(`[Modal] Calling transcription endpoint: ${modalUrl.replace(/\/\/.*@/, '//<TOKEN>@')}`);
       console.log(`[Modal] Job ID: ${fileId}, File: ${uploadedFile.originalFilename}`);
