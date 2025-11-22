@@ -48,11 +48,11 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="sm:max-w-[400px] bg-zinc-950/90 backdrop-blur-xl border-zinc-800 text-white p-0 overflow-hidden gap-0 shadow-2xl shadow-indigo-500/10">
+            <DialogContent className="sm:max-w-[400px] bg-background/90 backdrop-blur-xl border-border text-foreground p-0 overflow-hidden gap-0 shadow-2xl shadow-primary/10">
                 <div className="p-6 pb-0">
                     <div className="flex justify-center mb-6">
-                        <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 ring-1 ring-white/10">
-                            <Sparkles className="h-6 w-6 text-white" />
+                        <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/25 ring-1 ring-foreground/10">
+                            <Sparkles className="h-6 w-6 text-primary-foreground" />
                         </div>
                     </div>
 
@@ -60,7 +60,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
                         <DialogTitle className="text-center text-2xl font-bold tracking-tight">
                             Unlock Your Workspace
                         </DialogTitle>
-                        <p className="text-center text-zinc-400 text-sm leading-relaxed px-2">
+                        <p className="text-center text-muted-foreground text-sm leading-relaxed px-2">
                             Sign in to save your transcription and access advanced AI features.
                         </p>
                     </DialogHeader>
@@ -69,7 +69,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
                 <div className="p-6 pt-4">
                     <form onSubmit={handleSignIn} className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="email" className="text-xs font-medium text-zinc-500 uppercase">Email</Label>
+                            <Label htmlFor="email" className="text-xs font-medium text-muted-foreground uppercase">Email</Label>
                             <Input
                                 id="email"
                                 type="email"
@@ -77,7 +77,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 disabled={loading}
-                                className="bg-zinc-900/50 border-zinc-800"
+                                className="bg-muted/50 border-border"
                             />
                         </div>
                         <Button
@@ -90,8 +90,8 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
                     </form>
 
                     <div className="mt-6 text-center">
-                        <p className="text-[10px] text-zinc-600">
-                            By continuing, you agree to our <a href="#" className="underline hover:text-zinc-400">Terms of Service</a> and <a href="#" className="underline hover:text-zinc-400">Privacy Policy</a>.
+                        <p className="text-[10px] text-muted-foreground/50">
+                            By continuing, you agree to our <a href="#" className="underline hover:text-muted-foreground">Terms of Service</a> and <a href="#" className="underline hover:text-muted-foreground">Privacy Policy</a>.
                         </p>
                     </div>
                 </div>

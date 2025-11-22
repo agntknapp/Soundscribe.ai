@@ -12,13 +12,13 @@ export function TranscriptSegmentItem({ segment, isActive, onClick }: Transcript
   return (
     <div
       className={`group flex gap-6 p-4 rounded-xl transition-all duration-200 ${isActive
-          ? 'bg-indigo-500/10 border border-indigo-500/20 shadow-sm'
-          : 'hover:bg-zinc-900 border border-transparent'
+          ? 'bg-primary/10 border border-primary/20 shadow-sm'
+          : 'hover:bg-muted border border-transparent'
         }`}
     >
       <div className="w-16 pt-1 flex-shrink-0">
         <span
-          className={`text-xs font-mono font-medium cursor-pointer hover:underline ${isActive ? 'text-indigo-400' : 'text-zinc-500 group-hover:text-zinc-400'
+          className={`text-xs font-mono font-medium cursor-pointer hover:underline ${isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground'
             }`}
           onClick={onClick}
         >
@@ -30,13 +30,13 @@ export function TranscriptSegmentItem({ segment, isActive, onClick }: Transcript
         <div className={`text-xs font-bold uppercase tracking-wider ${segment.speaker_color}`}>
           {segment.speaker}
         </div>
-        <p className={`text-base leading-relaxed ${isActive ? 'text-zinc-100' : 'text-zinc-300'}`}>
+        <p className={`text-base leading-relaxed ${isActive ? 'text-foreground' : 'text-foreground/90'}`}>
           {segment.text}
         </p>
       </div>
 
       <div className="w-6 opacity-0 group-hover:opacity-100 transition-opacity pt-1">
-        <Button variant="ghost" size="icon" className="h-6 w-6 text-zinc-500 hover:text-zinc-300">
+        <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-foreground">
           <MoreVertical size={14} />
         </Button>
       </div>
