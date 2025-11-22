@@ -37,13 +37,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const session = await requireAuth(req, res);
     const userId = session.user.id;
 
-    // Parse multipart form data
+    // Parse multipart form data with 500MB limit
     const form = formidable({
-      maxFileSize: 500 * 1024 * 1024, // 500MB max
+      maxFileSize: 500 * 1024 * 1024, // 500MB max per file
+      maxTotalFileSize: 500 * 1024 * 1024, // 500MB total
       keepExtensions: true,
     });
 
-    const [fields, files] = await form.parse(req);
+    let fields, files;
+    try {
+      [fields, files] = await form.parse(req);
+    } catch (err: any) {
+      console.error('Upload parse error:', err);
+      if (err.code === 'LIMIT_FILE_SIZE' || err.httpCode === 413) {
+        return res.status(413).json({ error: 'File too large. Maximum file size is 500MB.' });
+      }
+      return res.status(500).json({ error: 'Failed to parse upload: ' + err.message });
+    }
 
     const uploadedFile = files.file?.[0];
     if (!uploadedFile) {
