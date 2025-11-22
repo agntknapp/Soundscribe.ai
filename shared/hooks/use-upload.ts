@@ -1,11 +1,9 @@
 /**
- * useUpload Hook - Handles file uploads to Supabase Storage
- * Creates transcription job entries and uploads audio/video files
+ * useUpload Hook - Handles file uploads to Google Cloud Storage
+ * Creates transcription job entries via API route
  */
 
-import { useState, useEffect } from 'react';
-import { createClient } from '@/lib/auth/client';
-import type { User } from '@supabase/supabase-js';
+import { useState } from 'react';
 
 interface UploadProgress {
   fileId: string;
@@ -16,30 +14,17 @@ interface UploadProgress {
 }
 
 export function useUpload() {
-  const supabase = createClient();
   const [uploads, setUploads] = useState<Map<string, UploadProgress>>(new Map());
   const [isUploading, setIsUploading] = useState(false);
 
   const uploadFile = async (file: File) => {
-    if (!supabase) {
-      throw new Error('Supabase client not available');
-    }
-
-    // Get current user
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      throw new Error('User must be authenticated to upload files');
-    }
-
-    const fileId = crypto.randomUUID();
-    const fileExtension = file.name.split('.').pop();
-    const fileName = `${user.id}/${fileId}.${fileExtension}`;
+    const tempFileId = crypto.randomUUID();
 
     // Initialize upload progress
     setUploads((prev) => {
       const next = new Map(prev);
-      next.set(fileId, {
-        fileId,
+      next.set(tempFileId, {
+        fileId: tempFileId,
         filename: file.name,
         progress: 0,
         status: 'uploading',
@@ -50,54 +35,28 @@ export function useUpload() {
     setIsUploading(true);
 
     try {
-      // Upload file to Supabase Storage
-      const { data: uploadData, error: uploadError } = await supabase.storage
-        .from('transcriptions')
-        .upload(fileName, file, {
-          cacheControl: '3600',
-          upsert: false,
-        });
+      // Create FormData for file upload
+      const formData = new FormData();
+      formData.append('file', file);
 
-      if (uploadError) throw uploadError;
-
-      // Update progress
-      setUploads((prev) => {
-        const next = new Map(prev);
-        const current = next.get(fileId);
-        if (current) {
-          next.set(fileId, { ...current, progress: 50, status: 'processing' });
-        }
-        return next;
+      // Upload to API route (which uploads to GCS)
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
       });
 
-      // Get public URL
-      const { data: urlData } = supabase.storage
-        .from('transcriptions')
-        .getPublicUrl(fileName);
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Upload failed');
+      }
 
-      // Create transcription job entry
-      const { data: jobData, error: jobError } = await supabase
-        .from('transcription_jobs')
-        .insert({
-          id: fileId,
-          user_id: user.id,
-          filename: file.name,
-          file_url: urlData.publicUrl,
-          file_size: file.size,
-          status: 'pending',
-          has_speakers: false,
-          has_captions: false,
-        })
-        .select()
-        .single();
-
-      if (jobError) throw jobError;
+      const result = await response.json();
 
       // Update progress to completed
       setUploads((prev) => {
         const next = new Map(prev);
-        next.set(fileId, {
-          fileId,
+        next.set(tempFileId, {
+          fileId: result.fileId,
           filename: file.name,
           progress: 100,
           status: 'completed',
@@ -109,20 +68,20 @@ export function useUpload() {
       setTimeout(() => {
         setUploads((prev) => {
           const next = new Map(prev);
-          next.delete(fileId);
+          next.delete(tempFileId);
           return next;
         });
       }, 3000);
 
-      return jobData;
+      return result.job;
     } catch (error: any) {
       console.error('Upload error:', error);
 
       // Update with error status
       setUploads((prev) => {
         const next = new Map(prev);
-        next.set(fileId, {
-          fileId,
+        next.set(tempFileId, {
+          fileId: tempFileId,
           filename: file.name,
           progress: 0,
           status: 'error',
