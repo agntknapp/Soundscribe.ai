@@ -106,7 +106,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 originalName: uploadedFile.originalFilename || 'unknown',
               },
             },
-            resumable: false, // For files under 5MB
+            resumable: true, // For files under 5MB
           })
         )
         .on('finish', resolve)
