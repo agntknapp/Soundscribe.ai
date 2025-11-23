@@ -3,51 +3,46 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { Check } from 'lucide-react';
 
 const pricingTiers = [
   {
     name: 'Starter',
     price: 'Free',
-    description: 'Perfect for trying out Soundscribe',
+    description: 'Try before you buy',
     features: [
-      '30 minutes of transcription',
-      'Basic subtitle formats',
+      '30 minutes transcription',
+      'Basic formats (SRT, VTT)',
       'Email support',
-      '720p video support',
     ],
-    cta: 'Get Started',
+    cta: 'Start Free',
     href: '/login',
     featured: false,
   },
   {
     name: 'Pro',
     price: '$29',
-    period: '/month',
-    description: 'For creators who need more',
+    period: '/mo',
+    description: 'For serious creators',
     features: [
-      '10 hours of transcription/month',
-      'All subtitle formats',
+      '10 hours/month transcription',
+      'All formats + translations',
       'Priority support',
-      '4K video support',
-      'Custom branding',
       'API access',
+      'Custom branding',
     ],
-    cta: 'Start Free Trial',
+    cta: 'Start Pro',
     href: '/pricing',
     featured: true,
   },
   {
     name: 'Enterprise',
     price: 'Custom',
-    description: 'For teams and agencies',
+    description: 'For teams & agencies',
     features: [
       'Unlimited transcription',
-      'Dedicated support',
+      'Dedicated account manager',
       'Custom integrations',
       'SLA guarantees',
-      'Advanced analytics',
-      'Team management',
     ],
     cta: 'Contact Sales',
     href: '/contact',
@@ -57,128 +52,119 @@ const pricingTiers = [
 
 export function Pricing() {
   return (
-    <section className="relative py-24 px-4 overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <motion.div
+    <section className="relative py-32 px-4 bg-zinc-950">
+      {/* Section Header */}
+      <div className="max-w-3xl mx-auto text-center mb-16">
+        <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-4xl md:text-5xl font-bold text-zinc-100 mb-4"
         >
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
-            Simple, Transparent Pricing
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Choose the plan that fits your needs. All plans include our core features.
-          </p>
-        </motion.div>
+          Simple Pricing
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="text-lg text-zinc-400"
+        >
+          Start free. Scale when you're ready.
+        </motion.p>
+      </div>
 
-        {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {pricingTiers.map((tier, index) => (
-            <motion.div
-              key={tier.name}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.6 }}
-              className="relative group"
-            >
-              {/* Glass Card */}
-              <div
-                className={`
-                  relative h-full p-8 rounded-2xl backdrop-blur-sm border
-                  transition-all duration-300
-                  ${
-                    tier.featured
-                      ? 'bg-card/90 border-primary/50 shadow-[0_8px_30px_rgb(0,0,0,0.12)] shadow-primary/20 scale-105'
-                      : 'bg-card/60 border-border/50 shadow-lg hover:shadow-xl hover:border-primary/30'
-                  }
-                `}
-              >
-                {/* Featured Badge */}
-                {tier.featured && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-primary-foreground text-sm font-medium rounded-full shadow-lg">
+      {/* Pricing Cards - Exact Glassmorphism Pattern */}
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        {pricingTiers.map((tier, index) => (
+          <motion.div
+            key={tier.name}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.1, duration: 0.6 }}
+            className={`relative ${tier.featured ? 'md:scale-105 z-10' : ''}`}
+          >
+            {/* Glassmorphism Card - Exact Pattern */}
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/30 p-8 backdrop-blur-xl transition-all duration-300 hover:border-white/20 hover:bg-zinc-900/40 h-full flex flex-col">
+              {/* Inner Gradient Glow for depth */}
+              <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
+
+              {/* Featured Badge */}
+              {tier.featured && (
+                <div className="absolute -top-px left-1/2 -translate-x-1/2">
+                  <div className="px-4 py-1 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-semibold">
                     Most Popular
                   </div>
-                )}
-
-                {/* Glow Effect on Hover */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/20 via-transparent to-accent/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-xl" />
-
-                {/* Content */}
-                <div className="relative z-10 flex flex-col h-full">
-                  {/* Header */}
-                  <div className="mb-6">
-                    <h3 className="text-2xl font-bold text-foreground mb-2">
-                      {tier.name}
-                    </h3>
-                    <div className="flex items-baseline gap-1 mb-3">
-                      <span className="text-5xl font-extrabold tracking-tight text-foreground">
-                        {tier.price}
-                      </span>
-                      {tier.period && (
-                        <span className="text-lg text-muted-foreground">
-                          {tier.period}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      {tier.description}
-                    </p>
-                  </div>
-
-                  {/* Features */}
-                  <ul className="space-y-3 mb-8 flex-grow">
-                    {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                        <span className="text-sm text-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* CTA Button */}
-                  <Link
-                    href={tier.href}
-                    className={`
-                      block w-full py-3 px-6 rounded-lg text-center font-medium
-                      transition-all duration-200
-                      ${
-                        tier.featured
-                          ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40'
-                          : 'bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border'
-                      }
-                    `}
-                  >
-                    {tier.cta}
-                  </Link>
                 </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              )}
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="text-center mt-16"
-        >
-          <p className="text-sm text-muted-foreground">
-            All plans include a 14-day free trial. No credit card required.
-          </p>
-        </motion.div>
+              {/* Content */}
+              <div className="relative z-10 flex flex-col h-full">
+                <h3 className="text-lg font-medium text-zinc-100">{tier.name}</h3>
+
+                <div className="mt-4 flex items-baseline text-zinc-100">
+                  <span className="text-5xl font-bold tracking-tight">{tier.price}</span>
+                  {tier.period && (
+                    <span className="ml-1 text-xl font-semibold text-zinc-400">{tier.period}</span>
+                  )}
+                </div>
+
+                <p className="mt-3 text-sm text-zinc-400">{tier.description}</p>
+
+                {/* Features */}
+                <ul className="mt-8 space-y-3 flex-grow">
+                  {tier.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3 text-sm text-zinc-300">
+                      <svg
+                        className="w-5 h-5 text-indigo-400 shrink-0"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M5 13l4 4L19 7"
+                        />
+                      </svg>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* CTA Button */}
+                <Link
+                  href={tier.href}
+                  className={`
+                    mt-8 w-full py-3 px-6 rounded-xl text-center font-semibold
+                    transition-all duration-200
+                    ${
+                      tier.featured
+                        ? 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:shadow-lg hover:shadow-indigo-500/50 hover:scale-[1.02]'
+                        : 'bg-white/5 text-zinc-100 hover:bg-white/10 border border-white/10'
+                    }
+                  `}
+                >
+                  {tier.cta}
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+        ))}
       </div>
+
+      {/* Bottom Note */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.4 }}
+        className="text-center mt-12 text-sm text-zinc-500"
+      >
+        All plans include 14-day free trial. Cancel anytime.
+      </motion.div>
     </section>
   );
 }

@@ -6,86 +6,65 @@ import { HeroDropzone } from '../../src/blocks/landing/hero-dropzone';
 
 export function Hero() {
   return (
-    <div className="relative min-h-[90vh] flex flex-col items-center justify-center px-4 overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0 z-0">
-        {/* Gradient Base */}
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-card" />
-
-        {/* Animated Gradient Orbs */}
-        <motion.div
-          className="absolute top-0 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"
-          animate={{
-            x: [0, 100, 0],
-            y: [0, -50, 0],
-            scale: [1, 1.2, 1],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute bottom-0 left-1/4 w-96 h-96 bg-accent/15 rounded-full blur-[120px]"
-          animate={{
-            x: [0, -100, 0],
-            y: [0, 50, 0],
-            scale: [1, 1.3, 1],
-          }}
-          transition={{
-            duration: 25,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-
-        {/* Grid Pattern */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+    <div className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
+      {/* Minimalist Background */}
+      <div className="absolute inset-0 bg-zinc-950">
+        {/* Subtle gradient orb for depth */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-full blur-3xl" />
       </div>
 
       {/* Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto">
+      <div className="relative z-10 w-full max-w-5xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 space-y-6"
+          transition={{ duration: 0.6 }}
+          className="space-y-8"
         >
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="inline-flex items-center px-4 py-2 rounded-full border border-primary/30 bg-card/70 backdrop-blur-sm text-sm font-medium text-primary shadow-lg shadow-primary/10"
-          >
-            <span className="w-2 h-2 rounded-full bg-primary mr-2 animate-pulse" />
-            AI Powered Studio
-          </motion.div>
-
-          {/* Main Headline */}
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter text-foreground leading-none">
-            Transcription for <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary to-accent animate-gradient">
-              Creators & Teams
+          {/* Headline */}
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-zinc-100 leading-[1.1]">
+            Transcribe. Translate.{' '}
+            <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+              Done.
             </span>
           </h1>
 
           {/* Subheadline */}
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Stop manually typing subtitles. Drag, drop, and get pixel-perfect
-            captions, translations, and show notes in seconds.
+          <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+            AI-powered transcription that actually works. Drop your video, get perfect subtitles in 100+ languages.
           </p>
-        </motion.div>
 
-        {/* Dropzone */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          className="w-full max-w-4xl mx-auto"
-        >
-          <HeroDropzone />
+          {/* Dropzone - Glass Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="w-full max-w-3xl mx-auto mt-12"
+          >
+            <HeroDropzone />
+          </motion.div>
+
+          {/* Trust Indicator */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="flex items-center justify-center gap-6 text-sm text-zinc-500 pt-8"
+          >
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              <span>No credit card required</span>
+            </div>
+            <div className="w-1 h-1 rounded-full bg-zinc-700" />
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              <span>30 min free trial</span>
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </div>
