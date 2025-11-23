@@ -3,83 +3,60 @@
 @tailwind utilities;
 
 @layer base {
-  /* Light Mode (Linear Day) */
+  /* Light Mode - Zinc Palette */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
+    --background: 0 0% 100%; /* white */
+    --foreground: 240 10% 3.9%; /* zinc-950 */
+    --card: 0 0% 98%; /* zinc-50 */
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 142.1 76.2% 36.3%; /* Emerald */
-    --primary-foreground: 355.7 100% 97.3%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
+    --primary: 243 75% 59%; /* indigo-500 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%; /* zinc-100 */
+    --secondary-foreground: 240 10% 3.9%;
     --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --muted-foreground: 240 3.8% 46.1%; /* zinc-600 */
+    --accent: 271 91% 65%; /* purple-500 */
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
+    --border: 240 5.9% 90%; /* zinc-200 */
     --input: 240 5.9% 90%;
-    --ring: 142.1 76.2% 36.3%;
-    --radius: 0.5rem;
+    --ring: 243 75% 59%;
+    --radius: 1rem;
   }
 
-  /* Dark Mode (Gold Studio) */
+  /* Dark Mode - Zinc Palette (Default) */
   .dark {
-    --background: 20 14.3% 4.1%;
-    --foreground: 60 9.1% 97.8%;
-    --card: 24 9.8% 10%;
-    --card-foreground: 60 9.1% 97.8%;
-    --popover: 20 14.3% 4.1%;
-    --popover-foreground: 60 9.1% 97.8%;
-    --primary: 47.9 95.8% 53.1%; /* Gold */
-    --primary-foreground: 26 83.3% 14.1%;
-    --secondary: 12 6.5% 15.1%;
-    --secondary-foreground: 60 9.1% 97.8%;
-    --muted: 12 6.5% 15.1%;
-    --muted-foreground: 24 5.4% 63.9%;
-    --accent: 12 6.5% 15.1%;
-    --accent-foreground: 60 9.1% 97.8%;
+    --background: 240 10% 3.9%; /* zinc-950 */
+    --foreground: 240 5.9% 90%; /* zinc-100 */
+    --card: 240 5.3% 11%; /* zinc-900 */
+    --card-foreground: 240 5.9% 90%;
+    --popover: 240 5.3% 11%;
+    --popover-foreground: 240 5.9% 90%;
+    --primary: 243 75% 59%; /* indigo-500 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 15.9%; /* zinc-800 */
+    --secondary-foreground: 240 5.9% 90%;
+    --muted: 240 3.7% 15.9%; /* zinc-800 */
+    --muted-foreground: 240 5% 64.9%; /* zinc-400 */
+    --accent: 271 91% 65%; /* purple-500 */
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 12 6.5% 15.1%;
-    --input: 12 6.5% 15.1%;
-    --ring: 35.5 91.7% 32.9%;
-  }
-
-  /* Midnight Mode (OLED) */
-  .midnight {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3%;
-    --card-foreground: 0 0% 98%;
-    --primary: 262 83% 58%; /* Neon Purple */
-    --primary-foreground: 210 40% 98%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --border: 240 3.7% 15.9%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%; /* zinc-800/50 */
     --input: 240 3.7% 15.9%;
-    --ring: 262 83% 58%;
+    --ring: 243 75% 59%;
   }
 
   * {
-    border-color: hsl(var(--border));
+    @apply border-border;
   }
 
-  /* CRITICAL: Apply gradient body background for depth */
   body {
-    background-image: linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--card)) 100%);
-    background-attachment: fixed;
-    color: hsl(var(--foreground));
+    @apply bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
-    min-height: 100vh;
-    @apply antialiased;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
