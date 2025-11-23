@@ -82,3 +82,33 @@
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
+
+@layer utilities {
+  /* Aceternity-inspired animations */
+  @keyframes gradient {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes shine {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 200%;
+    }
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 3s ease infinite;
+  }
+
+  .animate-shine {
+    animation: shine 2s ease-in-out;
+  }
+}
