@@ -71,3 +71,70 @@
     offset-distance: 100%;
   }
 }
+
+/* 1. GEOMETRIC GRID PATTERN */
+.bg-grid-white {
+  background-size: 50px 50px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* 2. THE "SLIVER" BUTTON ANIMATION */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-spin {
+  from { --angle: 0deg; }
+  to   { --angle: 360deg; }
+}
+
+.btn-shimmer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: #09090b; /* Zinc-950 */
+  padding: 0.75rem 2rem;
+  color: white;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0px rgba(99, 102, 241, 0);
+}
+
+/* The Rotating "Sliver" of Indigo Light */
+.btn-shimmer::before {
+  content: "";
+  position: absolute;
+  inset: -2px; /* Border width */
+  z-index: -1;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 70%,
+    #6366f1 85%, /* Electric Indigo Sliver */
+    #818cf8 90%, /* Lighter tip */
+    transparent 100%
+  );
+  animation: border-spin 3s linear infinite;
+  border-radius: 9999px;
+}
+
+/* Inner mask to create the border effect */
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: #09090b;
+  border-radius: 9999px;
+  z-index: -1;
+}
+
+.btn-shimmer:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.4); /* Glow on hover */
+  color: white;
+}
