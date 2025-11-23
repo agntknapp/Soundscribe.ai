@@ -1,8 +1,10 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import { ThemeToggle } from '@/shared/ui/theme-toggle';
-import { HeroDropzone } from '../src/blocks/landing/hero-dropzone';
-import { FeatureGrid } from '../src/blocks/landing/feature-grid';
+import { Hero } from '@/components/landing/Hero';
+import { Features } from '@/components/landing/Features';
+import { Pricing } from '@/components/landing/Pricing';
+import { Reviews } from '@/components/landing/Reviews';
 
 export default function Home() {
   return (
@@ -14,17 +16,7 @@ export default function Home() {
       </Head>
 
       <div className="min-h-screen flex flex-col relative overflow-hidden text-foreground transition-colors duration-500">
-
-        {/* === 1. Background Layer (Antigravity Style) === */}
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          {/* Subtle Grid Pattern */}
-          <div className="absolute inset-0 grid-bg-pattern opacity-[0.08]" />
-          {/* Ambient Glows */}
-          <div className="absolute -top-1/4 -right-1/5 w-96 h-96 bg-primary/20 blur-[150px] rounded-full opacity-40 animate-pulse-slow" />
-          <div className="absolute top-1/2 left-0 w-80 h-80 bg-accent/10 blur-[120px] rounded-full opacity-30" />
-        </div>
-
-        {/* === 2. Sticky Glass Navbar === */}
+        {/* Sticky Glass Navbar */}
         <header className="sticky top-0 w-full backdrop-blur-md bg-background/80 border-b border-border/50 transition-colors duration-500 z-50">
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2 font-bold text-xl tracking-tight group">
@@ -48,48 +40,12 @@ export default function Home() {
           </div>
         </header>
 
-        {/* === 3. Main Content Layer === */}
-        <main className="flex-1 flex flex-col items-center pt-20 pb-32 px-4 relative z-10">
-
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-6 animate-fade-in-up">
-            {/* Themed Badge */}
-            <div className="inline-flex items-center px-3 py-1 rounded-full border border-primary/30 bg-card/70 backdrop-blur-sm text-xs font-medium text-primary shadow-md">
-              <span className="w-2 h-2 rounded-full bg-primary mr-2 animate-pulse" />
-              AI Powered Studio
-            </div>
-
-            {/* Headline with Tighter Tracking */}
-            <h1 className="text-6xl md:text-8xl font-extrabold tracking-tighter text-foreground leading-none">
-              Transcription for <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-                Creators & Teams.
-              </span>
-            </h1>
-
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed pt-4">
-              Stop manually typing subtitles. Drag, drop, and get pixel-perfect
-              captions, translations, and show notes in seconds.
-            </p>
-          </div>
-
-          {/* Magnetic Dropzone (Glass Panel) */}
-          <div className="w-full max-w-4xl mb-32 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            <HeroDropzone />
-          </div>
-
-          {/* Feature Grid */}
-          <div className="w-full max-w-6xl px-4 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
-                Everything you need
-              </h2>
-              <p className="text-lg text-muted-foreground">
-                Professional-grade tools in a beautiful interface
-              </p>
-            </div>
-            <FeatureGrid />
-          </div>
-
+        {/* Main Content */}
+        <main className="flex-1">
+          <Hero />
+          <Features />
+          <Reviews />
+          <Pricing />
         </main>
 
         {/* Footer */}
