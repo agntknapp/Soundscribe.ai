@@ -2,90 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  /* Light Mode - Zinc Palette */
-  :root {
-    --background: 0 0% 100%; /* white */
-    --foreground: 240 10% 3.9%; /* zinc-950 */
-    --card: 0 0% 98%; /* zinc-50 */
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 243 75% 59%; /* indigo-500 */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 4.8% 95.9%; /* zinc-100 */
-    --secondary-foreground: 240 10% 3.9%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%; /* zinc-600 */
-    --accent: 271 91% 65%; /* purple-500 */
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%; /* zinc-200 */
-    --input: 240 5.9% 90%;
-    --ring: 243 75% 59%;
-    --radius: 1rem;
-  }
-
-  /* Dark Mode - Zinc Palette (Default) */
-  .dark {
-    --background: 240 10% 3.9%; /* zinc-950 */
-    --foreground: 240 5.9% 90%; /* zinc-100 */
-    --card: 240 5.3% 11%; /* zinc-900 */
-    --card-foreground: 240 5.9% 90%;
-    --popover: 240 5.3% 11%;
-    --popover-foreground: 240 5.9% 90%;
-    --primary: 243 75% 59%; /* indigo-500 */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 4.8% 15.9%; /* zinc-800 */
-    --secondary-foreground: 240 5.9% 90%;
-    --muted: 240 3.7% 15.9%; /* zinc-800 */
-    --muted-foreground: 240 5% 64.9%; /* zinc-400 */
-    --accent: 271 91% 65%; /* purple-500 */
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%; /* zinc-800/50 */
-    --input: 240 3.7% 15.9%;
-    --ring: 243 75% 59%;
-  }
-
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
-  }
+:root {
+  --background: #09090b; /* Zinc 950 */
+  --foreground: #fafafa; /* Zinc 50 */
 }
 
-@layer utilities {
-  /* Aceternity-inspired animations */
-  @keyframes gradient {
-    0%, 100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  /* Smooth scrolling for anchor links */
+  scroll-behavior: smooth;
+}
 
-  @keyframes shine {
-    0% {
-      left: -100%;
-    }
-    100% {
-      left: 200%;
-    }
-  }
-
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient 3s ease infinite;
-  }
-
-  .animate-shine {
-    animation: shine 2s ease-in-out;
-  }
+/* Custom Utility for Glass Effect */
+.glass-panel {
+  @apply bg-zinc-900/40 backdrop-blur-xl border border-white/10;
 }
