@@ -1,7 +1,0 @@
-This file was moved to `docs/prompts/prompt-vs.txt` and renamed to remove spaces in the filename.
-
-New location: docs/prompts/prompt-vs.txt
-
-Reason: filenames with spaces are fragile in shells and CI. Use kebab-case for cross-platform safety.
-
-If you still need the original content, open `docs/prompts/prompt-vs.txt`.
