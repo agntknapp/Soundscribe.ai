@@ -3,138 +3,15 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.75rem;
-  }
-
-  .dark {
-    --background: 240 10% 3.9%; /* Zinc 950 */
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 263.4 70% 50.4%; /* Indigo 600 */
-    --primary-foreground: 210 40% 98%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
   body {
-    @apply bg-background text-foreground;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
-/* Mobile-Safe Glass Utility */
-.glass {
-  @apply bg-zinc-900/90 md:bg-zinc-900/60 backdrop-blur-md border border-white/10;
-}
-
-/* The "Border Beam" Animation Keyframes */
-@keyframes border-beam {
-  100% {
-    offset-distance: 100%;
-  }
-}
-
-/* 1. GEOMETRIC GRID PATTERN */
+/* Geometric Grid Pattern (Still Used in Hero) */
 .bg-grid-white {
   background-size: 50px 50px;
   background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-/* 2. THE "SLIVER" BUTTON ANIMATION */
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes border-spin {
-  from { --angle: 0deg; }
-  to   { --angle: 360deg; }
-}
-
-.btn-shimmer {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 9999px;
-  background-color: #09090b; /* Zinc-950 */
-  padding: 0.75rem 2rem;
-  color: white;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 0px rgba(99, 102, 241, 0);
-}
-
-/* The Rotating "Sliver" of Indigo Light */
-.btn-shimmer::before {
-  content: "";
-  position: absolute;
-  inset: -2px; /* Border width */
-  z-index: -1;
-  background: conic-gradient(
-    from var(--angle),
-    transparent 70%,
-    #6366f1 85%, /* Electric Indigo Sliver */
-    #818cf8 90%, /* Lighter tip */
-    transparent 100%
-  );
-  animation: border-spin 3s linear infinite;
-  border-radius: 9999px;
-}
-
-/* Inner mask to create the border effect */
-.btn-shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  background: #09090b;
-  border-radius: 9999px;
-  z-index: -1;
-}
-
-.btn-shimmer:hover {
-  transform: scale(1.02);
-  box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.4); /* Glow on hover */
-  color: white;
 }
