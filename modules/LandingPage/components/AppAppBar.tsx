@@ -19,15 +19,16 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   alignItems: 'center',
   justifyContent: 'space-between',
   flexShrink: 0,
-  borderRadius: `calc(${theme.shape.borderRadius}px + 8px)`,
+  borderRadius: 0,
   backdropFilter: 'blur(24px)',
-  border: '1px solid',
+  borderBottom: '1px solid',
   borderColor: (theme.vars || theme).palette.divider,
   backgroundColor: theme.vars
     ? `rgba(${theme.vars.palette.background.defaultChannel} / 0.4)`
     : alpha(theme.palette.background.default, 0.4),
   boxShadow: (theme.vars || theme).shadows[1],
-  padding: '8px 12px',
+  padding: '8px 0',
+  width: '100%',
 }));
 
 export default function AppAppBar() {
@@ -45,11 +46,15 @@ export default function AppAppBar() {
         boxShadow: 0,
         bgcolor: 'transparent',
         backgroundImage: 'none',
-        mt: 'calc(var(--template-frame-height, 0px) + 28px)',
+        mt: 0,
+        top: 0,
+        left: 0,
+        right: 0,
+        width: '100%',
       }}
     >
-      <Container maxWidth="lg">
-        <StyledToolbar variant="dense" disableGutters>
+      <StyledToolbar variant="dense" disableGutters>
+        <Container maxWidth="lg" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
           <Box sx={{ flexGrow: 1, display: 'flex', alignItems: 'center', px: 0 }}>
             <Sitemark />
             <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
@@ -135,8 +140,8 @@ export default function AppAppBar() {
               </Box>
             </Drawer>
           </Box>
-        </StyledToolbar>
-      </Container>
+        </Container>
+      </StyledToolbar>
     </AppBar>
   );
 }
