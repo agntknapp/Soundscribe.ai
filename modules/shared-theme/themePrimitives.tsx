@@ -1,17 +1,17 @@
 import { ThemeOptions } from '@mui/material/styles';
 
-// Color palettes for customizations
+// Color palettes for customizations - Sitemark Brand
 export const brand = {
-  50: '#F0F7FF',
-  100: '#C2E0FF',
-  200: '#99CCF3',
-  300: '#66B2FF',
+  50: '#E3F2FD',
+  100: '#BBDEFB',
+  200: '#90CAF9',
+  300: '#64B5F6',
   400: '#3399FF',
-  500: '#007FFF',
-  600: '#0072E5',
-  700: '#0059B2',
-  800: '#004C99',
-  900: '#003A75',
+  500: '#0959AA', // Sitemark Blue
+  600: '#0850A0',
+  700: '#064591',
+  800: '#053B82',
+  900: '#02294F',
 };
 
 export const gray = {
@@ -70,28 +70,40 @@ export const colorSchemes: ThemeOptions['colorSchemes'] = {
   light: {
     palette: {
       primary: {
-        main: '#1976d2',
+        main: '#0959AA', // Sitemark Blue
+        light: '#3399FF',
+        dark: '#02294F',
       },
       secondary: {
-        main: '#dc004e',
+        main: '#FB7638', // Sitemark Orange accent
       },
       background: {
-        default: '#fff',
-        paper: '#f5f5f5',
+        default: '#FFFFFF', // Slightly off-white
+        paper: '#F3F6F9',
+      },
+      text: {
+        primary: '#1A2027',
+        secondary: '#3E5060',
       },
     },
   },
   dark: {
     palette: {
       primary: {
-        main: '#90caf9',
+        main: '#0959AA', // Sitemark Blue
+        light: '#3399FF',
+        dark: '#02294F',
       },
       secondary: {
-        main: '#f48fb1',
+        main: '#FB7638', // Sitemark Orange accent
       },
       background: {
-        default: '#0a1929',
-        paper: '#132f4c',
+        default: '#03111C', // Deep Navy Blue
+        paper: '#091E2F',
+      },
+      text: {
+        primary: '#E0E3E7',
+        secondary: '#B2BAC2',
       },
     },
   },
