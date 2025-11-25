@@ -185,8 +185,9 @@ export default function DashboardLayout({
             '& .MuiDrawer-paper': {
               width: DRAWER_WIDTH,
               boxSizing: 'border-box',
-              bgcolor: 'primary.dark', // Sitemark Dark Blue
-              borderRight: 'none',
+              bgcolor: '#1E1E1E', // Neutral Dark Grey
+              borderRight: '1px solid',
+              borderColor: 'divider',
               display: 'flex',
               flexDirection: 'column',
             },
@@ -240,7 +241,9 @@ export default function DashboardLayout({
           '& .MuiDrawer-paper': {
             width: DRAWER_WIDTH,
             boxSizing: 'border-box',
-            bgcolor: 'primary.dark',
+            bgcolor: '#1E1E1E', // Neutral Dark Grey
+            borderRight: '1px solid',
+            borderColor: 'divider',
             display: 'flex',
             flexDirection: 'column',
           },
