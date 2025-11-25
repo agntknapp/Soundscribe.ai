@@ -62,8 +62,11 @@ export default function DashboardLayout({
   const mdUp = useMediaQuery(theme.breakpoints.up('md'));
   const { mode, setMode } = useColorScheme();
 
+  // Fallback for SSR when mode is undefined
+  const resolvedMode = mode || 'light';
+
   const toggleTheme = () => {
-    setMode(mode === 'dark' ? 'light' : 'dark');
+    setMode?.(resolvedMode === 'dark' ? 'light' : 'dark');
   };
 
   // Desktop Layout
@@ -159,7 +162,7 @@ export default function DashboardLayout({
                   },
                 }}
               >
-                {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
+                {resolvedMode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
               </GlassIconButton>
             </Box>
           </Box>
@@ -202,11 +205,11 @@ export default function DashboardLayout({
           right: 0,
           zIndex: 1100,
           backdropFilter: 'blur(16px)',
-          bgcolor: theme.palette.mode === 'dark'
+          bgcolor: resolvedMode === 'dark'
             ? 'rgba(0, 0, 0, 0.6)'
             : 'rgba(255, 255, 255, 0.6)',
           borderBottom: '1px solid',
-          borderColor: theme.palette.mode === 'dark'
+          borderColor: resolvedMode === 'dark'
             ? 'rgba(255, 255, 255, 0.1)'
             : 'rgba(0, 0, 0, 0.1)',
           px: 2,
@@ -219,7 +222,7 @@ export default function DashboardLayout({
         <Sitemark />
         <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
           <GlassIconButton onClick={toggleTheme} size="small">
-            {mode === 'dark' ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
+            {resolvedMode === 'dark' ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
           </GlassIconButton>
           <Avatar
             sx={{
@@ -255,15 +258,15 @@ export default function DashboardLayout({
           right: 16,
           zIndex: 1100,
           backdropFilter: 'blur(16px)',
-          bgcolor: theme.palette.mode === 'dark'
+          bgcolor: resolvedMode === 'dark'
             ? 'rgba(0, 0, 0, 0.6)'
             : 'rgba(255, 255, 255, 0.6)',
           border: '1px solid',
-          borderColor: theme.palette.mode === 'dark'
+          borderColor: resolvedMode === 'dark'
             ? 'rgba(255, 255, 255, 0.1)'
             : 'rgba(255, 255, 255, 0.3)',
           borderRadius: 3,
-          boxShadow: theme.palette.mode === 'dark'
+          boxShadow: resolvedMode === 'dark'
             ? '0 8px 32px rgba(0, 0, 0, 0.4)'
             : '0 8px 32px rgba(0, 0, 0, 0.1)',
           py: 1,
