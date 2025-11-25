@@ -11,12 +11,16 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Avatar from '@mui/material/Avatar';
-import { useMediaQuery, useTheme } from '@mui/material';
+import Divider from '@mui/material/Divider';
+import { useMediaQuery, useTheme, useColorScheme } from '@mui/material';
 import HomeIcon from '@mui/icons-material/Home';
 import FolderIcon from '@mui/icons-material/Folder';
 import VideoFileIcon from '@mui/icons-material/VideoFile';
 import TranslateIcon from '@mui/icons-material/Translate';
+import LightModeIcon from '@mui/icons-material/LightMode';
+import DarkModeIcon from '@mui/icons-material/DarkMode';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
+import { GlassIconButton } from '@/modules/Shared';
 
 // Workflow configuration
 const WORKFLOWS = [
@@ -56,6 +60,11 @@ export default function DashboardLayout({
   const pathname = usePathname() || '';
   const theme = useTheme();
   const mdUp = useMediaQuery(theme.breakpoints.up('md'));
+  const { mode, setMode } = useColorScheme();
+
+  const toggleTheme = () => {
+    setMode(mode === 'dark' ? 'light' : 'dark');
+  };
 
   // Desktop Layout
   if (mdUp) {
@@ -72,6 +81,8 @@ export default function DashboardLayout({
               boxSizing: 'border-box',
               bgcolor: 'primary.dark', // Sitemark Dark Blue
               borderRight: 'none',
+              display: 'flex',
+              flexDirection: 'column',
             },
           }}
         >
@@ -88,7 +99,7 @@ export default function DashboardLayout({
           </Box>
 
           {/* Workspaces List */}
-          <List sx={{ px: 2 }}>
+          <List sx={{ px: 2, flexGrow: 1 }}>
             {WORKFLOWS.map((workflow) => {
               const Icon = workflow.icon;
               const isActive = pathname.startsWith(workflow.href);
@@ -134,6 +145,24 @@ export default function DashboardLayout({
               );
             })}
           </List>
+
+          {/* Theme Toggle - Desktop */}
+          <Box sx={{ px: 2, pb: 2 }}>
+            <Divider sx={{ mb: 2, borderColor: 'rgba(255, 255, 255, 0.1)' }} />
+            <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+              <GlassIconButton
+                onClick={toggleTheme}
+                sx={{
+                  color: 'rgba(255, 255, 255, 0.7)',
+                  '&:hover': {
+                    color: 'rgba(255, 255, 255, 0.9)',
+                  },
+                }}
+              >
+                {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
+              </GlassIconButton>
+            </Box>
+          </Box>
         </Drawer>
 
         {/* Main Content */}
@@ -173,8 +202,13 @@ export default function DashboardLayout({
           right: 0,
           zIndex: 1100,
           backdropFilter: 'blur(16px)',
-          bgcolor: 'rgba(255, 255, 255, 0.6)',
-          borderBottom: '1px solid rgba(0, 0, 0, 0.1)',
+          bgcolor: theme.palette.mode === 'dark'
+            ? 'rgba(0, 0, 0, 0.6)'
+            : 'rgba(255, 255, 255, 0.6)',
+          borderBottom: '1px solid',
+          borderColor: theme.palette.mode === 'dark'
+            ? 'rgba(255, 255, 255, 0.1)'
+            : 'rgba(0, 0, 0, 0.1)',
           px: 2,
           py: 1.5,
           display: 'flex',
@@ -183,15 +217,20 @@ export default function DashboardLayout({
         }}
       >
         <Sitemark />
-        <Avatar
-          sx={{
-            width: 32,
-            height: 32,
-            bgcolor: 'primary.main',
-          }}
-        >
-          U
-        </Avatar>
+        <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+          <GlassIconButton onClick={toggleTheme} size="small">
+            {mode === 'dark' ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
+          </GlassIconButton>
+          <Avatar
+            sx={{
+              width: 32,
+              height: 32,
+              bgcolor: 'primary.main',
+            }}
+          >
+            U
+          </Avatar>
+        </Box>
       </Box>
 
       {/* Main Content */}
@@ -216,9 +255,17 @@ export default function DashboardLayout({
           right: 16,
           zIndex: 1100,
           backdropFilter: 'blur(16px)',
-          bgcolor: 'rgba(255, 255, 255, 0.6)',
+          bgcolor: theme.palette.mode === 'dark'
+            ? 'rgba(0, 0, 0, 0.6)'
+            : 'rgba(255, 255, 255, 0.6)',
+          border: '1px solid',
+          borderColor: theme.palette.mode === 'dark'
+            ? 'rgba(255, 255, 255, 0.1)'
+            : 'rgba(255, 255, 255, 0.3)',
           borderRadius: 3,
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)',
+          boxShadow: theme.palette.mode === 'dark'
+            ? '0 8px 32px rgba(0, 0, 0, 0.4)'
+            : '0 8px 32px rgba(0, 0, 0, 0.1)',
           py: 1,
           px: 2,
         }}
