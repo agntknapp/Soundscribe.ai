@@ -29,7 +29,7 @@ import AppsIcon from '@mui/icons-material/Apps';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
-import { GlassIconButton, MiniPlayer, SwipeHint } from '@/modules/Shared';
+import { GlassIconButton, SwipeHint } from '@/modules/Shared';
 import { useThemeContext } from '@/modules/shared-theme/ThemeContext';
 import { useRouter } from 'next/navigation';
 
@@ -284,8 +284,6 @@ export default function DashboardLayout({
           {children}
         </Box>
 
-        {/* Floating MiniPlayer */}
-        <MiniPlayer />
       </Box>
     );
   }
@@ -388,7 +386,7 @@ export default function DashboardLayout({
           flexGrow: 1,
           overflow: 'auto',
           pt: 8, // Account for fixed header
-          pb: 14, // Account for browser-like navigation + floating mini-player
+          pb: 10, // Account for browser-like navigation
           position: 'relative',
         }}
       >
@@ -467,9 +465,6 @@ export default function DashboardLayout({
           <ArrowForwardIcon />
         </IconButton>
       </Box>
-
-      {/* Floating MiniPlayer */}
-      <MiniPlayer />
     </Box>
   );
 }
