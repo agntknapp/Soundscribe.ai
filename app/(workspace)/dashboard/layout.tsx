@@ -18,6 +18,10 @@ import HomeIcon from '@mui/icons-material/Home';
 import FolderIcon from '@mui/icons-material/Folder';
 import VideoFileIcon from '@mui/icons-material/VideoFile';
 import TranslateIcon from '@mui/icons-material/Translate';
+import AnalyticsIcon from '@mui/icons-material/Analytics';
+import SettingsIcon from '@mui/icons-material/Settings';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import ExtensionIcon from '@mui/icons-material/Extension';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import MenuIcon from '@mui/icons-material/Menu';
@@ -50,6 +54,30 @@ const WORKFLOWS = [
     label: 'Language',
     icon: TranslateIcon,
     href: '/dashboard/language',
+  },
+  {
+    id: 'templates',
+    label: 'Templates',
+    icon: ContentCopyIcon,
+    href: '/dashboard/templates',
+  },
+  {
+    id: 'analytics',
+    label: 'Analytics',
+    icon: AnalyticsIcon,
+    href: '/dashboard/analytics',
+  },
+  {
+    id: 'settings',
+    label: 'Settings',
+    icon: SettingsIcon,
+    href: '/dashboard/settings',
+  },
+  {
+    id: 'integrations',
+    label: 'Integrations',
+    icon: ExtensionIcon,
+    href: '/dashboard/integrations',
   },
 ] as const;
 
