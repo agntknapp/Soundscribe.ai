@@ -22,7 +22,7 @@ import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import MenuIcon from '@mui/icons-material/Menu';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
-import { GlassIconButton, MiniPlayer } from '@/modules/Shared';
+import { GlassIconButton, MiniPlayer, SwipeHint } from '@/modules/Shared';
 
 // Workflow configuration
 const WORKFLOWS = [
@@ -317,9 +317,13 @@ export default function DashboardLayout({
           overflow: 'auto',
           pt: 8, // Account for fixed header
           pb: 12, // Account for floating mini-player
+          position: 'relative',
         }}
       >
         {children}
+
+        {/* Ghost Chevron - Swipe Hint */}
+        <SwipeHint visible={true} top="40%" />
       </Box>
 
       {/* Floating MiniPlayer */}

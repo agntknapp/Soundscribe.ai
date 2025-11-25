@@ -3,15 +3,16 @@
 import * as React from 'react';
 import { useState } from 'react';
 import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
 import Fab from '@mui/material/Fab';
 import AddIcon from '@mui/icons-material/Add';
+import BentoHeader from './components/BentoHeader';
 import ProjectList from './components/ProjectList';
 import FileActionDrawer from './components/FileActionDrawer';
 import { mockFiles, ProjectFile } from './mockData';
 
 export default function LibraryModule() {
   const [selectedFile, setSelectedFile] = useState<ProjectFile | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState('all');
 
   const handleFileSelect = (file: ProjectFile) => {
     setSelectedFile(file);
@@ -25,6 +26,11 @@ export default function LibraryModule() {
     console.log('Opening upload dialog...');
   };
 
+  const handleCategoryChange = (categoryId: string) => {
+    setSelectedCategory(categoryId);
+    console.log('Category changed to:', categoryId);
+  };
+
   return (
     <Box
       sx={{
@@ -34,15 +40,12 @@ export default function LibraryModule() {
         overflow: 'hidden',
       }}
     >
-      {/* Header */}
-      <Box sx={{ p: 3, pb: 2, flexShrink: 0 }}>
-        <Typography variant="h4" gutterBottom>
-          Library
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          {mockFiles.length} projects • Your Home Base
-        </Typography>
-      </Box>
+      {/* Bento Header with Carousel Tabs */}
+      <BentoHeader
+        selectedCategory={selectedCategory}
+        onCategoryChange={handleCategoryChange}
+        projectCount={mockFiles.length}
+      />
 
       {/* Scrollable List Container */}
       <Box
