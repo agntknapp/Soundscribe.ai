@@ -25,9 +25,13 @@ import ExtensionIcon from '@mui/icons-material/Extension';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import MenuIcon from '@mui/icons-material/Menu';
+import AppsIcon from '@mui/icons-material/Apps';
+import BottomNavigation from '@mui/material/BottomNavigation';
+import BottomNavigationAction from '@mui/material/BottomNavigationAction';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
 import { GlassIconButton, MiniPlayer, SwipeHint } from '@/modules/Shared';
 import { useThemeContext } from '@/modules/shared-theme/ThemeContext';
+import { useRouter } from 'next/navigation';
 
 // Workflow configuration
 const WORKFLOWS = [
@@ -184,6 +188,7 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const router = useRouter();
   const pathname = usePathname() || '';
   const theme = useTheme();
   const mdUp = useMediaQuery(theme.breakpoints.up('md'));
@@ -193,12 +198,39 @@ export default function DashboardLayout({
   // Fallback for SSR when mode is undefined
   const resolvedMode = mode || 'dark';
 
+  // Determine active bottom nav tab based on pathname
+  const getActiveBottomNavTab = () => {
+    if (pathname.includes('/modules')) return 'apps';
+    if (pathname.includes('/library')) return 'library';
+    if (pathname.includes('/creator')) return 'creator';
+    return 'home'; // Default to home/overview
+  };
+
   const toggleTheme = () => {
     toggleColorMode();
   };
 
   const handleMobileDrawerToggle = () => {
     setMobileDrawerOpen(!mobileDrawerOpen);
+  };
+
+  const handleBottomNavChange = (newValue: string) => {
+    switch (newValue) {
+      case 'home':
+        router.push('/dashboard/overview');
+        break;
+      case 'library':
+        router.push('/dashboard/library');
+        break;
+      case 'creator':
+        router.push('/dashboard/creator');
+        break;
+      case 'apps':
+        router.push('/dashboard/modules');
+        break;
+      default:
+        router.push('/dashboard/overview');
+    }
   };
 
   // Desktop Layout
@@ -345,7 +377,7 @@ export default function DashboardLayout({
           flexGrow: 1,
           overflow: 'auto',
           pt: 8, // Account for fixed header
-          pb: 12, // Account for floating mini-player
+          pb: 16, // Account for BottomNavigation + floating mini-player
           position: 'relative',
         }}
       >
@@ -354,6 +386,50 @@ export default function DashboardLayout({
         {/* Ghost Chevron - Swipe Hint */}
         <SwipeHint visible={true} top="40%" />
       </Box>
+
+      {/* Bottom Navigation (Mobile Only) */}
+      <BottomNavigation
+        value={getActiveBottomNavTab()}
+        onChange={(event, newValue) => handleBottomNavChange(newValue)}
+        sx={{
+          position: 'fixed',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: 1000,
+          display: { xs: 'flex', md: 'none' },
+          backgroundColor: resolvedMode === 'dark'
+            ? 'rgba(9, 9, 11, 0.95)'
+            : 'rgba(255, 255, 255, 0.95)',
+          backdropFilter: 'blur(16px)',
+          borderTop: '1px solid',
+          borderColor: resolvedMode === 'dark'
+            ? 'rgba(255, 255, 255, 0.1)'
+            : 'rgba(0, 0, 0, 0.1)',
+          paddingBottom: 'env(safe-area-inset-bottom)',
+        }}
+      >
+        <BottomNavigationAction
+          label="Home"
+          value="home"
+          icon={<HomeIcon />}
+        />
+        <BottomNavigationAction
+          label="Library"
+          value="library"
+          icon={<FolderIcon />}
+        />
+        <BottomNavigationAction
+          label="Creator"
+          value="creator"
+          icon={<VideoFileIcon />}
+        />
+        <BottomNavigationAction
+          label="Apps"
+          value="apps"
+          icon={<AppsIcon />}
+        />
+      </BottomNavigation>
 
       {/* Floating MiniPlayer */}
       <MiniPlayer />
