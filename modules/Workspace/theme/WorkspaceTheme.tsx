@@ -2,17 +2,17 @@
 import * as React from 'react';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
-import { blue, orange, green, red, grey, amber } from '@mui/material/colors';
+import { orange, green, red, grey, amber } from '@mui/material/colors';
 
 // Dark Theme Configuration
 const darkTheme = createTheme({
   palette: {
     mode: 'dark',
     primary: {
-      main: blue[500], // #2196f3
-      light: blue[300],
-      dark: blue[700],
-      contrastText: '#fff',
+      main: grey[400], // #bdbdbd (monochromatic grey)
+      light: grey[300],
+      dark: grey[500],
+      contrastText: 'rgba(0, 0, 0, 0.87)',
     },
     secondary: {
       main: orange[500], // #ff9800
@@ -36,9 +36,9 @@ const darkTheme = createTheme({
       dark: green[700],
     },
     info: {
-      main: blue[500], // #2196f3
-      light: blue[300],
-      dark: blue[700],
+      main: grey[400], // #bdbdbd (monochromatic grey)
+      light: grey[300],
+      dark: grey[500],
     },
     background: {
       default: grey[900], // #212121
@@ -50,10 +50,10 @@ const darkTheme = createTheme({
     },
     divider: grey[700], // #616161
     action: {
-      hover: 'rgba(33, 150, 243, 0.08)',
-      selected: 'rgba(33, 150, 243, 0.16)',
-      focus: 'rgba(33, 150, 243, 0.05)',
-      active: blue[500],
+      hover: 'rgba(189, 189, 189, 0.08)',
+      selected: 'rgba(189, 189, 189, 0.16)',
+      focus: 'rgba(189, 189, 189, 0.05)',
+      active: grey[400],
       disabled: 'rgba(255, 255, 255, 0.38)',
     },
   },
@@ -209,7 +209,7 @@ const darkTheme = createTheme({
               borderColor: grey[600],
             },
             '&.Mui-focused fieldset': {
-              borderColor: blue[500],
+              borderColor: grey[400],
             },
           },
         },
@@ -241,7 +241,7 @@ const darkTheme = createTheme({
         root: {
           transition: 'all 0.2s ease-in-out',
           '&:hover': {
-            backgroundColor: 'rgba(33, 150, 243, 0.08)',
+            backgroundColor: 'rgba(189, 189, 189, 0.08)',
           },
         },
       },
@@ -253,12 +253,12 @@ const darkTheme = createTheme({
           borderRadius: 8,
           transition: 'all 0.2s ease-in-out',
           '&:hover': {
-            backgroundColor: 'rgba(33, 150, 243, 0.08)',
+            backgroundColor: 'rgba(189, 189, 189, 0.08)',
           },
           '&.Mui-selected': {
-            backgroundColor: 'rgba(33, 150, 243, 0.12)',
+            backgroundColor: 'rgba(189, 189, 189, 0.12)',
             '&:hover': {
-              backgroundColor: 'rgba(33, 150, 243, 0.16)',
+              backgroundColor: 'rgba(189, 189, 189, 0.16)',
             },
           },
         },
@@ -297,9 +297,9 @@ const lightTheme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: blue[500], // #2196f3
-      light: blue[300],
-      dark: blue[700],
+      main: grey[600], // #757575 (monochromatic grey, darker for light mode)
+      light: grey[400],
+      dark: grey[800],
       contrastText: '#fff',
     },
     secondary: {
@@ -324,9 +324,9 @@ const lightTheme = createTheme({
       dark: green[700],
     },
     info: {
-      main: blue[500], // #2196f3
-      light: blue[300],
-      dark: blue[700],
+      main: grey[600], // #757575 (monochromatic grey)
+      light: grey[400],
+      dark: grey[800],
     },
     background: {
       default: grey[50], // #fafafa
@@ -338,10 +338,10 @@ const lightTheme = createTheme({
     },
     divider: grey[200], // #eeeeee
     action: {
-      hover: 'rgba(33, 150, 243, 0.08)',
-      selected: 'rgba(33, 150, 243, 0.16)',
-      focus: 'rgba(33, 150, 243, 0.05)',
-      active: blue[500],
+      hover: 'rgba(117, 117, 117, 0.08)',
+      selected: 'rgba(117, 117, 117, 0.16)',
+      focus: 'rgba(117, 117, 117, 0.05)',
+      active: grey[600],
       disabled: 'rgba(0, 0, 0, 0.38)',
     },
   },
@@ -497,7 +497,7 @@ const lightTheme = createTheme({
               borderColor: grey[300],
             },
             '&.Mui-focused fieldset': {
-              borderColor: blue[500],
+              borderColor: grey[600],
             },
           },
         },
@@ -529,7 +529,7 @@ const lightTheme = createTheme({
         root: {
           transition: 'all 0.2s ease-in-out',
           '&:hover': {
-            backgroundColor: 'rgba(33, 150, 243, 0.08)',
+            backgroundColor: 'rgba(117, 117, 117, 0.08)',
           },
         },
       },
@@ -541,12 +541,12 @@ const lightTheme = createTheme({
           borderRadius: 8,
           transition: 'all 0.2s ease-in-out',
           '&:hover': {
-            backgroundColor: 'rgba(33, 150, 243, 0.08)',
+            backgroundColor: 'rgba(117, 117, 117, 0.08)',
           },
           '&.Mui-selected': {
-            backgroundColor: 'rgba(33, 150, 243, 0.12)',
+            backgroundColor: 'rgba(117, 117, 117, 0.12)',
             '&:hover': {
-              backgroundColor: 'rgba(33, 150, 243, 0.16)',
+              backgroundColor: 'rgba(117, 117, 117, 0.16)',
             },
           },
         },

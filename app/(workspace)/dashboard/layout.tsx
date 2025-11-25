@@ -25,9 +25,13 @@ import ExtensionIcon from '@mui/icons-material/Extension';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import MenuIcon from '@mui/icons-material/Menu';
+import AppsIcon from '@mui/icons-material/Apps';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
-import { GlassIconButton, MiniPlayer, SwipeHint } from '@/modules/Shared';
+import { GlassIconButton, SwipeHint } from '@/modules/Shared';
 import { useThemeContext } from '@/modules/shared-theme/ThemeContext';
+import { useRouter } from 'next/navigation';
 
 // Workflow configuration
 const WORKFLOWS = [
@@ -184,14 +188,53 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const router = useRouter();
   const pathname = usePathname() || '';
   const theme = useTheme();
   const mdUp = useMediaQuery(theme.breakpoints.up('md'));
   const { mode, toggleColorMode } = useThemeContext();
   const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
+  const [navigationHistory, setNavigationHistory] = React.useState<string[]>([]);
+  const [currentHistoryIndex, setCurrentHistoryIndex] = React.useState(0);
 
   // Fallback for SSR when mode is undefined
   const resolvedMode = mode || 'dark';
+
+  // Track navigation history
+  React.useEffect(() => {
+    setNavigationHistory((prev) => {
+      // If we're at the end of history, add the new path
+      if (currentHistoryIndex === prev.length - 1) {
+        return [...prev, pathname];
+      }
+      // If we've gone back and navigated to a new path, replace future history
+      return [...prev.slice(0, currentHistoryIndex + 1), pathname];
+    });
+    setCurrentHistoryIndex((prev) => prev + 1);
+  }, [pathname]);
+
+  const canGoBack = currentHistoryIndex > 0;
+  const canGoForward = currentHistoryIndex < navigationHistory.length - 1;
+
+  const handleBack = () => {
+    if (canGoBack) {
+      const newIndex = currentHistoryIndex - 1;
+      setCurrentHistoryIndex(newIndex);
+      router.push(navigationHistory[newIndex]);
+    }
+  };
+
+  const handleHome = () => {
+    router.push('/dashboard/modules');
+  };
+
+  const handleForward = () => {
+    if (canGoForward) {
+      const newIndex = currentHistoryIndex + 1;
+      setCurrentHistoryIndex(newIndex);
+      router.push(navigationHistory[newIndex]);
+    }
+  };
 
   const toggleTheme = () => {
     toggleColorMode();
@@ -241,8 +284,6 @@ export default function DashboardLayout({
           {children}
         </Box>
 
-        {/* Floating MiniPlayer */}
-        <MiniPlayer />
       </Box>
     );
   }
@@ -345,7 +386,7 @@ export default function DashboardLayout({
           flexGrow: 1,
           overflow: 'auto',
           pt: 8, // Account for fixed header
-          pb: 12, // Account for floating mini-player
+          pb: 10, // Account for browser-like navigation
           position: 'relative',
         }}
       >
@@ -355,8 +396,75 @@ export default function DashboardLayout({
         <SwipeHint visible={true} top="40%" />
       </Box>
 
-      {/* Floating MiniPlayer */}
-      <MiniPlayer />
+      {/* Bottom Navigation - Browser-like Navigation (Mobile Only) */}
+      <Box
+        sx={{
+          position: 'fixed',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: 1000,
+          display: { xs: 'flex', md: 'none' },
+          backgroundColor: resolvedMode === 'dark'
+            ? 'rgba(9, 9, 11, 0.95)'
+            : 'rgba(255, 255, 255, 0.95)',
+          backdropFilter: 'blur(16px)',
+          borderTop: '1px solid',
+          borderColor: resolvedMode === 'dark'
+            ? 'rgba(255, 255, 255, 0.1)'
+            : 'rgba(0, 0, 0, 0.1)',
+          paddingBottom: 'env(safe-area-inset-bottom)',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: 1,
+          p: 1.5,
+        }}
+      >
+        {/* Back Button */}
+        <IconButton
+          onClick={handleBack}
+          disabled={!canGoBack}
+          size="large"
+          sx={{
+            color: canGoBack ? 'text.primary' : 'action.disabled',
+            '&:hover': {
+              backgroundColor: 'action.hover',
+            },
+          }}
+        >
+          <ArrowBackIcon />
+        </IconButton>
+
+        {/* Home Button */}
+        <IconButton
+          onClick={handleHome}
+          size="large"
+          sx={{
+            color: 'primary.main',
+            flex: 1,
+            '&:hover': {
+              backgroundColor: 'action.hover',
+            },
+          }}
+        >
+          <HomeIcon />
+        </IconButton>
+
+        {/* Forward Button */}
+        <IconButton
+          onClick={handleForward}
+          disabled={!canGoForward}
+          size="large"
+          sx={{
+            color: canGoForward ? 'text.primary' : 'action.disabled',
+            '&:hover': {
+              backgroundColor: 'action.hover',
+            },
+          }}
+        >
+          <ArrowForwardIcon />
+        </IconButton>
+      </Box>
     </Box>
   );
 }
