@@ -1,10 +1,5 @@
-import { WorkspaceShell } from '@/modules/Workspace/layout';
-import OverviewModule from '@/modules/Overview';
+import { redirect } from 'next/navigation';
 
 export default function DashboardPage() {
-  return (
-    <WorkspaceShell>
-      <OverviewModule />
-    </WorkspaceShell>
-  );
+  redirect('/dashboard/overview');
 }
