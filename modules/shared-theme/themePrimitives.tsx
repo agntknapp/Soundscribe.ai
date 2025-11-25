@@ -101,8 +101,8 @@ export const colorSchemes: ThemeOptions['colorSchemes'] = {
         main: '#A1A1AA', // Muted Zinc
       },
       background: {
-        default: '#121212', // Standard Material Neutral Dark
-        paper: '#1E1E1E', // Slightly elevated surface (between 121212 and 27272a)
+        default: 'transparent', // Transparent to show body gradient
+        paper: 'rgba(24, 24, 27, 0.4)', // Glass paper surface
       },
       text: {
         primary: '#FAFAFA', // Off-white for readability
