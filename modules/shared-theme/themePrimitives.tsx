@@ -1,30 +1,30 @@
 import { ThemeOptions } from '@mui/material/styles';
 
-// Color palettes for customizations - Sitemark Brand
+// Color palettes for customizations - Neutral Professional
 export const brand = {
-  50: '#E3F2FD',
-  100: '#BBDEFB',
-  200: '#90CAF9',
-  300: '#64B5F6',
-  400: '#3399FF',
-  500: '#0959AA', // Sitemark Blue
-  600: '#0850A0',
-  700: '#064591',
-  800: '#053B82',
-  900: '#02294F',
+  50: '#EFF6FF',
+  100: '#DBEAFE',
+  200: '#BFDBFE',
+  300: '#93C5FD',
+  400: '#60A5FA',
+  500: '#3B82F6', // Pro Blue - desaturated for professional look
+  600: '#2563EB',
+  700: '#1D4ED8',
+  800: '#1E40AF',
+  900: '#1E3A8A',
 };
 
 export const gray = {
-  50: '#FBFCFE',
-  100: '#EAF0F5',
-  200: '#D6E2EB',
-  300: '#BFCCD9',
-  400: '#94A6B8',
-  500: '#5B6B7C',
-  600: '#4C5967',
-  700: '#364049',
-  800: '#131B20',
-  900: '#090E10',
+  50: '#FAFAFA',  // Zinc 50
+  100: '#F4F4F5', // Zinc 100
+  200: '#E4E4E7', // Zinc 200
+  300: '#D4D4D8', // Zinc 300
+  400: '#A1A1AA', // Zinc 400
+  500: '#71717A', // Zinc 500
+  600: '#52525B', // Zinc 600
+  700: '#3F3F46', // Zinc 700
+  800: '#27272A', // Zinc 800
+  900: '#18181B', // Zinc 900
 };
 
 export const green = {
@@ -70,41 +70,45 @@ export const colorSchemes: ThemeOptions['colorSchemes'] = {
   light: {
     palette: {
       primary: {
-        main: '#0959AA', // Sitemark Blue
-        light: '#3399FF',
-        dark: '#02294F',
+        main: '#3B82F6', // Pro Blue
+        light: '#60A5FA',
+        dark: '#1E40AF',
+        contrastText: '#FFFFFF',
       },
       secondary: {
-        main: '#FB7638', // Sitemark Orange accent
+        main: '#71717A', // Neutral Zinc
       },
       background: {
-        default: '#FFFFFF', // Slightly off-white
-        paper: '#F3F6F9',
+        default: '#FFFFFF',
+        paper: '#F4F4F5', // Very subtle grey for contrast
       },
       text: {
-        primary: '#1A2027',
-        secondary: '#3E5060',
+        primary: '#18181B', // Zinc 900
+        secondary: '#71717A', // Zinc 500
       },
+      divider: 'rgba(0, 0, 0, 0.08)',
     },
   },
   dark: {
     palette: {
       primary: {
-        main: '#0959AA', // Sitemark Blue
-        light: '#3399FF',
-        dark: '#02294F',
+        main: '#90CAF9', // Lighter blue that pops against dark grey
+        light: '#BFDBFE',
+        dark: '#60A5FA',
+        contrastText: '#000000',
       },
       secondary: {
-        main: '#FB7638', // Sitemark Orange accent
+        main: '#A1A1AA', // Muted Zinc
       },
       background: {
-        default: '#03111C', // Deep Navy Blue
-        paper: '#091E2F',
+        default: 'transparent', // Transparent to show body gradient
+        paper: 'rgba(24, 24, 27, 0.4)', // Glass paper surface
       },
       text: {
-        primary: '#E0E3E7',
-        secondary: '#B2BAC2',
+        primary: '#FAFAFA', // Off-white for readability
+        secondary: '#A1A1AA', // Muted grey (Zinc 400)
       },
+      divider: 'rgba(255, 255, 255, 0.12)', // Subtle borders for that Claude look
     },
   },
 };

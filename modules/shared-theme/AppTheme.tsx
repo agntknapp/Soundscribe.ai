@@ -40,6 +40,16 @@ export default function AppTheme(props: AppThemeProps) {
             ...feedbackCustomizations,
             ...navigationCustomizations,
             ...surfacesCustomizations,
+            MuiCssBaseline: {
+              styleOverrides: {
+                body: {
+                  // "Breathing Void" - Deep spotlight gradient (2025 Aesthetic)
+                  background: 'radial-gradient(circle at 50% -20%, #172033 0%, #09090b 45%, #000000 100%)',
+                  backgroundAttachment: 'fixed',
+                  minHeight: '100vh',
+                },
+              },
+            },
             ...themeComponents,
           },
         });

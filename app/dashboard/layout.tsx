@@ -22,7 +22,7 @@ import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import MenuIcon from '@mui/icons-material/Menu';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
-import { GlassIconButton } from '@/modules/Shared';
+import { GlassIconButton, MiniPlayer } from '@/modules/Shared';
 
 // Workflow configuration
 const WORKFLOWS = [
@@ -175,7 +175,7 @@ export default function DashboardLayout({
   // Desktop Layout
   if (mdUp) {
     return (
-      <Box sx={{ display: 'flex', height: '100vh', userSelect: 'none' }}>
+      <Box sx={{ display: 'flex', height: '100vh', userSelect: 'none', position: 'relative' }}>
         {/* Permanent Left Drawer */}
         <Drawer
           variant="permanent"
@@ -185,8 +185,9 @@ export default function DashboardLayout({
             '& .MuiDrawer-paper': {
               width: DRAWER_WIDTH,
               boxSizing: 'border-box',
-              bgcolor: 'primary.dark', // Sitemark Dark Blue
-              borderRight: 'none',
+              backgroundColor: 'rgba(9, 9, 11, 0.6)', // Glass effect
+              backdropFilter: 'blur(16px)',
+              borderRight: '1px solid rgba(255, 255, 255, 0.05)',
               display: 'flex',
               flexDirection: 'column',
             },
@@ -210,6 +211,9 @@ export default function DashboardLayout({
         >
           {children}
         </Box>
+
+        {/* Floating MiniPlayer */}
+        <MiniPlayer />
       </Box>
     );
   }
@@ -225,6 +229,7 @@ export default function DashboardLayout({
         paddingBottom: 'env(safe-area-inset-bottom)',
         overflow: 'hidden',
         userSelect: 'none',
+        position: 'relative',
       }}
     >
       {/* Mobile Drawer */}
@@ -240,7 +245,9 @@ export default function DashboardLayout({
           '& .MuiDrawer-paper': {
             width: DRAWER_WIDTH,
             boxSizing: 'border-box',
-            bgcolor: 'primary.dark',
+            backgroundColor: 'rgba(9, 9, 11, 0.6)', // Glass effect
+            backdropFilter: 'blur(16px)',
+            borderRight: '1px solid rgba(255, 255, 255, 0.05)',
             display: 'flex',
             flexDirection: 'column',
           },
@@ -309,10 +316,14 @@ export default function DashboardLayout({
           flexGrow: 1,
           overflow: 'auto',
           pt: 8, // Account for fixed header
+          pb: 12, // Account for floating mini-player
         }}
       >
         {children}
       </Box>
+
+      {/* Floating MiniPlayer */}
+      <MiniPlayer />
     </Box>
   );
 }
