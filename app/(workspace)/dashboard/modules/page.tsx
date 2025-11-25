@@ -8,11 +8,11 @@ import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
-import { getSortedModules } from '@/modules/Workspace/module-registry';
+import { getEnabledModules } from '@/modules/Workspace/module-registry';
 
 export default function ModulesPage() {
   const router = useRouter();
-  const modules = getSortedModules('alphabetical');
+  const modules = getEnabledModules().sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <Box sx={{ p: { xs: 2, sm: 3, md: 4 } }}>

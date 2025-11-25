@@ -26,8 +26,8 @@ import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import MenuIcon from '@mui/icons-material/Menu';
 import AppsIcon from '@mui/icons-material/Apps';
-import BottomNavigation from '@mui/material/BottomNavigation';
-import BottomNavigationAction from '@mui/material/BottomNavigationAction';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
 import { GlassIconButton, MiniPlayer, SwipeHint } from '@/modules/Shared';
 import { useThemeContext } from '@/modules/shared-theme/ThemeContext';
@@ -194,16 +194,46 @@ export default function DashboardLayout({
   const mdUp = useMediaQuery(theme.breakpoints.up('md'));
   const { mode, toggleColorMode } = useThemeContext();
   const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
+  const [navigationHistory, setNavigationHistory] = React.useState<string[]>([]);
+  const [currentHistoryIndex, setCurrentHistoryIndex] = React.useState(0);
 
   // Fallback for SSR when mode is undefined
   const resolvedMode = mode || 'dark';
 
-  // Determine active bottom nav tab based on pathname
-  const getActiveBottomNavTab = () => {
-    if (pathname.includes('/modules')) return 'apps';
-    if (pathname.includes('/library')) return 'library';
-    if (pathname.includes('/creator')) return 'creator';
-    return 'home'; // Default to home/overview
+  // Track navigation history
+  React.useEffect(() => {
+    setNavigationHistory((prev) => {
+      // If we're at the end of history, add the new path
+      if (currentHistoryIndex === prev.length - 1) {
+        return [...prev, pathname];
+      }
+      // If we've gone back and navigated to a new path, replace future history
+      return [...prev.slice(0, currentHistoryIndex + 1), pathname];
+    });
+    setCurrentHistoryIndex((prev) => prev + 1);
+  }, [pathname]);
+
+  const canGoBack = currentHistoryIndex > 0;
+  const canGoForward = currentHistoryIndex < navigationHistory.length - 1;
+
+  const handleBack = () => {
+    if (canGoBack) {
+      const newIndex = currentHistoryIndex - 1;
+      setCurrentHistoryIndex(newIndex);
+      router.push(navigationHistory[newIndex]);
+    }
+  };
+
+  const handleHome = () => {
+    router.push('/dashboard/modules');
+  };
+
+  const handleForward = () => {
+    if (canGoForward) {
+      const newIndex = currentHistoryIndex + 1;
+      setCurrentHistoryIndex(newIndex);
+      router.push(navigationHistory[newIndex]);
+    }
   };
 
   const toggleTheme = () => {
@@ -212,25 +242,6 @@ export default function DashboardLayout({
 
   const handleMobileDrawerToggle = () => {
     setMobileDrawerOpen(!mobileDrawerOpen);
-  };
-
-  const handleBottomNavChange = (newValue: string) => {
-    switch (newValue) {
-      case 'home':
-        router.push('/dashboard/overview');
-        break;
-      case 'library':
-        router.push('/dashboard/library');
-        break;
-      case 'creator':
-        router.push('/dashboard/creator');
-        break;
-      case 'apps':
-        router.push('/dashboard/modules');
-        break;
-      default:
-        router.push('/dashboard/overview');
-    }
   };
 
   // Desktop Layout
@@ -377,7 +388,7 @@ export default function DashboardLayout({
           flexGrow: 1,
           overflow: 'auto',
           pt: 8, // Account for fixed header
-          pb: 16, // Account for BottomNavigation + floating mini-player
+          pb: 14, // Account for browser-like navigation + floating mini-player
           position: 'relative',
         }}
       >
@@ -387,10 +398,8 @@ export default function DashboardLayout({
         <SwipeHint visible={true} top="40%" />
       </Box>
 
-      {/* Bottom Navigation (Mobile Only) */}
-      <BottomNavigation
-        value={getActiveBottomNavTab()}
-        onChange={(event, newValue) => handleBottomNavChange(newValue)}
+      {/* Bottom Navigation - Browser-like Navigation (Mobile Only) */}
+      <Box
         sx={{
           position: 'fixed',
           bottom: 0,
@@ -407,29 +416,57 @@ export default function DashboardLayout({
             ? 'rgba(255, 255, 255, 0.1)'
             : 'rgba(0, 0, 0, 0.1)',
           paddingBottom: 'env(safe-area-inset-bottom)',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: 1,
+          p: 1.5,
         }}
       >
-        <BottomNavigationAction
-          label="Home"
-          value="home"
-          icon={<HomeIcon />}
-        />
-        <BottomNavigationAction
-          label="Library"
-          value="library"
-          icon={<FolderIcon />}
-        />
-        <BottomNavigationAction
-          label="Creator"
-          value="creator"
-          icon={<VideoFileIcon />}
-        />
-        <BottomNavigationAction
-          label="Apps"
-          value="apps"
-          icon={<AppsIcon />}
-        />
-      </BottomNavigation>
+        {/* Back Button */}
+        <IconButton
+          onClick={handleBack}
+          disabled={!canGoBack}
+          size="large"
+          sx={{
+            color: canGoBack ? 'text.primary' : 'action.disabled',
+            '&:hover': {
+              backgroundColor: 'action.hover',
+            },
+          }}
+        >
+          <ArrowBackIcon />
+        </IconButton>
+
+        {/* Home Button */}
+        <IconButton
+          onClick={handleHome}
+          size="large"
+          sx={{
+            color: 'primary.main',
+            flex: 1,
+            '&:hover': {
+              backgroundColor: 'action.hover',
+            },
+          }}
+        >
+          <HomeIcon />
+        </IconButton>
+
+        {/* Forward Button */}
+        <IconButton
+          onClick={handleForward}
+          disabled={!canGoForward}
+          size="large"
+          sx={{
+            color: canGoForward ? 'text.primary' : 'action.disabled',
+            '&:hover': {
+              backgroundColor: 'action.hover',
+            },
+          }}
+        >
+          <ArrowForwardIcon />
+        </IconButton>
+      </Box>
 
       {/* Floating MiniPlayer */}
       <MiniPlayer />
