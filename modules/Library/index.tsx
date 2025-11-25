@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import Fab from '@mui/material/Fab';
 import AddIcon from '@mui/icons-material/Add';
 import ProjectList from './components/ProjectList';
-import FileActionSheet from './components/FileActionSheet';
+import FileActionDrawer from './components/FileActionDrawer';
 import { mockFiles, ProjectFile } from './mockData';
 
 export default function LibraryModule() {
@@ -17,7 +17,7 @@ export default function LibraryModule() {
     setSelectedFile(file);
   };
 
-  const handleCloseSheet = () => {
+  const handleCloseDrawer = () => {
     setSelectedFile(null);
   };
 
@@ -35,20 +35,22 @@ export default function LibraryModule() {
       }}
     >
       {/* Header */}
-      <Box sx={{ p: 3, pb: 2 }}>
+      <Box sx={{ p: 3, pb: 2, flexShrink: 0 }}>
         <Typography variant="h4" gutterBottom>
           Library
         </Typography>
         <Typography variant="body2" color="text.secondary">
-          {mockFiles.length} files • Smart Playlist
+          {mockFiles.length} projects • Your Home Base
         </Typography>
       </Box>
 
-      {/* Scrollable List */}
+      {/* Scrollable List Container */}
       <Box
         sx={{
           flexGrow: 1,
-          overflow: 'auto',
+          overflowY: 'auto',
+          px: 3,
+          pb: 3,
         }}
       >
         <ProjectList files={mockFiles} onFileSelect={handleFileSelect} />
@@ -68,11 +70,11 @@ export default function LibraryModule() {
         <AddIcon />
       </Fab>
 
-      {/* File Action Sheet */}
-      <FileActionSheet
+      {/* File Action Drawer */}
+      <FileActionDrawer
         file={selectedFile}
         open={!!selectedFile}
-        onClose={handleCloseSheet}
+        onClose={handleCloseDrawer}
       />
     </Box>
   );
