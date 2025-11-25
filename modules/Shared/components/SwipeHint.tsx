@@ -3,19 +3,6 @@
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import { keyframes } from '@mui/system';
-
-// Pulse animation for the chevron
-const pulse = keyframes`
-  0%, 100% {
-    opacity: 0.3;
-    transform: translateX(0px);
-  }
-  50% {
-    opacity: 0.6;
-    transform: translateX(-4px);
-  }
-`;
 
 interface SwipeHintProps {
   /** Show/hide the hint */
@@ -36,7 +23,17 @@ export default function SwipeHint({ visible = true, top = '50%' }: SwipeHintProp
         transform: 'translateY(-50%)',
         zIndex: 1000,
         pointerEvents: 'none', // Don't block interactions
-        animation: `${pulse} 2s ease-in-out infinite`,
+        '@keyframes pulse': {
+          '0%, 100%': {
+            opacity: 0.3,
+            transform: 'translateX(0px)',
+          },
+          '50%': {
+            opacity: 0.6,
+            transform: 'translateX(-4px)',
+          },
+        },
+        animation: 'pulse 2s ease-in-out infinite',
       }}
     >
       <ChevronRightIcon
