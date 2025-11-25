@@ -13,7 +13,7 @@ import ListItemText from '@mui/material/ListItemText';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
-import { useMediaQuery, useTheme, useColorScheme } from '@mui/material';
+import { useMediaQuery, useTheme } from '@mui/material';
 import HomeIcon from '@mui/icons-material/Home';
 import FolderIcon from '@mui/icons-material/Folder';
 import VideoFileIcon from '@mui/icons-material/VideoFile';
@@ -23,6 +23,7 @@ import DarkModeIcon from '@mui/icons-material/DarkMode';
 import MenuIcon from '@mui/icons-material/Menu';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
 import { GlassIconButton, MiniPlayer, SwipeHint } from '@/modules/Shared';
+import { useThemeContext } from '@/modules/shared-theme/ThemeContext';
 
 // Workflow configuration
 const WORKFLOWS = [
@@ -158,14 +159,14 @@ export default function DashboardLayout({
   const pathname = usePathname() || '';
   const theme = useTheme();
   const mdUp = useMediaQuery(theme.breakpoints.up('md'));
-  const { mode, setMode } = useColorScheme();
+  const { mode, toggleColorMode } = useThemeContext();
   const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
 
   // Fallback for SSR when mode is undefined
-  const resolvedMode = mode || 'light';
+  const resolvedMode = mode || 'dark';
 
   const toggleTheme = () => {
-    setMode?.(resolvedMode === 'dark' ? 'light' : 'dark');
+    toggleColorMode();
   };
 
   const handleMobileDrawerToggle = () => {
