@@ -2,50 +2,36 @@ export interface ProjectFile {
   id: string;
   filename: string;
   type: 'audio' | 'video';
-  status: 'processing' | 'ready';
+  status: 'ready' | 'processing' | 'draft';
   duration: string;
   createdAt: string;
+  progress?: number; // For processing status (0-100)
 }
 
 export const mockFiles: ProjectFile[] = [
   {
-    id: '1',
+    id: 'A',
     filename: 'Product Demo Recording.mp4',
     type: 'video',
     status: 'ready',
     duration: '5:42',
-    createdAt: '2025-11-24',
+    createdAt: '2h ago',
   },
   {
-    id: '2',
+    id: 'B',
     filename: 'Podcast Episode 42.mp3',
     type: 'audio',
-    status: 'ready',
-    duration: '48:15',
-    createdAt: '2025-11-23',
-  },
-  {
-    id: '3',
-    filename: 'Interview with Sarah.mp4',
-    type: 'video',
     status: 'processing',
-    duration: '22:33',
-    createdAt: '2025-11-23',
+    duration: '48:15',
+    createdAt: '1h ago',
+    progress: 60,
   },
   {
-    id: '4',
+    id: 'C',
     filename: 'Meeting Notes Audio.mp3',
     type: 'audio',
-    status: 'ready',
+    status: 'draft',
     duration: '12:08',
-    createdAt: '2025-11-22',
-  },
-  {
-    id: '5',
-    filename: 'Tutorial Video.mp4',
-    type: 'video',
-    status: 'processing',
-    duration: '15:20',
-    createdAt: '2025-11-21',
+    createdAt: 'Yesterday',
   },
 ];
