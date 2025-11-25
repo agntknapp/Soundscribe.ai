@@ -53,7 +53,7 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
+  const pathname = usePathname() || '';
   const theme = useTheme();
   const mdUp = useMediaQuery(theme.breakpoints.up('md'));
 
