@@ -12,6 +12,7 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
+import IconButton from '@mui/material/IconButton';
 import { useMediaQuery, useTheme, useColorScheme } from '@mui/material';
 import HomeIcon from '@mui/icons-material/Home';
 import FolderIcon from '@mui/icons-material/Folder';
@@ -19,6 +20,7 @@ import VideoFileIcon from '@mui/icons-material/VideoFile';
 import TranslateIcon from '@mui/icons-material/Translate';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
+import MenuIcon from '@mui/icons-material/Menu';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
 import { GlassIconButton } from '@/modules/Shared';
 
@@ -52,6 +54,102 @@ const WORKFLOWS = [
 
 const DRAWER_WIDTH = 260;
 
+// Shared Sidebar Content Component
+function SidebarContent({
+  pathname,
+  resolvedMode,
+  toggleTheme,
+  onNavigate,
+}: {
+  pathname: string;
+  resolvedMode: 'light' | 'dark' | 'system';
+  toggleTheme: () => void;
+  onNavigate?: () => void;
+}) {
+  return (
+    <>
+      {/* Logo */}
+      <Box
+        sx={{
+          p: 3,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Sitemark />
+      </Box>
+
+      {/* Navigation List */}
+      <List sx={{ px: 2, flexGrow: 1 }}>
+        {WORKFLOWS.map((workflow) => {
+          const Icon = workflow.icon;
+          const isActive = pathname.startsWith(workflow.href);
+
+          return (
+            <ListItem key={workflow.id} disablePadding sx={{ mb: 1 }}>
+              <ListItemButton
+                component={Link}
+                href={workflow.href}
+                selected={isActive}
+                onClick={onNavigate}
+                sx={{
+                  borderRadius: 2,
+                  color: 'rgba(255, 255, 255, 0.7)',
+                  '&:hover': {
+                    bgcolor: 'rgba(255, 255, 255, 0.08)',
+                    color: 'rgba(255, 255, 255, 0.9)',
+                  },
+                  '&.Mui-selected': {
+                    bgcolor: 'rgba(255, 255, 255, 0.15)',
+                    color: '#fff',
+                    '&:hover': {
+                      bgcolor: 'rgba(255, 255, 255, 0.2)',
+                    },
+                  },
+                }}
+              >
+                <ListItemIcon
+                  sx={{
+                    color: 'inherit',
+                    minWidth: 40,
+                  }}
+                >
+                  <Icon />
+                </ListItemIcon>
+                <ListItemText
+                  primary={workflow.label}
+                  primaryTypographyProps={{
+                    fontWeight: isActive ? 600 : 400,
+                  }}
+                />
+              </ListItemButton>
+            </ListItem>
+          );
+        })}
+      </List>
+
+      {/* Theme Toggle */}
+      <Box sx={{ px: 2, pb: 2 }}>
+        <Divider sx={{ mb: 2, borderColor: 'rgba(255, 255, 255, 0.1)' }} />
+        <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+          <GlassIconButton
+            onClick={toggleTheme}
+            sx={{
+              color: 'rgba(255, 255, 255, 0.7)',
+              '&:hover': {
+                color: 'rgba(255, 255, 255, 0.9)',
+              },
+            }}
+          >
+            {resolvedMode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
+          </GlassIconButton>
+        </Box>
+      </Box>
+    </>
+  );
+}
+
 export default function DashboardLayout({
   children,
 }: {
@@ -61,12 +159,17 @@ export default function DashboardLayout({
   const theme = useTheme();
   const mdUp = useMediaQuery(theme.breakpoints.up('md'));
   const { mode, setMode } = useColorScheme();
+  const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
 
   // Fallback for SSR when mode is undefined
   const resolvedMode = mode || 'light';
 
   const toggleTheme = () => {
     setMode?.(resolvedMode === 'dark' ? 'light' : 'dark');
+  };
+
+  const handleMobileDrawerToggle = () => {
+    setMobileDrawerOpen(!mobileDrawerOpen);
   };
 
   // Desktop Layout
@@ -89,83 +192,11 @@ export default function DashboardLayout({
             },
           }}
         >
-          {/* Logo */}
-          <Box
-            sx={{
-              p: 3,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Sitemark />
-          </Box>
-
-          {/* Workspaces List */}
-          <List sx={{ px: 2, flexGrow: 1 }}>
-            {WORKFLOWS.map((workflow) => {
-              const Icon = workflow.icon;
-              const isActive = pathname.startsWith(workflow.href);
-
-              return (
-                <ListItem key={workflow.id} disablePadding sx={{ mb: 1 }}>
-                  <ListItemButton
-                    component={Link}
-                    href={workflow.href}
-                    selected={isActive}
-                    sx={{
-                      borderRadius: 2,
-                      color: 'rgba(255, 255, 255, 0.7)',
-                      '&:hover': {
-                        bgcolor: 'rgba(255, 255, 255, 0.08)',
-                        color: 'rgba(255, 255, 255, 0.9)',
-                      },
-                      '&.Mui-selected': {
-                        bgcolor: 'rgba(255, 255, 255, 0.15)',
-                        color: '#fff',
-                        '&:hover': {
-                          bgcolor: 'rgba(255, 255, 255, 0.2)',
-                        },
-                      },
-                    }}
-                  >
-                    <ListItemIcon
-                      sx={{
-                        color: 'inherit',
-                        minWidth: 40,
-                      }}
-                    >
-                      <Icon />
-                    </ListItemIcon>
-                    <ListItemText
-                      primary={workflow.label}
-                      primaryTypographyProps={{
-                        fontWeight: isActive ? 600 : 400,
-                      }}
-                    />
-                  </ListItemButton>
-                </ListItem>
-              );
-            })}
-          </List>
-
-          {/* Theme Toggle - Desktop */}
-          <Box sx={{ px: 2, pb: 2 }}>
-            <Divider sx={{ mb: 2, borderColor: 'rgba(255, 255, 255, 0.1)' }} />
-            <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-              <GlassIconButton
-                onClick={toggleTheme}
-                sx={{
-                  color: 'rgba(255, 255, 255, 0.7)',
-                  '&:hover': {
-                    color: 'rgba(255, 255, 255, 0.9)',
-                  },
-                }}
-              >
-                {resolvedMode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
-              </GlassIconButton>
-            </Box>
-          </Box>
+          <SidebarContent
+            pathname={pathname}
+            resolvedMode={resolvedMode}
+            toggleTheme={toggleTheme}
+          />
         </Drawer>
 
         {/* Main Content */}
@@ -183,7 +214,7 @@ export default function DashboardLayout({
     );
   }
 
-  // Mobile Layout (iOS App Style)
+  // Mobile Layout - Sidebar Only (No Bottom Tabs)
   return (
     <Box
       sx={{
@@ -196,6 +227,33 @@ export default function DashboardLayout({
         userSelect: 'none',
       }}
     >
+      {/* Mobile Drawer */}
+      <Drawer
+        variant="temporary"
+        open={mobileDrawerOpen}
+        onClose={handleMobileDrawerToggle}
+        ModalProps={{
+          keepMounted: true, // Better mobile performance
+        }}
+        sx={{
+          display: { xs: 'block', md: 'none' },
+          '& .MuiDrawer-paper': {
+            width: DRAWER_WIDTH,
+            boxSizing: 'border-box',
+            bgcolor: 'primary.dark',
+            display: 'flex',
+            flexDirection: 'column',
+          },
+        }}
+      >
+        <SidebarContent
+          pathname={pathname}
+          resolvedMode={resolvedMode}
+          toggleTheme={toggleTheme}
+          onNavigate={handleMobileDrawerToggle}
+        />
+      </Drawer>
+
       {/* Glassmorphism Top Bar */}
       <Box
         sx={{
@@ -219,108 +277,41 @@ export default function DashboardLayout({
           justifyContent: 'space-between',
         }}
       >
+        {/* Left: Hamburger Menu */}
+        <IconButton
+          onClick={handleMobileDrawerToggle}
+          sx={{
+            color: 'text.primary',
+          }}
+        >
+          <MenuIcon />
+        </IconButton>
+
+        {/* Center: Logo */}
         <Sitemark />
-        <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-          <GlassIconButton onClick={toggleTheme} size="small">
-            {resolvedMode === 'dark' ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
-          </GlassIconButton>
-          <Avatar
-            sx={{
-              width: 32,
-              height: 32,
-              bgcolor: 'primary.main',
-            }}
-          >
-            U
-          </Avatar>
-        </Box>
+
+        {/* Right: Avatar */}
+        <Avatar
+          sx={{
+            width: 32,
+            height: 32,
+            bgcolor: 'primary.main',
+          }}
+        >
+          U
+        </Avatar>
       </Box>
 
-      {/* Main Content */}
+      {/* Main Content - Extends to Bottom */}
       <Box
         component="main"
         sx={{
           flexGrow: 1,
           overflow: 'auto',
           pt: 8, // Account for fixed header
-          pb: 12, // Account for floating bottom tab bar
         }}
       >
         {children}
-      </Box>
-
-      {/* Glassmorphism Bottom Tab Bar */}
-      <Box
-        sx={{
-          position: 'fixed',
-          bottom: 20,
-          left: 16,
-          right: 16,
-          zIndex: 1100,
-          backdropFilter: 'blur(16px)',
-          bgcolor: resolvedMode === 'dark'
-            ? 'rgba(0, 0, 0, 0.6)'
-            : 'rgba(255, 255, 255, 0.6)',
-          border: '1px solid',
-          borderColor: resolvedMode === 'dark'
-            ? 'rgba(255, 255, 255, 0.1)'
-            : 'rgba(255, 255, 255, 0.3)',
-          borderRadius: 3,
-          boxShadow: resolvedMode === 'dark'
-            ? '0 8px 32px rgba(0, 0, 0, 0.4)'
-            : '0 8px 32px rgba(0, 0, 0, 0.1)',
-          py: 1,
-          px: 2,
-        }}
-      >
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-around',
-            alignItems: 'center',
-          }}
-        >
-          {WORKFLOWS.map((workflow) => {
-            const Icon = workflow.icon;
-            const isActive = pathname.startsWith(workflow.href);
-
-            return (
-              <Box
-                key={workflow.id}
-                component={Link}
-                href={workflow.href}
-                sx={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: 0.5,
-                  borderRadius: 2,
-                  px: 2,
-                  py: 1,
-                  textDecoration: 'none',
-                  color: isActive ? 'primary.main' : 'text.secondary',
-                  bgcolor: isActive ? 'rgba(9, 89, 170, 0.1)' : 'transparent',
-                  '&:hover': {
-                    bgcolor: isActive
-                      ? 'rgba(9, 89, 170, 0.15)'
-                      : 'rgba(0, 0, 0, 0.04)',
-                  },
-                }}
-              >
-                <Icon fontSize="small" />
-                <Box
-                  component="span"
-                  sx={{
-                    fontSize: '0.625rem',
-                    fontWeight: isActive ? 600 : 400,
-                  }}
-                >
-                  {workflow.label}
-                </Box>
-              </Box>
-            );
-          })}
-        </Box>
       </Box>
     </Box>
   );
