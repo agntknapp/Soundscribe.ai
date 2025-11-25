@@ -1,116 +1,81 @@
 'use client';
-
 import * as React from 'react';
+import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import PlayArrowIcon from '@mui/icons-material/PlayArrow';
-import PauseIcon from '@mui/icons-material/Pause';
-import ExpandLessIcon from '@mui/icons-material/ExpandLess';
-import { useMediaQuery, useTheme } from '@mui/material';
+import IconButton from '@mui/material/IconButton';
+import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
+import PauseRoundedIcon from '@mui/icons-material/PauseRounded';
+import SkipNextRoundedIcon from '@mui/icons-material/SkipNextRounded';
+import SkipPreviousRoundedIcon from '@mui/icons-material/SkipPreviousRounded';
+import GlassCard from './GlassCard'; // Uses our new standard component
 
-interface MiniPlayerProps {
-  isPlaying?: boolean;
-  fileName?: string;
-  onPlayPause?: () => void;
-  onExpand?: () => void;
-}
+// Styled container for the player specific layout
+const PlayerContainer = styled(GlassCard)(({ theme }) => ({
+  position: 'fixed',
+  bottom: 24,
+  left: '50%',
+  transform: 'translateX(-50%)',
+  width: 'calc(100% - 32px)',
+  maxWidth: 400,
+  height: 80,
+  display: 'flex',
+  alignItems: 'center',
+  padding: theme.spacing(0, 2),
+  borderRadius: 40, // Full Pill Shape
+  zIndex: 1300,
+  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)', // Deep lift shadow
+}));
 
-export default function MiniPlayer({
-  isPlaying = false,
-  fileName = 'Select a file...',
-  onPlayPause,
-  onExpand,
-}: MiniPlayerProps) {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+const CoverArt = styled('div')(({ theme }) => ({
+  width: 48,
+  height: 48,
+  borderRadius: 24, // Circle
+  backgroundColor: theme.palette.primary.main,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  marginRight: theme.spacing(2),
+  color: theme.palette.background.default, // Contrast icon color
+}));
+
+export default function MiniPlayer() {
+  const [paused, setPaused] = React.useState(true);
 
   return (
-    <Box
-      sx={{
-        position: 'fixed',
-        bottom: 20,
-        left: '50%',
-        transform: 'translateX(-50%)',
-        width: isMobile ? '92%' : 400,
-        maxWidth: 'calc(100vw - 40px)',
-        zIndex: 1200,
-      }}
-    >
-      {/* Floating Pill - Heavy Glass */}
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 2,
-          px: 2,
-          py: 1.5,
-          // Glass Pill Shape
-          borderRadius: '100px',
-          backgroundColor: 'rgba(9, 9, 11, 0.7)',
-          backdropFilter: 'blur(24px)',
-          border: '1px solid rgba(255, 255, 255, 0.15)',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5)',
-          // Smooth transitions
-          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-          '&:hover': {
-            backgroundColor: 'rgba(9, 9, 11, 0.8)',
-            borderColor: 'rgba(255, 255, 255, 0.2)',
-            boxShadow: '0 12px 48px rgba(0, 0, 0, 0.6)',
-          },
-        }}
-      >
-        {/* Left: Play/Pause Glass Icon */}
-        <IconButton
-          onClick={onPlayPause}
-          sx={{
-            width: 40,
-            height: 40,
-            backgroundColor: 'rgba(255, 255, 255, 0.1)',
-            backdropFilter: 'blur(8px)',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
-            color: '#FAFAFA',
-            '&:hover': {
-              backgroundColor: 'rgba(255, 255, 255, 0.15)',
-              borderColor: 'rgba(255, 255, 255, 0.3)',
-            },
-          }}
-        >
-          {isPlaying ? <PauseIcon fontSize="small" /> : <PlayArrowIcon fontSize="small" />}
+    <PlayerContainer>
+      <CoverArt>
+        <PlayArrowRoundedIcon fontSize="small" />
+      </CoverArt>
+
+      <Box sx={{ flexGrow: 1, minWidth: 0, mr: 1 }}>
+        <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700, color: 'text.primary' }}>
+          CEO Interview_Final.mp3
+        </Typography>
+        <Typography variant="caption" noWrap sx={{ color: 'text.secondary' }}>
+          Ready to Edit • 04:20
+        </Typography>
+      </Box>
+
+      <Box sx={{ display: 'flex', gap: 0 }}>
+        <IconButton size="small" sx={{ color: 'text.secondary' }}>
+          <SkipPreviousRoundedIcon />
         </IconButton>
-
-        {/* Center: File Name */}
-        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-          <Typography
-            variant="body2"
-            sx={{
-              color: '#FAFAFA',
-              fontWeight: 500,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-            }}
-          >
-            {fileName}
-          </Typography>
-        </Box>
-
-        {/* Right: Expand Chevron */}
         <IconButton
-          onClick={onExpand}
+          onClick={() => setPaused(!paused)}
           sx={{
-            width: 36,
-            height: 36,
-            color: 'rgba(255, 255, 255, 0.7)',
-            '&:hover': {
-              color: '#FAFAFA',
-              backgroundColor: 'rgba(255, 255, 255, 0.05)',
-            },
+            color: 'text.primary',
+            width: 44, height: 44,
+            bgcolor: 'rgba(255,255,255,0.1)',
+            '&:hover': { bgcolor: 'rgba(255,255,255,0.2)' }
           }}
         >
-          <ExpandLessIcon fontSize="small" />
+          {paused ? <PlayArrowRoundedIcon fontSize="medium" /> : <PauseRoundedIcon fontSize="medium" />}
+        </IconButton>
+        <IconButton size="small" sx={{ color: 'text.secondary' }}>
+          <SkipNextRoundedIcon />
         </IconButton>
       </Box>
-    </Box>
+    </PlayerContainer>
   );
 }

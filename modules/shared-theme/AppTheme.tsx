@@ -1,5 +1,4 @@
 'use client';
-
 import * as React from 'react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import type { ThemeOptions, PaletteMode } from '@mui/material/styles';
@@ -9,119 +8,112 @@ import { feedbackCustomizations } from './customizations/feedback';
 import { navigationCustomizations } from './customizations/navigation';
 import { surfacesCustomizations } from './customizations/surfaces';
 import { typography, shadows, shape } from './themePrimitives';
-import { ThemeContext } from './ThemeContext';
 
-// --- START: CUSTOM THEME STATE LOGIC ---
 interface AppThemeProps {
   children: React.ReactNode;
   disableCustomTheme?: boolean;
   themeComponents?: ThemeOptions['components'];
 }
 
-// NOTE: This uses the Sitemark template's specific color configuration
-const getThemeComponents = (mode: PaletteMode) => {
-  const isDark = mode === 'dark';
-  const glassColor = isDark ? 'rgba(9, 9, 11, 0.7)' : 'rgba(255, 255, 255, 0.8)';
-  const backdropStyle = { backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' };
-
-  return {
-    // 1. GLOBAL BASE STYLES (To ensure gradient shows)
-    MuiCssBaseline: {
-      styleOverrides: {
-        body: {
-          // The "Breathing Void" Gradient
-          background: 'radial-gradient(circle at 50% -20%, #172033 0%, #09090b 45%, #000000 100%)',
-          backgroundAttachment: 'fixed',
-          minHeight: '100vh',
-        },
-      },
-    },
-
-    // 2. GLASS EFFECT FOR PRIMARY SURFACES
-    MuiDrawer: {
-      styleOverrides: {
-        paper: {
-          ...backdropStyle,
-          backgroundColor: isDark ? 'rgba(24, 24, 27, 0.8)' : 'rgba(255, 255, 255, 0.9)',
-          borderRight: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : 'none',
-        },
-      },
-    },
-    MuiAppBar: {
-      styleOverrides: {
-        root: {
-          ...backdropStyle,
-          backgroundColor: glassColor, // Use semi-transparent color for glass effect
-          boxShadow: 'none',
-        },
-      },
-    },
-    MuiPaper: {
-      styleOverrides: {
-        root: {
-          // Ensure Cards and standard paper components allow background to show through
-          backgroundColor: isDark ? 'rgba(24, 24, 27, 0.7)' : 'rgba(255, 255, 255, 0.85)',
-          ...backdropStyle,
-        },
-      },
-    },
-
-    // 3. APPLY STANDARD CUSTOMIZATIONS
-    ...inputsCustomizations,
-    ...dataDisplayCustomizations,
-    ...feedbackCustomizations,
-    ...navigationCustomizations,
-    ...surfacesCustomizations,
-  };
-};
-
 export default function AppTheme(props: AppThemeProps) {
   const { children, disableCustomTheme, themeComponents } = props;
 
-  // Use local state to manage the theme mode
-  const [mode, setMode] = React.useState<PaletteMode>('dark'); // Start in Dark Mode
-
-  const LPcomponents = React.useMemo(() => getThemeComponents(mode), [mode]);
+  // 1. Force Dark Mode state (Simpler than useColorScheme for now)
+  const [mode, setMode] = React.useState<PaletteMode>('dark');
 
   const theme = React.useMemo(() => {
     return disableCustomTheme
       ? {}
       : createTheme({
-          typography,
-          shadows,
-          shape,
-          // Use the mode state to switch colors dynamically
+          // 2. The "Zinc" Palette (Modern Neutral)
           palette: {
             mode,
-            // Add your Sitemark/Neutral color overrides here
-            primary: { main: '#3b82f6' }, // Example Pro Blue
+            background: {
+              default: '#09090b', // Zinc 950 (Deep Void)
+              paper: '#18181b',   // Zinc 900 (Card Surface)
+            },
+            text: {
+              primary: '#fafafa', // Zinc 50
+              secondary: '#a1a1aa', // Zinc 400
+            },
+            primary: {
+              main: '#fafafa', // White/Grey primary (Monochromatic)
+              contrastText: '#000',
+            },
+            divider: 'rgba(255, 255, 255, 0.08)',
           },
+          typography,
+          shadows, // We will override elevation below
+          shape,
+
+          // 3. Global Component Overrides (The "Modernizer")
           components: {
-            ...LPcomponents, // Inject the glass/color customizations
+            ...inputsCustomizations,
+            ...dataDisplayCustomizations,
+            ...feedbackCustomizations,
+            ...navigationCustomizations,
+            ...surfacesCustomizations,
+
+            // A. Force the Spotlight Gradient
+            MuiCssBaseline: {
+              styleOverrides: {
+                body: {
+                  background: 'radial-gradient(circle at 50% 0%, #1f2128 0%, #09090b 60%, #000000 100%)',
+                  backgroundAttachment: 'fixed',
+                  minHeight: '100vh',
+                },
+              },
+            },
+
+            // B. Kill the Shadows & Roundness
+            MuiPaper: {
+              styleOverrides: {
+                root: {
+                  backgroundImage: 'none',
+                  backgroundColor: 'rgba(24, 24, 27, 0.6)', // Glass base
+                  backdropFilter: 'blur(12px)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  boxShadow: 'none', // Flat style
+                  borderRadius: 16,
+                },
+              },
+            },
+
+            // C. Modern Buttons
+            MuiButton: {
+              styleOverrides: {
+                root: {
+                  textTransform: 'none',
+                  borderRadius: 12,
+                  fontWeight: 600,
+                },
+              },
+            },
+
+            // D. Glass App Bar
+            MuiAppBar: {
+              styleOverrides: {
+                root: {
+                  backgroundColor: 'rgba(9, 9, 11, 0.7)',
+                  backdropFilter: 'blur(20px)',
+                  boxShadow: 'none',
+                  borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+                },
+              },
+            },
+
             ...themeComponents,
           },
         });
-  }, [disableCustomTheme, themeComponents, mode, LPcomponents]);
+  }, [disableCustomTheme, themeComponents, mode]);
 
   if (disableCustomTheme) {
     return <React.Fragment>{children}</React.Fragment>;
   }
 
-  // Create a context wrapper to expose the toggle function
-  const toggleColorMode = React.useCallback(() => {
-    setMode((prevMode) => (prevMode === 'light' ? 'dark' : 'light'));
-  }, []);
-
-  const contextValue = React.useMemo(
-    () => ({ mode, toggleColorMode }),
-    [mode, toggleColorMode]
-  );
-
   return (
-    <ThemeContext.Provider value={contextValue}>
-      <ThemeProvider theme={theme} disableTransitionOnChange>
-        {children}
-      </ThemeProvider>
-    </ThemeContext.Provider>
+    <ThemeProvider theme={theme}>
+      {children}
+    </ThemeProvider>
   );
 }
