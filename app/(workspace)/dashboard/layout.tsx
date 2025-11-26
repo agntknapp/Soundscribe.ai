@@ -26,8 +26,8 @@ import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import MenuIcon from '@mui/icons-material/Menu';
 import AppsIcon from '@mui/icons-material/Apps';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
 import { GlassIconButton, SwipeHint } from '@/modules/Shared';
 import { useThemeContext } from '@/modules/shared-theme/ThemeContext';
@@ -420,7 +420,7 @@ export default function DashboardLayout({
           p: 1.5,
         }}
       >
-        {/* Back Button */}
+        {/* Back Button (Chevron) */}
         <IconButton
           onClick={handleBack}
           disabled={!canGoBack}
@@ -432,7 +432,7 @@ export default function DashboardLayout({
             },
           }}
         >
-          <ArrowBackIcon />
+          <ChevronLeftIcon />
         </IconButton>
 
         {/* Home Button */}
@@ -450,7 +450,7 @@ export default function DashboardLayout({
           <HomeIcon />
         </IconButton>
 
-        {/* Forward Button */}
+        {/* Forward Button (Chevron) */}
         <IconButton
           onClick={handleForward}
           disabled={!canGoForward}
@@ -462,7 +462,7 @@ export default function DashboardLayout({
             },
           }}
         >
-          <ArrowForwardIcon />
+          <ChevronRightIcon />
         </IconButton>
       </Box>
     </Box>

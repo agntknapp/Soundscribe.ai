@@ -8,17 +8,22 @@ import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
-import { getEnabledModules } from '@/modules/Workspace/module-registry';
+import { getEnabledModules, MODULES } from '@/modules/Workspace/module-registry';
 
 export default function ModulesPage() {
   const router = useRouter();
-  const modules = getEnabledModules().sort((a, b) => a.name.localeCompare(b.name));
+  // Temporarily showing all 30 modules (enabled + disabled) for navigation testing
+  // TODO: Switch back to getEnabledModules() after diagnosing swipe/navigation issues
+  const modules = Object.values(MODULES).sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <Box sx={{ p: { xs: 2, sm: 3, md: 4 } }}>
       {/* Page Header */}
-      <Typography variant="h4" gutterBottom sx={{ mb: { xs: 3, md: 4 } }}>
-        All Modules
+      <Typography variant="h4" gutterBottom sx={{ mb: { xs: 1, md: 2 } }}>
+        All Modules (30 total)
+      </Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: { xs: 3, md: 4 } }}>
+        Enabled and coming soon modules - tap to explore
       </Typography>
 
       {/* Modules Grid */}
