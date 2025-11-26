@@ -1,0 +1,61 @@
+.import React from 'react';
+import {
+  Container,
+  Paper,
+  Grid,
+  Typography,
+  Button
+} from '@mui/material';
+
+export default function GoldStandardModule() {
+  return (
+    <Container maxWidth="sm" sx={{ height: '100vh' }}>
+      <Paper elevation={3} sx={{ height: '100%', p: 2 }}>
+        <Grid
+          container
+          spacing={2}
+          direction="column"
+          alignItems="stretch"
+        >
+          {/* Module Title */}
+          <Grid item xs={12}>
+            <Typography variant="h6" component="h1">
+              Module Title
+            </Typography>
+          </Grid>
+
+          {/* Module Content */}
+          <Grid item xs={12}>
+            <Typography variant="body1">
+              This is the body content of the module. It uses the
+              approved Typography variant and system font.
+            </Typography>
+          </Grid>
+
+          {/* Actions */}
+          <Grid item xs={12}>
+            <Button
+              variant="contained"
+              color="primary"
+              aria-label="Primary Action"
+              fullWidth
+            >
+              Primary Action
+            </Button>
+          </Grid>
+
+          <Grid item xs={12}>
+            <Button
+              variant="outlined"
+              color="primary"
+              aria-label="Secondary Action"
+              fullWidth
+            >
+              Secondary Action
+            </Button>
+          </Grid>
+        </Grid>
+      </Paper>
+    </Container>
+  );
+}
