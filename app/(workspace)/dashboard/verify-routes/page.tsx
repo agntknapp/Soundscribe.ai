@@ -8,9 +8,10 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Grid from '@mui/material/Grid';
 import Chip from '@mui/material/Chip';
+import Button from '@mui/material/Button';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import PendingIcon from '@mui/icons-material/Pending';
-import { MODULES, getModulesByTier } from '@/modules/Workspace/module-registry';
+import { MODULES, getModulesByTier, Module } from '@/modules/Workspace/module-registry';
 
 /**
  * Route Verification Page
@@ -34,7 +35,7 @@ export default function VerifyRoutesPage() {
     setVisitedRoutes(prev => new Set([...prev, route]));
   };
 
-  const ModuleLink = ({ module }: { module: any }) => {
+  const ModuleLink = ({ module }: { module: Module }) => {
     const Icon = module.icon;
     const visited = visitedRoutes.has(module.route);
 
@@ -82,23 +83,22 @@ export default function VerifyRoutesPage() {
               />
             </Box>
 
-            <Link
+            <Button
+              component={Link}
               href={module.route}
               onClick={() => handleLinkClick(module.route)}
-              style={{
-                display: 'block',
-                padding: '8px',
-                textAlign: 'center',
-                backgroundColor: module.enabled ? '#1976d2' : '#9e9e9e',
-                color: 'white',
-                borderRadius: '4px',
-                textDecoration: 'none',
+              variant="contained"
+              size="small"
+              color={module.enabled ? 'primary' : 'inherit'}
+              fullWidth
+              sx={{
                 fontSize: '0.75rem',
+                textTransform: 'none',
                 fontWeight: 500,
               }}
             >
               Test Route →
-            </Link>
+            </Button>
 
             <Typography
               variant="caption"
