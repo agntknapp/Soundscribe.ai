@@ -69,16 +69,18 @@ export default function ModulesPage() {
   const totalModules = Object.values(MODULES).length;
   const enabledModules = Object.values(MODULES).filter(m => m.enabled).length;
 
-  // Debug: Log module counts on mount
+  // Debug: Log module counts on mount (development only)
   React.useEffect(() => {
-    console.log('=== Module Registry Debug ===');
-    console.log('Total modules:', totalModules);
-    console.log('Enabled modules:', enabledModules);
-    console.log('Tiers:', tiers);
-    tiers.forEach(tier => {
-      const tierModules = getModulesByTier(tier);
-      console.log(`${tier}:`, tierModules.length, 'modules', tierModules.map(m => m.name));
-    });
+    if (process.env.NODE_ENV === 'development') {
+      console.log('=== Module Registry Debug ===');
+      console.log('Total modules:', totalModules);
+      console.log('Enabled modules:', enabledModules);
+      console.log('Tiers:', tiers);
+      tiers.forEach(tier => {
+        const tierModules = getModulesByTier(tier);
+        console.log(`${tier}:`, tierModules.length, 'modules', tierModules.map(m => m.name));
+      });
+    }
   }, []);
 
   return (
