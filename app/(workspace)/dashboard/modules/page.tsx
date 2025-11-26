@@ -10,7 +10,9 @@ import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
+import Chip from '@mui/material/Chip';
 import SwipeableViews from 'react-swipeable-views';
+import LockIcon from '@mui/icons-material/Lock';
 import { MODULES } from '@/modules/Workspace/module-registry';
 
 /**
@@ -80,6 +82,8 @@ export default function ModulesPage() {
           onChange={handleTabChange}
           variant="scrollable"
           scrollButtons="auto"
+          allowScrollButtonsMobile
+          aria-label="Module tiers navigation"
           sx={{
             '& .MuiTab-root': {
               minWidth: { xs: 'auto', sm: 120 },
@@ -87,8 +91,13 @@ export default function ModulesPage() {
             },
           }}
         >
-          {tiers.map((tier) => (
-            <Tab key={tier} label={getTierLabel(tier)} />
+          {tiers.map((tier, index) => (
+            <Tab
+              key={tier}
+              label={getTierLabel(tier)}
+              id={`tier-tab-${index}`}
+              aria-controls={`tier-panel-${index}`}
+            />
           ))}
         </Tabs>
       </Box>
@@ -103,11 +112,17 @@ export default function ModulesPage() {
           minHeight: '400px',
         }}
       >
-        {tiers.map((tier) => {
+        {tiers.map((tier, index) => {
           const modules = getModulesByTier(tier);
 
           return (
-            <Box key={tier} sx={{ p: 0 }}>
+            <Box
+              key={tier}
+              role="tabpanel"
+              id={`tier-panel-${index}`}
+              aria-labelledby={`tier-tab-${index}`}
+              sx={{ p: 0 }}
+            >
               {/* Modules Grid for This Tier */}
               <Grid container spacing={{ xs: 2, sm: 2.5, md: 3 }}>
                 {modules.map((module) => {
@@ -189,17 +204,23 @@ export default function ModulesPage() {
 
                             {/* Coming Soon Badge */}
                             {!module.enabled && (
-                              <Typography
-                                variant="caption"
+                              <Chip
+                                icon={<LockIcon sx={{ fontSize: '0.875rem !important' }} />}
+                                label="Coming Soon"
+                                size="small"
                                 sx={{
                                   mt: 1,
-                                  display: 'block',
-                                  color: 'warning.main',
+                                  height: 20,
+                                  fontSize: '0.7rem',
                                   fontWeight: 500,
+                                  color: 'warning.main',
+                                  borderColor: 'warning.main',
+                                  '& .MuiChip-icon': {
+                                    color: 'warning.main',
+                                  },
                                 }}
-                              >
-                                Coming Soon
-                              </Typography>
+                                variant="outlined"
+                              />
                             )}
                           </CardContent>
                         </CardActionArea>
