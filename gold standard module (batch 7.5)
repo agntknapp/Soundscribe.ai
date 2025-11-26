@@ -5,7 +5,7 @@ import {
   Typography,
   Button
 } from '@mui/material';
-import Grid from '@mui/material/Grid2';
+import Grid from '@mui/material/Grid';
 
 export default function GoldStandardModule() {
   return (
@@ -18,14 +18,14 @@ export default function GoldStandardModule() {
           alignItems="stretch"
         >
           {/* Module Title */}
-          <Grid xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Typography variant="h6" component="h1">
               Module Title
             </Typography>
           </Grid>
 
           {/* Module Content */}
-          <Grid xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Typography variant="body1">
               This is the body content of the module. It uses the
               approved Typography variant and system font.
@@ -33,7 +33,7 @@ export default function GoldStandardModule() {
           </Grid>
 
           {/* Actions */}
-          <Grid xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Button
               variant="contained"
               color="primary"
@@ -44,7 +44,7 @@ export default function GoldStandardModule() {
             </Button>
           </Grid>
 
-          <Grid xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Button
               variant="outlined"
               color="primary"
