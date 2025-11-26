@@ -10,7 +10,11 @@ import { getModule } from '@/modules/Workspace/module-registry';
 export default function ModulePage() {
   const params = useParams();
   const moduleId = (params?.moduleId as string) || '';
-  const module = getModule(moduleId);
+
+  // Convert URL format (hyphen) to registry key format (underscore)
+  // e.g., 'transcript-editor' → 'transcript_editor'
+  const registryKey = moduleId.replace(/-/g, '_');
+  const module = getModule(registryKey);
 
   // Module not found or invalid
   if (!moduleId || !module) {
