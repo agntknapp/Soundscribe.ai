@@ -398,6 +398,8 @@ export default function DashboardLayout({
 
       {/* Bottom Navigation - Browser-like Navigation (Mobile Only) */}
       <Box
+        component="nav"
+        aria-label="Mobile navigation controls"
         sx={{
           position: 'fixed',
           bottom: 0,
@@ -425,6 +427,7 @@ export default function DashboardLayout({
           onClick={handleBack}
           disabled={!canGoBack}
           size="large"
+          aria-label="Go back"
           sx={{
             color: canGoBack ? 'text.primary' : 'action.disabled',
             '&:hover': {
@@ -439,6 +442,7 @@ export default function DashboardLayout({
         <IconButton
           onClick={handleHome}
           size="large"
+          aria-label="Go to home modules page"
           sx={{
             color: 'primary.main',
             flex: 1,
@@ -455,6 +459,7 @@ export default function DashboardLayout({
           onClick={handleForward}
           disabled={!canGoForward}
           size="large"
+          aria-label="Go forward"
           sx={{
             color: canGoForward ? 'text.primary' : 'action.disabled',
             '&:hover': {
