@@ -65,14 +65,33 @@ export default function ModulesPage() {
     setTabIndex(index);
   };
 
+  // Calculate total modules
+  const totalModules = Object.values(MODULES).length;
+  const enabledModules = Object.values(MODULES).filter(m => m.enabled).length;
+
+  // Debug: Log module counts on mount
+  React.useEffect(() => {
+    console.log('=== Module Registry Debug ===');
+    console.log('Total modules:', totalModules);
+    console.log('Enabled modules:', enabledModules);
+    console.log('Tiers:', tiers);
+    tiers.forEach(tier => {
+      const tierModules = getModulesByTier(tier);
+      console.log(`${tier}:`, tierModules.length, 'modules', tierModules.map(m => m.name));
+    });
+  }, []);
+
   return (
     <Box sx={{ p: { xs: 2, sm: 3, md: 4 }, pb: { xs: 2, sm: 3, md: 4 } }}>
       {/* Page Header */}
       <Typography variant="h4" gutterBottom sx={{ mb: 1 }}>
         All Modules
       </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-        Browse by tier - swipe or tap to navigate
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+        Browse by tier - swipe or tap to navigate • {enabledModules} enabled, {totalModules - enabledModules} coming soon
+      </Typography>
+      <Typography variant="caption" color="text.secondary" sx={{ mb: 3, display: 'block' }}>
+        Core: {getModulesByTier('core').length} | Tier 1: {getModulesByTier('tier1').length} | Tier 2: {getModulesByTier('tier2').length} | Tier 3: {getModulesByTier('tier3').length}
       </Typography>
 
       {/* Tier Tabs */}
@@ -108,8 +127,17 @@ export default function ModulesPage() {
         onChangeIndex={handleSwipeChange}
         enableMouseEvents
         resistance
+        animateHeight
         style={{
           minHeight: '400px',
+          width: '100%',
+        }}
+        containerStyle={{
+          width: '100%',
+          alignItems: 'flex-start',
+        }}
+        slideStyle={{
+          overflow: 'visible',
         }}
       >
         {tiers.map((tier, index) => {
@@ -121,8 +149,25 @@ export default function ModulesPage() {
               role="tabpanel"
               id={`tier-panel-${index}`}
               aria-labelledby={`tier-tab-${index}`}
-              sx={{ p: 0 }}
+              sx={{
+                p: 0,
+                width: '100%',
+                minHeight: '400px',
+              }}
             >
+              {/* Tier Header for Debugging */}
+              <Typography
+                variant="overline"
+                sx={{
+                  display: 'block',
+                  mb: 2,
+                  color: 'text.secondary',
+                  fontWeight: 600,
+                }}
+              >
+                {getTierLabel(tier)} - {modules.length} modules total
+              </Typography>
+
               {/* Modules Grid for This Tier */}
               <Grid container spacing={{ xs: 2, sm: 2.5, md: 3 }}>
                 {modules.map((module) => {
