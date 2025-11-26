@@ -13,7 +13,7 @@ import ListItemText from '@mui/material/ListItemText';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
-import { useMediaQuery, useTheme } from '@mui/material';
+import { useMediaQuery, useTheme, alpha } from '@mui/material';
 import HomeIcon from '@mui/icons-material/Home';
 import FolderIcon from '@mui/icons-material/Folder';
 import VideoFileIcon from '@mui/icons-material/VideoFile';
@@ -128,16 +128,16 @@ function SidebarContent({
                 onClick={onNavigate}
                 sx={{
                   borderRadius: 2,
-                  color: 'rgba(255, 255, 255, 0.7)',
+                  color: (theme) => alpha(theme.palette.text.primary, 0.7),
                   '&:hover': {
-                    bgcolor: 'rgba(255, 255, 255, 0.08)',
-                    color: 'rgba(255, 255, 255, 0.9)',
+                    bgcolor: (theme) => alpha(theme.palette.text.primary, 0.08),
+                    color: (theme) => alpha(theme.palette.text.primary, 0.9),
                   },
                   '&.Mui-selected': {
-                    bgcolor: 'rgba(255, 255, 255, 0.15)',
-                    color: '#fff',
+                    bgcolor: (theme) => alpha(theme.palette.primary.main, 0.15),
+                    color: 'text.primary',
                     '&:hover': {
-                      bgcolor: 'rgba(255, 255, 255, 0.2)',
+                      bgcolor: (theme) => alpha(theme.palette.primary.main, 0.2),
                     },
                   },
                 }}
@@ -164,14 +164,14 @@ function SidebarContent({
 
       {/* Theme Toggle */}
       <Box sx={{ px: 2, pb: 2 }}>
-        <Divider sx={{ mb: 2, borderColor: 'rgba(255, 255, 255, 0.1)' }} />
+        <Divider sx={{ mb: 2, borderColor: (theme) => alpha(theme.palette.divider, 0.1) }} />
         <Box sx={{ display: 'flex', justifyContent: 'center' }}>
           <GlassIconButton
             onClick={toggleTheme}
             sx={{
-              color: 'rgba(255, 255, 255, 0.7)',
+              color: (theme) => alpha(theme.palette.text.primary, 0.7),
               '&:hover': {
-                color: 'rgba(255, 255, 255, 0.9)',
+                color: (theme) => alpha(theme.palette.text.primary, 0.9),
               },
             }}
           >
@@ -257,9 +257,9 @@ export default function DashboardLayout({
             '& .MuiDrawer-paper': {
               width: DRAWER_WIDTH,
               boxSizing: 'border-box',
-              backgroundColor: 'rgba(9, 9, 11, 0.6)', // Glass effect
+              backgroundColor: (theme) => alpha(theme.palette.background.default, 0.6), // Glass effect
               backdropFilter: 'blur(16px)',
-              borderRight: '1px solid rgba(255, 255, 255, 0.05)',
+              borderRight: (theme) => `1px solid ${alpha(theme.palette.divider, 0.05)}`,
               display: 'flex',
               flexDirection: 'column',
             },
@@ -315,9 +315,9 @@ export default function DashboardLayout({
           '& .MuiDrawer-paper': {
             width: DRAWER_WIDTH,
             boxSizing: 'border-box',
-            backgroundColor: 'rgba(9, 9, 11, 0.6)', // Glass effect
+            backgroundColor: (theme) => alpha(theme.palette.background.default, 0.6), // Glass effect
             backdropFilter: 'blur(16px)',
-            borderRight: '1px solid rgba(255, 255, 255, 0.05)',
+            borderRight: (theme) => `1px solid ${alpha(theme.palette.divider, 0.05)}`,
             display: 'flex',
             flexDirection: 'column',
           },
@@ -340,13 +340,9 @@ export default function DashboardLayout({
           right: 0,
           zIndex: 1100,
           backdropFilter: 'blur(16px)',
-          bgcolor: resolvedMode === 'dark'
-            ? 'rgba(0, 0, 0, 0.6)'
-            : 'rgba(255, 255, 255, 0.6)',
+          bgcolor: (theme) => alpha(theme.palette.background.default, 0.6),
           borderBottom: '1px solid',
-          borderColor: resolvedMode === 'dark'
-            ? 'rgba(255, 255, 255, 0.1)'
-            : 'rgba(0, 0, 0, 0.1)',
+          borderColor: (theme) => alpha(theme.palette.divider, 0.1),
           px: 2,
           py: 1.5,
           display: 'flex',
@@ -407,14 +403,10 @@ export default function DashboardLayout({
           right: 0,
           zIndex: 1000,
           display: { xs: 'flex', md: 'none' },
-          backgroundColor: resolvedMode === 'dark'
-            ? 'rgba(9, 9, 11, 0.95)'
-            : 'rgba(255, 255, 255, 0.95)',
+          backgroundColor: (theme) => alpha(theme.palette.background.default, 0.95),
           backdropFilter: 'blur(16px)',
           borderTop: '1px solid',
-          borderColor: resolvedMode === 'dark'
-            ? 'rgba(255, 255, 255, 0.1)'
-            : 'rgba(0, 0, 0, 0.1)',
+          borderColor: (theme) => alpha(theme.palette.divider, 0.1),
           paddingBottom: 'env(safe-area-inset-bottom)',
           justifyContent: 'center',
           alignItems: 'center',
