@@ -1,4 +1,4 @@
-import AppTheme from '@/modules/LandingPage/shared-theme/AppTheme';
+import MarketingTheme from '@/app/(marketing)/theme/MarketingTheme';
 
 export default function MarketingLayout({
   children,
@@ -6,8 +6,8 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <AppTheme>
+    <MarketingTheme>
       {children}
-    </AppTheme>
+    </MarketingTheme>
   );
 }

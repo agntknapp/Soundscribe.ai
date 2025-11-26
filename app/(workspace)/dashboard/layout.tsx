@@ -30,7 +30,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
 import { GlassIconButton, SwipeHint } from '@/modules/Shared';
-import { useThemeContext } from '@/modules/shared-theme/ThemeContext';
+import { useThemeContext } from '@/modules/Workspace/theme/ThemeContext';
 import { useRouter } from 'next/navigation';
 
 // Workflow configuration

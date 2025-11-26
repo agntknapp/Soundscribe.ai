@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import WorkspaceTheme from '@/modules/Workspace/theme/WorkspaceTheme';
-import { ThemeContext } from '@/modules/shared-theme/ThemeContext';
+import { ThemeContext } from '@/modules/Workspace/theme/ThemeContext';
 
 function WorkspaceThemeWrapper({
   children,
