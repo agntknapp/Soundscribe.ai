@@ -1,8 +1,5 @@
 'use client';
 
-<<<<<<< HEAD
-export { default as IntegrationsModule } from './components/Integrations';
-=======
 import * as React from 'react';
 import {
   Container,
@@ -69,4 +66,3 @@ export default function IntegrationsModule() {
     </Container>
   );
 }
->>>>>>> ad7e644 (refactor: align all modules with GS-7.5 and Material UI v7 Grid API)
