@@ -1,45 +1,106 @@
 'use client';
 
 import * as React from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
-import Grid from '@mui/material/Grid';
-import Card from '@mui/material/Card';
-import CardActionArea from '@mui/material/CardActionArea';
-import Typography from '@mui/material/Typography';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import { useMediaQuery, useTheme, alpha } from '@mui/material';
+import HomeIcon from '@mui/icons-material/Home';
+import FolderIcon from '@mui/icons-material/Folder';
+import VideoFileIcon from '@mui/icons-material/VideoFile';
+import TranslateIcon from '@mui/icons-material/Translate';
+import AnalyticsIcon from '@mui/icons-material/Analytics';
+import SettingsIcon from '@mui/icons-material/Settings';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import ExtensionIcon from '@mui/icons-material/Extension';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import MenuIcon from '@mui/icons-material/Menu';
-import HomeIcon from '@mui/icons-material/Home';
+import AppsIcon from '@mui/icons-material/Apps';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
 import { GlassIconButton, SwipeHint } from '@/modules/Shared';
 import { useThemeContext } from '@/modules/Workspace/theme/ThemeContext';
-import { MODULES } from '@/modules/Workspace/module-registry';
+import { useRouter } from 'next/navigation';
 
-const DRAWER_WIDTH = 320;
+// Workflow configuration
+const WORKFLOWS = [
+  {
+    id: 'overview',
+    label: 'Overview',
+    icon: HomeIcon,
+    href: '/dashboard/overview',
+  },
+  {
+    id: 'library',
+    label: 'Library',
+    icon: FolderIcon,
+    href: '/dashboard/library',
+  },
+  {
+    id: 'creator',
+    label: 'Creator',
+    icon: VideoFileIcon,
+    href: '/dashboard/creator',
+  },
+  {
+    id: 'language',
+    label: 'Language',
+    icon: TranslateIcon,
+    href: '/dashboard/language',
+  },
+  {
+    id: 'templates',
+    label: 'Templates',
+    icon: ContentCopyIcon,
+    href: '/dashboard/templates',
+  },
+  {
+    id: 'analytics',
+    label: 'Analytics',
+    icon: AnalyticsIcon,
+    href: '/dashboard/analytics',
+  },
+  {
+    id: 'settings',
+    label: 'Settings',
+    icon: SettingsIcon,
+    href: '/dashboard/settings',
+  },
+  {
+    id: 'integrations',
+    label: 'Integrations',
+    icon: ExtensionIcon,
+    href: '/dashboard/integrations',
+  },
+] as const;
 
-// Flat grid-style drawer content (Android/iOS style)
-function DrawerContent({
-  onNavigate,
+const DRAWER_WIDTH = 260;
+
+// Shared Sidebar Content Component
+function SidebarContent({
+  pathname,
   resolvedMode,
   toggleTheme,
+  onNavigate,
 }: {
-  onNavigate?: () => void;
+  pathname: string;
   resolvedMode: 'light' | 'dark' | 'system';
   toggleTheme: () => void;
+  onNavigate?: () => void;
 }) {
-  const router = useRouter();
-  const modules = Object.values(MODULES).sort((a, b) => a.order - b.order);
-
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+    <>
       {/* Logo */}
       <Box
         sx={{
@@ -52,100 +113,58 @@ function DrawerContent({
         <Sitemark />
       </Box>
 
-      {/* Flat Grid of All Modules */}
-      <Box
-        sx={{
-          flexGrow: 1,
-          overflowY: 'auto',
-          px: 2,
-          pb: 2,
-        }}
-      >
-        <Typography
-          variant="overline"
-          sx={{
-            display: 'block',
-            mb: 2,
-            px: 1,
-            color: 'text.secondary',
-            fontWeight: 600,
-          }}
-        >
-          All Modules
-        </Typography>
+      {/* Navigation List */}
+      <List sx={{ px: 2, flexGrow: 1 }}>
+        {WORKFLOWS.map((workflow) => {
+          const Icon = workflow.icon;
+          const isActive = pathname.startsWith(workflow.href);
 
-        <Grid container spacing={1.5}>
-          {modules.map((module) => {
-            const Icon = module.icon;
-
-            return (
-              <Grid key={module.id} size={{ xs: 6 }}>
-                <Card
-                  sx={{
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    backgroundColor: (theme) =>
-                      alpha(theme.palette.background.paper, 0.6),
-                    backdropFilter: 'blur(8px)',
-                    transition: 'all 0.2s ease-in-out',
+          return (
+            <ListItem key={workflow.id} disablePadding sx={{ mb: 1 }}>
+              <ListItemButton
+                component={Link}
+                href={workflow.href}
+                selected={isActive}
+                onClick={onNavigate}
+                sx={{
+                  borderRadius: 2,
+                  color: (theme) => alpha(theme.palette.text.primary, 0.7),
+                  '&:hover': {
+                    bgcolor: (theme) => alpha(theme.palette.text.primary, 0.08),
+                    color: (theme) => alpha(theme.palette.text.primary, 0.9),
+                  },
+                  '&.Mui-selected': {
+                    bgcolor: (theme) => alpha(theme.palette.primary.main, 0.15),
+                    color: 'text.primary',
                     '&:hover': {
-                      transform: 'translateY(-2px)',
-                      boxShadow: (theme) => theme.shadows[4],
+                      bgcolor: (theme) => alpha(theme.palette.primary.main, 0.2),
                     },
+                  },
+                }}
+              >
+                <ListItemIcon
+                  sx={{
+                    color: 'inherit',
+                    minWidth: 40,
                   }}
                 >
-                  <CardActionArea
-                    onClick={() => {
-                      router.push(module.route);
-                      onNavigate?.();
-                    }}
-                    sx={{
-                      flexGrow: 1,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      py: 2,
-                      px: 1,
-                    }}
-                  >
-                    <Icon
-                      sx={{
-                        fontSize: 32,
-                        mb: 0.5,
-                        color: 'primary.main',
-                      }}
-                    />
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        textAlign: 'center',
-                        fontWeight: 600,
-                        fontSize: '0.7rem',
-                        lineHeight: 1.2,
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                      }}
-                    >
-                      {module.name}
-                    </Typography>
-                  </CardActionArea>
-                </Card>
-              </Grid>
-            );
-          })}
-        </Grid>
-      </Box>
+                  <Icon />
+                </ListItemIcon>
+                <ListItemText
+                  primary={workflow.label}
+                  primaryTypographyProps={{
+                    fontWeight: isActive ? 600 : 400,
+                  }}
+                />
+              </ListItemButton>
+            </ListItem>
+          );
+        })}
+      </List>
 
       {/* Theme Toggle */}
       <Box sx={{ px: 2, pb: 2 }}>
-        <Divider
-          sx={{ mb: 2, borderColor: (theme) => alpha(theme.palette.divider, 0.1) }}
-        />
+        <Divider sx={{ mb: 2, borderColor: (theme) => alpha(theme.palette.divider, 0.1) }} />
         <Box sx={{ display: 'flex', justifyContent: 'center' }}>
           <GlassIconButton
             onClick={toggleTheme}
@@ -160,7 +179,7 @@ function DrawerContent({
           </GlassIconButton>
         </Box>
       </Box>
-    </Box>
+    </>
   );
 }
 
@@ -178,14 +197,17 @@ export default function DashboardLayout({
   const [navigationHistory, setNavigationHistory] = React.useState<string[]>([]);
   const [currentHistoryIndex, setCurrentHistoryIndex] = React.useState(0);
 
+  // Fallback for SSR when mode is undefined
   const resolvedMode = mode || 'dark';
 
   // Track navigation history
   React.useEffect(() => {
     setNavigationHistory((prev) => {
+      // If we're at the end of history, add the new path
       if (currentHistoryIndex === prev.length - 1) {
         return [...prev, pathname];
       }
+      // If we've gone back and navigated to a new path, replace future history
       return [...prev.slice(0, currentHistoryIndex + 1), pathname];
     });
     setCurrentHistoryIndex((prev) => prev + 1);
@@ -235,7 +257,7 @@ export default function DashboardLayout({
             '& .MuiDrawer-paper': {
               width: DRAWER_WIDTH,
               boxSizing: 'border-box',
-              backgroundColor: (theme) => alpha(theme.palette.background.default, 0.6),
+              backgroundColor: (theme) => alpha(theme.palette.background.default, 0.6), // Glass effect
               backdropFilter: 'blur(16px)',
               borderRight: (theme) => `1px solid ${alpha(theme.palette.divider, 0.05)}`,
               display: 'flex',
@@ -243,7 +265,8 @@ export default function DashboardLayout({
             },
           }}
         >
-          <DrawerContent
+          <SidebarContent
+            pathname={pathname}
             resolvedMode={resolvedMode}
             toggleTheme={toggleTheme}
           />
@@ -260,11 +283,12 @@ export default function DashboardLayout({
         >
           {children}
         </Box>
+
       </Box>
     );
   }
 
-  // Mobile Layout
+  // Mobile Layout - Sidebar Only (No Bottom Tabs)
   return (
     <Box
       sx={{
@@ -284,14 +308,14 @@ export default function DashboardLayout({
         open={mobileDrawerOpen}
         onClose={handleMobileDrawerToggle}
         ModalProps={{
-          keepMounted: true,
+          keepMounted: true, // Better mobile performance
         }}
         sx={{
           display: { xs: 'block', md: 'none' },
           '& .MuiDrawer-paper': {
             width: DRAWER_WIDTH,
             boxSizing: 'border-box',
-            backgroundColor: (theme) => alpha(theme.palette.background.default, 0.6),
+            backgroundColor: (theme) => alpha(theme.palette.background.default, 0.6), // Glass effect
             backdropFilter: 'blur(16px)',
             borderRight: (theme) => `1px solid ${alpha(theme.palette.divider, 0.05)}`,
             display: 'flex',
@@ -299,7 +323,8 @@ export default function DashboardLayout({
           },
         }}
       >
-        <DrawerContent
+        <SidebarContent
+          pathname={pathname}
           resolvedMode={resolvedMode}
           toggleTheme={toggleTheme}
           onNavigate={handleMobileDrawerToggle}
@@ -350,14 +375,14 @@ export default function DashboardLayout({
         </Avatar>
       </Box>
 
-      {/* Main Content */}
+      {/* Main Content - Extends to Bottom */}
       <Box
         component="main"
         sx={{
           flexGrow: 1,
           overflow: 'auto',
-          pt: 8,
-          pb: 10,
+          pt: 8, // Account for fixed header
+          pb: 10, // Account for browser-like navigation
           position: 'relative',
         }}
       >
@@ -367,7 +392,7 @@ export default function DashboardLayout({
         <SwipeHint visible={true} top="40%" />
       </Box>
 
-      {/* Bottom Navigation */}
+      {/* Bottom Navigation - Browser-like Navigation (Mobile Only) */}
       <Box
         component="nav"
         aria-label="Mobile navigation controls"
@@ -389,7 +414,7 @@ export default function DashboardLayout({
           p: 1.5,
         }}
       >
-        {/* Back Button */}
+        {/* Back Button (Chevron) */}
         <IconButton
           onClick={handleBack}
           disabled={!canGoBack}
@@ -421,7 +446,7 @@ export default function DashboardLayout({
           <HomeIcon />
         </IconButton>
 
-        {/* Forward Button */}
+        {/* Forward Button (Chevron) */}
         <IconButton
           onClick={handleForward}
           disabled={!canGoForward}
