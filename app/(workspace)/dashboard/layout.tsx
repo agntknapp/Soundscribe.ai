@@ -28,10 +28,79 @@ import MenuIcon from '@mui/icons-material/Menu';
 import AppsIcon from '@mui/icons-material/Apps';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import Sitemark from '@/modules/LandingPage/components/SitemarkIcon';
-import { GlassIconButton, SwipeHint } from '@/modules/Shared';
+import WorkspaceLogo from '@/modules/Workspace/components/WorkspaceLogo';
 import { useThemeContext } from '@/modules/Workspace/theme/ThemeContext';
 import { useRouter } from 'next/navigation';
+import { IconButton as MuiIconButton, IconButtonProps, styled } from '@mui/material';
+
+// Inline Shared Components (self-contained, no external dependencies)
+
+// GlassIconButton - Glassmorphism button with haptic feedback
+const GlassStyled = styled(MuiIconButton)(({ theme }) => ({
+  backgroundColor: theme.palette.mode === 'dark'
+    ? 'rgba(255, 255, 255, 0.05)'
+    : 'rgba(255, 255, 255, 0.4)',
+  backdropFilter: 'blur(16px)',
+  WebkitBackdropFilter: 'blur(16px)',
+  border: '1px solid',
+  borderColor: theme.palette.mode === 'dark'
+    ? 'rgba(255, 255, 255, 0.1)'
+    : 'rgba(255, 255, 255, 0.3)',
+  color: theme.palette.text.primary,
+  transition: 'all 0.1s ease-out',
+  '&:active': {
+    transform: 'scale(0.92)',
+    backgroundColor: theme.palette.mode === 'dark'
+      ? 'rgba(255, 255, 255, 0.1)'
+      : 'rgba(255, 255, 255, 0.6)',
+  },
+}));
+
+const GlassIconButton = (props: IconButtonProps) => {
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (typeof navigator !== 'undefined' && navigator.vibrate) {
+      navigator.vibrate(10);
+    }
+    if (props.onClick) props.onClick(e);
+  };
+  return <GlassStyled {...props} onClick={handleClick} />;
+};
+
+// SwipeHint - Visual hint for swipeable content
+interface SwipeHintProps {
+  visible?: boolean;
+  top?: string;
+}
+
+function SwipeHint({ visible = true, top = '50%' }: SwipeHintProps) {
+  if (!visible) return null;
+  return (
+    <Box
+      sx={{
+        position: 'absolute',
+        right: 8,
+        top,
+        transform: 'translateY(-50%)',
+        zIndex: 1000,
+        pointerEvents: 'none',
+        '@keyframes pulse': {
+          '0%, 100%': { opacity: 0.3, transform: 'translateX(0px)' },
+          '50%': { opacity: 0.6, transform: 'translateX(-4px)' },
+        },
+        animation: 'pulse 2s ease-in-out infinite',
+      }}
+    >
+      <ChevronRightIcon
+        sx={{
+          fontSize: 48,
+          color: 'white',
+          opacity: 0.3,
+          filter: 'drop-shadow(0 0 8px white)',
+        }}
+      />
+    </Box>
+  );
+}
 
 // Workflow configuration
 const WORKFLOWS = [
@@ -110,7 +179,7 @@ function SidebarContent({
           justifyContent: 'center',
         }}
       >
-        <Sitemark />
+        <WorkspaceLogo />
       </Box>
 
       {/* Navigation List */}
@@ -361,7 +430,7 @@ export default function DashboardLayout({
         </IconButton>
 
         {/* Center: Logo */}
-        <Sitemark />
+        <WorkspaceLogo />
 
         {/* Right: Avatar */}
         <Avatar
